@@ -493,13 +493,16 @@ function closeModal(modal) {
 }
 
 function setupModals() {
-  document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
-    backdrop.addEventListener('click', (event) => {
-      if (event.target === backdrop) closeModal(backdrop);
-    });
-    backdrop.querySelectorAll('[data-close-modal]').forEach((btn) => {
-      btn.addEventListener('click', () => closeModal(backdrop));
-    });
+  document.addEventListener('click', (event) => {
+    const closeTrigger = event.target.closest('[data-close-modal]');
+    if (closeTrigger) {
+      const modal = closeTrigger.closest('.modal-backdrop');
+      if (modal) closeModal(modal);
+      return;
+    }
+    if (event.target.classList && event.target.classList.contains('modal-backdrop')) {
+      closeModal(event.target);
+    }
   });
 
   document.addEventListener('keydown', (event) => {
@@ -835,6 +838,13 @@ function initFindDonorsPage() {
 
   function resetFilters() {
     form.reset();
+    if (bloodSelect) bloodSelect.value = '';
+    if (districtSelect) districtSelect.value = '';
+    if (statusSelect) statusSelect.value = '';
+    if (sortSelect) sortSelect.value = 'available';
+    if (window.location.search && window.history.replaceState) {
+      window.history.replaceState({}, '', window.location.pathname);
+    }
     activeDonorId = null;
     if (selectionBox) {
       selectionBox.innerHTML = `<span class="text-muted">Click any sample pin above to inspect approximate district zone.</span>`;
@@ -1032,6 +1042,9 @@ function initHospitalsPage() {
   serviceSelect?.addEventListener('change', renderHospitals);
   resetBtn?.addEventListener('click', () => {
     form.reset();
+    if (searchInput) searchInput.value = '';
+    if (districtSelect) districtSelect.value = '';
+    if (serviceSelect) serviceSelect.value = '';
     renderHospitals();
     showToast('Hospital directory filters cleared.', 'success');
   });
