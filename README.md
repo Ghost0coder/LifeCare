@@ -27,6 +27,7 @@ LifeCare/
 ├── hospitals.html          # Hospital directory with search, district/service filters, detail modal
 ├── health.html             # Health Corner with category filter tabs, search, full article reader modal
 ├── admin.html              # Frontend-only admin dashboard preview (no auth / not secure)
+├── 404.html                # Branded 404 page with trailing-slash normalization for known routes
 ├── assets/
 │   ├── css/
 │   │   ├── style.css       # Core design system, components, modals, forms, admin layout
@@ -43,15 +44,16 @@ LifeCare/
 └── README.md
 ```
 
-## How to Run Locally
+## Clean URLs & Local Preview
 
-Because LifeCare uses plain HTML, CSS, and Vanilla JavaScript with zero build step or package manager required, you can run it in either of these ways:
+On **GitHub Pages** (`https://ghost0coder.github.io/LifeCare/`), root `.html` files are natively served at extensionless URLs (`/LifeCare/`, `/LifeCare/find-donors`, `/LifeCare/blood-requests`, `/LifeCare/register`, `/LifeCare/hospitals`, `/LifeCare/health`, `/LifeCare/admin`) with HTTP 200. Legacy `.html` URLs continue to work as well, and each page sets a `<link rel="canonical">` to its clean URL.
 
-1. **Direct Open:** Double-click `index.html` in your file explorer to open it in any modern browser.
-2. **Local Static Server (Recommended):** Run a lightweight HTTP server inside the `LifeCare/` folder:
-   - **VS Code:** Install the *Live Server* extension, right-click `index.html`, and select **Open with Live Server**.
-   - **Python:** `python -m http.server 8000` then visit `http://localhost:8000`.
-   - **PHP (when preparing for backend):** `php -S localhost:8000` then visit `http://localhost:8000`.
+Because internal links and assets preserve the `/LifeCare/` repository base path:
+1. Run a static server from the **parent directory** containing `LifeCare/` (so the URL includes `/LifeCare/`):
+   - **Python:** `python -m http.server 8000` (from parent folder) then open `http://localhost:8000/LifeCare/`
+   - **PHP:** `php -S localhost:8000` (from parent folder) then open `http://localhost:8000/LifeCare/`
+   - Note: Basic Python/PHP static servers do not automatically map `/find-donors` to `find-donors.html` without a router; use `npx serve` or test clean extensionless URLs directly on GitHub Pages.
+2. If deploying to a custom root domain later (instead of `/LifeCare/`), replace `/LifeCare/` with `/`.
 
 ## Working Frontend Features
 

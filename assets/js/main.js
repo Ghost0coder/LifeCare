@@ -296,7 +296,7 @@ const DEMO_ARTICLES = [
     category: 'Blood Donation',
     readTime: '4 min read',
     date: 'Sample Guide',
-    image: 'assets/images/health-donation.jpg',
+    image: '/LifeCare/assets/images/health-donation.jpg',
     featured: true,
     excerpt: 'Learn how hydration, a balanced iron-rich meal, and short post-donation rest help make every voluntary blood donation safe and comfortable.',
     content: [
@@ -328,7 +328,7 @@ const DEMO_ARTICLES = [
     category: 'First Aid',
     readTime: '5 min read',
     date: 'Sample Guide',
-    image: 'assets/images/health-firstaid.jpg',
+    image: '/LifeCare/assets/images/health-firstaid.jpg',
     featured: false,
     excerpt: 'From sterile bandages to digital thermometers, organize an accessible emergency kit and review expiration dates every six months.',
     content: [
@@ -353,7 +353,7 @@ const DEMO_ARTICLES = [
     category: 'General Health',
     readTime: '4 min read',
     date: 'Sample Guide',
-    image: 'assets/images/health-wellness.jpg',
+    image: '/LifeCare/assets/images/health-wellness.jpg',
     featured: false,
     excerpt: 'Discover everyday foods that support healthy hemoglobin levels and how pairing iron with vitamin C improves natural absorption.',
     content: [
@@ -377,7 +377,7 @@ const DEMO_ARTICLES = [
     category: 'Blood Donation',
     readTime: '3 min read',
     date: 'Sample Guide',
-    image: 'assets/images/hero-blood-donation.jpg',
+    image: '/LifeCare/assets/images/hero-blood-donation.jpg',
     featured: false,
     excerpt: 'Why O-negative red cells are often needed in emergencies and why cross-matching in a licensed blood bank is always mandatory.',
     content: [
@@ -401,7 +401,7 @@ const DEMO_ARTICLES = [
     category: 'First Aid',
     readTime: '4 min read',
     date: 'Sample Guide',
-    image: 'assets/images/health-firstaid.jpg',
+    image: '/LifeCare/assets/images/health-firstaid.jpg',
     featured: false,
     excerpt: 'Practical, evidence-informed first-aid steps to clean minor wounds safely and recognize warning signs requiring urgent hospital care.',
     content: [
@@ -424,7 +424,7 @@ const DEMO_ARTICLES = [
     category: 'General Health',
     readTime: '5 min read',
     date: 'Sample Guide',
-    image: 'assets/images/hospital-care.jpg',
+    image: '/LifeCare/assets/images/hospital-care.jpg',
     featured: false,
     excerpt: 'Routine blood pressure checks, sleep habits, and annual screenings help detect common health changes early.',
     content: [
@@ -560,11 +560,21 @@ function setupNavigation() {
     });
   }
 
-  // Highlight active page link automatically
-  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  function getRouteSlug(pathname) {
+    let clean = (pathname || '/').split('?')[0].split('#')[0];
+    // Strip optional /LifeCare repo base prefix (case-insensitive) and trailing slashes
+    clean = clean.replace(/^\/lifecare(?=\/|$)/i, '').replace(/^\/+|\/+$/g, '');
+    if (!clean || clean === 'index' || clean === 'index.html') return '';
+    if (clean.endsWith('.html')) clean = clean.slice(0, -5);
+    return clean;
+  }
+
+  // Highlight active page link automatically (supports clean URLs & .html URLs)
+  const currentSlug = getRouteSlug(window.location.pathname);
   document.querySelectorAll('.nav-menu .nav-link').forEach((link) => {
-    const href = link.getAttribute('href');
-    if (href === currentPage) {
+    const href = link.getAttribute('href') || '';
+    const linkSlug = getRouteSlug(href);
+    if (linkSlug === currentSlug) {
       link.classList.add('active');
       link.setAttribute('aria-current', 'page');
     }
@@ -815,7 +825,7 @@ function initFindDonorsPage() {
             </div>
             <p>You selected <strong>${escapeHtml(donor.name)}</strong> (Blood Group <strong>${escapeHtml(donor.bloodGroup)}</strong>, ${escapeHtml(donor.district)}).</p>
             <p>In the upcoming PHP &amp; MySQL release, contact requests will be routed through a verified request workflow that protects personal phone numbers and email addresses until a donor explicitly consents to respond.</p>
-            <p class="mb-0"><a href="blood-requests.html" class="btn btn-primary btn-sm">Submit a Demo Blood Request Instead</a></p>
+            <p class="mb-0"><a href="/LifeCare/blood-requests" class="btn btn-primary btn-sm">Submit a Demo Blood Request Instead</a></p>
           `;
         }
         openModal('donorContactModal');
