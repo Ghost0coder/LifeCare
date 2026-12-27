@@ -178,11 +178,7 @@ function setupTheme() {
 
   function apply(dark) {
     document.body.classList.toggle('dark', dark);
-    if (btn) {
-      btn.textContent = dark ? '☀️' : '🌙';
-      btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-      btn.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
-    }
+    if (btn) btn.textContent = dark ? '☀️ Light' : '🌙 Dark';
     try { window.localStorage.setItem('lifecare-theme', dark ? 'dark' : 'light'); } catch {}
   }
 
