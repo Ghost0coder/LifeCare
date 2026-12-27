@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore blood donation awareness, first-aid preparedness, and everyday wellness guides in the LifeCare Health Corner." />
+  <title>Health Corner — LifeCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="demo-ribbon" role="note">
+    <div class="container">
+      <span class="demo-ribbon-text">
+        <span class="demo-dot" aria-hidden="true"></span>
+        <span><strong>Educational Preview:</strong> Health articles provide general awareness only and do not replace professional medical advice.</span>
+      </span>
+      <a href="register.html">Become a Donor →</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo" aria-label="LifeCare Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+            <path d="M12 11v6M9 14h6" />
+          </svg>
+        </span>
+        <span>
+          <span class="brand-wordmark">Life<span>Care</span></span>
+          <span class="brand-tagline">Blood &amp; Health Network</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu" id="primaryNavMenu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="find-donors.html" class="nav-link">Find Donors</a></li>
+          <li><a href="blood-requests.html" class="nav-link">Blood Requests</a></li>
+          <li><a href="hospitals.html" class="nav-link">Hospitals</a></li>
+          <li><a href="health.html" class="nav-link">Health Corner</a></li>
+          <li><a href="admin.html" class="nav-link nav-link-admin">Admin Preview</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="register.html" class="btn btn-primary btn-sm btn-header-cta">Become a Donor</a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNavMenu" aria-label="Open navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Health Corner</span>
+        </nav>
+        <div class="page-header-row">
+          <div>
+            <h1>Health Corner</h1>
+            <p>Clear, approachable guides on blood donation awareness, home first-aid readiness, and everyday preventive health habits.</p>
+          </div>
+          <span class="badge badge-navy">General Awareness</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container">
+        <!-- Featured Article -->
+        <article class="featured-article reveal">
+          <img src="assets/images/health-donation.jpg" alt="Glass of clear water, red apple, and clean gauze on white tray for blood donation prep" />
+          <div class="featured-article-body">
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.85rem;">
+              <span class="badge badge-critical">Featured Guide</span>
+              <span class="badge badge-navy">Blood Donation</span>
+              <span class="badge badge-demo">4 min read</span>
+            </div>
+            <h2 style="font-size:1.75rem;margin-bottom:0.75rem;">Before &amp; After You Donate Blood: A Simple Wellness Checklist</h2>
+            <p>Preparation makes a meaningful difference. Review hydration tips, balanced meal suggestions, and simple recovery habits before your next voluntary donation.</p>
+            <div style="display:flex;gap:0.85rem;flex-wrap:wrap;margin-top:0.5rem;">
+              <button type="button" class="btn btn-primary" data-open-featured-article="ART-01">Read Full Guide</button>
+              <a href="register.html" class="btn btn-outline">Preview Donor Form</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Category Filters & Search -->
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+          <div class="filter-tabs" role="tablist" aria-label="Filter articles by topic">
+            <button type="button" class="filter-tab active" data-article-category="All">All Topics</button>
+            <button type="button" class="filter-tab" data-article-category="Blood Donation">Blood Donation</button>
+            <button type="button" class="filter-tab" data-article-category="First Aid">First Aid</button>
+            <button type="button" class="filter-tab" data-article-category="General Health">General Health</button>
+          </div>
+          <div style="min-width:240px;">
+            <label for="articleSearchInput" class="sr-only">Search healthcare articles</label>
+            <input type="search" id="articleSearchInput" class="form-control" placeholder="Search articles…" />
+          </div>
+        </div>
+
+        <div class="results-toolbar">
+          <span class="results-count" id="articleResultCount" aria-live="polite">Loading articles…</span>
+          <span style="font-size:0.82rem;color:var(--color-text-subtle);">Click any card to open the full sample article reader</span>
+        </div>
+
+        <div class="grid-3" id="healthArticlesGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Article Reader Modal -->
+  <div class="modal-backdrop" id="articleReaderModal" role="dialog" aria-modal="true" aria-labelledby="articleModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="articleModalTitle">Healthcare Article</h3>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close article reader">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="articleModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal>Close Reader</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo" aria-label="LifeCare Home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                <path d="M12 11v6M9 14h6" />
+              </svg>
+            </span>
+            <span>
+              <span class="brand-wordmark">Life<span>Care</span></span>
+              <span class="brand-tagline">Blood &amp; Health Network</span>
+            </span>
+          </a>
+          <p>Connecting voluntary blood donors with people in need while promoting practical, accessible healthcare and first-aid awareness.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform Pages</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="find-donors.html">Find Donors</a></li>
+            <li><a href="register.html">Become a Donor</a></li>
+            <li><a href="blood-requests.html">Blood Requests</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul class="footer-links">
+            <li><a href="hospitals.html">Hospital Directory</a></li>
+            <li><a href="health.html">Health Corner</a></li>
+            <li><a href="admin.html">Admin Dashboard Preview</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Project Status</h4>
+          <div class="footer-status-box">
+            <strong>CMS Integration Planned</strong>
+            Articles currently load from a structured demonstration JS array and are ready to move into a MySQL-backed content table.
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 LifeCare Healthcare Prototype. All rights reserved.</span>
+        <span>Demonstration data only — no real donor or hospital contact details are published.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

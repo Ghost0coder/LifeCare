@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Frontend-only LifeCare admin dashboard UI preview using demonstration records. No authentication or backend security is implemented." />
+  <title>Admin Dashboard Preview — LifeCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="demo-ribbon" role="note">
+    <div class="container">
+      <span class="demo-ribbon-text">
+        <span class="demo-dot" aria-hidden="true"></span>
+        <span><strong>UI Preview Only — Not Secure:</strong> This admin view has no authentication, no server backend, and no persistent database.</span>
+      </span>
+      <a href="index.html">← Back to Main Website</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo" aria-label="LifeCare Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+            <path d="M12 11v6M9 14h6" />
+          </svg>
+        </span>
+        <span>
+          <span class="brand-wordmark">Life<span>Care</span></span>
+          <span class="brand-tagline">Blood &amp; Health Network</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu" id="primaryNavMenu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="find-donors.html" class="nav-link">Find Donors</a></li>
+          <li><a href="blood-requests.html" class="nav-link">Blood Requests</a></li>
+          <li><a href="hospitals.html" class="nav-link">Hospitals</a></li>
+          <li><a href="health.html" class="nav-link">Health Corner</a></li>
+          <li><a href="admin.html" class="nav-link nav-link-admin">Admin Preview</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="register.html" class="btn btn-primary btn-sm btn-header-cta">Become a Donor</a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNavMenu" aria-label="Open navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="admin-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin preview sidebar">
+      <div class="admin-sidebar-header">
+        <span class="label">Frontend Preview</span>
+        <h2>Operations Console</h2>
+      </div>
+
+      <div class="admin-nav" role="tablist" aria-label="Dashboard sections">
+        <button type="button" class="admin-nav-btn active" data-admin-tab="overview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /></svg>
+          Overview
+        </button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="donors">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></svg>
+          Donors
+        </button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="requests">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" /></svg>
+          Blood Requests
+        </button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="hospitals">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M12 8v8M8 12h8" /></svg>
+          Hospitals
+        </button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="content">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
+          Health Content
+        </button>
+      </div>
+
+      <div class="admin-sidebar-note">
+        <strong style="color:#FFFFFF;display:block;margin-bottom:0.35rem;">Security Disclaimer</strong>
+        This page is a visual layout preview only. It implements <strong>zero authentication</strong> and must be protected with server-side PHP sessions, hashed passwords, RBAC, and CSRF protection before production use.
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Area -->
+    <div class="admin-main">
+      <div class="admin-topbar">
+        <div class="admin-topbar-title">
+          <button type="button" class="admin-sidebar-toggle" id="adminSidebarToggle" aria-label="Toggle dashboard sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+          <div>
+            <h1 id="adminSectionTitle">Dashboard Overview (Preview)</h1>
+            <span style="font-size:0.84rem;color:var(--color-text-subtle);">In-memory demonstration records • Changes reset when you refresh</span>
+          </div>
+        </div>
+        <span class="badge badge-demo">No Authentication / Preview Only</span>
+      </div>
+
+      <div class="alert alert-warning">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /><path d="M12 9v4M12 17h.01" /></svg>
+        <div>
+          <strong>Frontend-Only Administrative Mockup</strong>
+          No fake login screen is shown and no security is claimed here. Real CRUD actions, audit logs, and secure role-based access require future PHP &amp; MySQL backend integration.
+        </div>
+      </div>
+
+      <!-- KPI Cards (always visible for quick snapshot on Overview) -->
+      <section class="admin-panel active" data-admin-panel="overview">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Demo Donors</span>
+              <span class="kpi-icon red" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></svg></span>
+            </div>
+            <div class="kpi-value" id="kpiTotalDonors">0</div>
+            <div class="kpi-foot">Sample records loaded</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Available (Demo)</span>
+              <span class="kpi-icon green" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg></span>
+            </div>
+            <div class="kpi-value" id="kpiAvailableDonors">0</div>
+            <div class="kpi-foot">Simulated eligible pool</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Active Requests</span>
+              <span class="kpi-icon amber" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" /></svg></span>
+            </div>
+            <div class="kpi-value" id="kpiOpenRequests">0</div>
+            <div class="kpi-foot">Non-fulfilled demo cases</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Hospital Entries</span>
+              <span class="kpi-icon navy" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M12 8v8M8 12h8" /></svg></span>
+            </div>
+            <div class="kpi-value" id="kpiHospitals">0</div>
+            <div class="kpi-foot">Placeholder directory rows</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items:stretch;">
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem;">
+              <h3 style="font-size:1.05rem;margin:0;">Sample Donor Distribution by Blood Group</h3>
+              <span class="badge badge-demo">Sample Data</span>
+            </div>
+            <p style="font-size:0.84rem;margin-bottom:0.5rem;">Calculated live from the 10 demonstration records in <code>main.js</code>.</p>
+            <div class="chart-bars" id="adminBloodChart" aria-label="Bar chart showing count of demonstration donors per blood group"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:1.05rem;margin-bottom:0.75rem;">Upcoming Backend Integration Checklist</h3>
+            <ul class="checklist">
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9" /><path d="M12 8v4l2.5 2.5" /></svg>
+                <span><strong>Authentication &amp; RBAC:</strong> Secure PHP session login with <code>password_hash()</code> and admin roles.</span>
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9" /><path d="M12 8v4l2.5 2.5" /></svg>
+                <span><strong>MySQL Schema:</strong> Normalized tables for donors, blood requests, hospitals, and articles.</span>
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9" /><path d="M12 8v4l2.5 2.5" /></svg>
+                <span><strong>Privacy Routing:</strong> Consent-based contact relay without public donor phone exposure.</span>
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9" /><path d="M12 8v4l2.5 2.5" /></svg>
+                <span><strong>Leaflet.js Maps:</strong> Verified hospital &amp; approximate district coordinates via OpenStreetMap.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Donors Management Tab -->
+      <section class="admin-panel" data-admin-panel="donors">
+        <div class="table-card">
+          <div class="table-toolbar">
+            <h3>Donor Management Table (Demonstration Records)</h3>
+            <div class="table-controls">
+              <label for="adminDonorSearch" class="sr-only">Filter demo donors</label>
+              <input type="search" id="adminDonorSearch" class="form-control" placeholder="Search ID, blood group, district…" />
+              <button type="button" class="btn btn-primary btn-sm" data-demo-backend-notice>+ Add Donor (Backend Soon)</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Sample Name</th>
+                  <th>Blood</th>
+                  <th>District</th>
+                  <th>Last Donation</th>
+                  <th>Status</th>
+                  <th>Preview Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminDonorsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Blood Requests Tab -->
+      <section class="admin-panel" data-admin-panel="requests">
+        <div class="table-card">
+          <div class="table-toolbar">
+            <h3>Blood Request Management Preview</h3>
+            <div class="table-controls">
+              <label for="adminRequestFilter" class="sr-only">Filter by urgency</label>
+              <select id="adminRequestFilter" class="form-control">
+                <option value="">All Urgencies</option>
+                <option value="Critical">Critical</option>
+                <option value="Urgent">Urgent</option>
+                <option value="Normal">Normal</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Request ID</th>
+                  <th>Case Ref</th>
+                  <th>Blood</th>
+                  <th>Units</th>
+                  <th>Hospital (Placeholder)</th>
+                  <th>Urgency</th>
+                  <th>Status</th>
+                  <th>Preview Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminRequestsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hospitals Management Tab -->
+      <section class="admin-panel" data-admin-panel="hospitals">
+        <div class="table-card">
+          <div class="table-toolbar">
+            <h3>Hospital Directory Management Preview</h3>
+            <div class="table-controls">
+              <button type="button" class="btn btn-navy btn-sm" data-demo-backend-notice>+ Add Hospital (Backend Soon)</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Hospital Name</th>
+                  <th>District</th>
+                  <th>Blood Bank</th>
+                  <th>Verification Flag</th>
+                  <th>Preview Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminHospitalsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Health Content Management Tab -->
+      <section class="admin-panel" data-admin-panel="content">
+        <div class="table-card">
+          <div class="table-toolbar">
+            <h3>Healthcare Content Management Preview</h3>
+            <div class="table-controls">
+              <button type="button" class="btn btn-primary btn-sm" data-demo-backend-notice>+ New Article (Backend Soon)</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Read Time</th>
+                  <th>Status</th>
+                  <th>Preview Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminContentTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo" aria-label="LifeCare Home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                <path d="M12 11v6M9 14h6" />
+              </svg>
+            </span>
+            <span>
+              <span class="brand-wordmark">Life<span>Care</span></span>
+              <span class="brand-tagline">Blood &amp; Health Network</span>
+            </span>
+          </a>
+          <p>Connecting voluntary blood donors with people in need while promoting practical, accessible healthcare and first-aid awareness.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform Pages</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="find-donors.html">Find Donors</a></li>
+            <li><a href="register.html">Become a Donor</a></li>
+            <li><a href="blood-requests.html">Blood Requests</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul class="footer-links">
+            <li><a href="hospitals.html">Hospital Directory</a></li>
+            <li><a href="health.html">Health Corner</a></li>
+            <li><a href="admin.html">Admin Dashboard Preview</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Security Notice</h4>
+          <div class="footer-status-box">
+            <strong>No Auth Implemented</strong>
+            This administrative interface is intentionally marked as a frontend-only layout preview until secure PHP authentication is built.
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 LifeCare Healthcare Prototype. All rights reserved.</span>
+        <span>Demonstration data only — no real donor or hospital contact details are published.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

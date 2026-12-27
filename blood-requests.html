@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Submit a demonstration blood request on LifeCare with urgency level selection and client-side validation." />
+  <title>Blood Requests — LifeCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="demo-ribbon" role="note">
+    <div class="container">
+      <span class="demo-ribbon-text">
+        <span class="demo-dot" aria-hidden="true"></span>
+        <span><strong>Preview Mode:</strong> For real emergencies, contact local licensed hospitals and emergency services directly.</span>
+      </span>
+      <a href="hospitals.html">Hospital Directory →</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo" aria-label="LifeCare Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+            <path d="M12 11v6M9 14h6" />
+          </svg>
+        </span>
+        <span>
+          <span class="brand-wordmark">Life<span>Care</span></span>
+          <span class="brand-tagline">Blood &amp; Health Network</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu" id="primaryNavMenu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="find-donors.html" class="nav-link">Find Donors</a></li>
+          <li><a href="blood-requests.html" class="nav-link">Blood Requests</a></li>
+          <li><a href="hospitals.html" class="nav-link">Hospitals</a></li>
+          <li><a href="health.html" class="nav-link">Health Corner</a></li>
+          <li><a href="admin.html" class="nav-link nav-link-admin">Admin Preview</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="register.html" class="btn btn-primary btn-sm btn-header-cta">Become a Donor</a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNavMenu" aria-label="Open navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Blood Requests</span>
+        </nav>
+        <div class="page-header-row">
+          <div>
+            <h1>Blood Request Submission</h1>
+            <p>Submit patient requirement details and urgency level. Validated requests appear in the session preview board only (no database storage yet).</p>
+          </div>
+          <span class="badge badge-demo">Prototype Preview</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container">
+        <div class="alert alert-danger">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /><path d="M12 9v4M12 17h.01" /></svg>
+          <div>
+            <strong>Not Active for Real Emergencies</strong>
+            This frontend demo does not alert donors or hospitals. For urgent medical needs, call your local emergency number or contact a licensed blood bank directly.
+          </div>
+        </div>
+
+        <div class="form-layout">
+          <div>
+            <div class="form-card">
+              <h2 style="font-size:1.45rem;margin-bottom:0.35rem;">Request Blood Form</h2>
+              <p style="font-size:0.92rem;margin-bottom:1.5rem;">Fill in the demonstration details below to test form validation and live preview rendering.</p>
+
+              <form id="bloodRequestForm" novalidate>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="reqPatientName">Patient Name or Case ID <span class="required">*</span></label>
+                    <input type="text" id="reqPatientName" name="patientName" class="form-control" placeholder="e.g., Demo Case #305" required aria-describedby="reqPatientNameError" />
+                    <span class="field-error" id="reqPatientNameError" role="alert"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="reqBloodGroup">Required Blood Group <span class="required">*</span></label>
+                    <select id="reqBloodGroup" name="bloodGroup" class="form-control" required aria-describedby="reqBloodGroupError">
+                      <option value="">Select blood group</option>
+                      <option value="A+">A+</option>
+                      <option value="A-">A-</option>
+                      <option value="B+">B+</option>
+                      <option value="B-">B-</option>
+                      <option value="AB+">AB+</option>
+                      <option value="AB-">AB-</option>
+                      <option value="O+">O+</option>
+                      <option value="O-">O-</option>
+                    </select>
+                    <span class="field-error" id="reqBloodGroupError" role="alert"></span>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="reqDistrict">District <span class="required">*</span></label>
+                    <select id="reqDistrict" name="district" class="form-control" data-populate="districts" data-placeholder="Select district" required aria-describedby="reqDistrictError">
+                      <option value="">Select district</option>
+                    </select>
+                    <span class="field-error" id="reqDistrictError" role="alert"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="reqUnits">Units Required (1–10) <span class="required">*</span></label>
+                    <input type="number" id="reqUnits" name="units" class="form-control" value="1" min="1" max="10" required aria-describedby="reqUnitsError" />
+                    <span class="field-error" id="reqUnitsError" role="alert"></span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="reqHospital">Hospital Name <span class="required">*</span></label>
+                  <input type="text" id="reqHospital" name="hospital" class="form-control" placeholder="e.g., Demo Central Medical Center (Placeholder)" required aria-describedby="reqHospitalError" />
+                  <span class="field-error" id="reqHospitalError" role="alert"></span>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="reqContactName">Contact Person <span class="required">*</span></label>
+                    <input type="text" id="reqContactName" name="contactName" class="form-control" placeholder="e.g., Family Coordinator (Test)" required aria-describedby="reqContactNameError" />
+                    <span class="field-error" id="reqContactNameError" role="alert"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="reqPhone">Contact Number <span class="required">*</span></label>
+                    <input type="tel" id="reqPhone" name="contactPhone" class="form-control" placeholder="e.g., +00 00000 00000" required aria-describedby="reqPhoneError" />
+                    <span class="field-error" id="reqPhoneError" role="alert"></span>
+                  </div>
+                </div>
+
+                <fieldset class="form-group" style="border:0;padding:0;margin-inline:0;">
+                  <legend class="form-label" style="margin-bottom:0.5rem;">Urgency Level <span class="required">*</span></legend>
+                  <div class="urgency-options">
+                    <label class="urgency-option">
+                      <input type="radio" name="urgency" value="Normal" />
+                      <div class="urgency-card">
+                        <strong>Normal</strong>
+                        <span>Planned need (within 48+ hours)</span>
+                      </div>
+                    </label>
+                    <label class="urgency-option">
+                      <input type="radio" name="urgency" value="Urgent" />
+                      <div class="urgency-card">
+                        <strong>Urgent</strong>
+                        <span>Required within 12–24 hours</span>
+                      </div>
+                    </label>
+                    <label class="urgency-option">
+                      <input type="radio" name="urgency" value="Critical" />
+                      <div class="urgency-card">
+                        <strong>Critical</strong>
+                        <span>Immediate hospital requirement</span>
+                      </div>
+                    </label>
+                  </div>
+                  <span class="field-error" id="reqUrgencyError" role="alert"></span>
+                </fieldset>
+
+                <div class="form-group">
+                  <label class="form-label" for="reqNotes">Additional Notes (Optional)</label>
+                  <textarea id="reqNotes" name="notes" class="form-control" placeholder="Optional ward reference or hospital desk note (do not enter real sensitive medical data)"></textarea>
+                </div>
+
+                <div style="display:flex;gap:0.85rem;flex-wrap:wrap;">
+                  <button type="submit" class="btn btn-primary btn-lg">Validate &amp; Preview Request</button>
+                  <button type="reset" class="btn btn-outline btn-lg">Clear</button>
+                </div>
+              </form>
+
+              <div class="confirmation-panel" id="requestConfirmPanel" role="status" aria-live="polite">
+                <div style="display:flex;align-items:center;gap:0.65rem;color:var(--color-success);margin-bottom:0.4rem;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>
+                  <h3 style="margin:0;color:#115E59;">Request Added to Session Preview Board</h3>
+                </div>
+                <p style="font-size:0.9rem;color:#134E4A;margin-bottom:0;">Refreshing the page resets this demo. Real submissions will require PHP &amp; MySQL integration with hospital verification.</p>
+                <div class="confirmation-summary" id="requestConfirmSummary"></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="info-sidebar">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+              <h2 style="font-size:1.2rem;margin:0;">Recent Requests Preview</h2>
+              <span class="badge badge-demo">Sample Data</span>
+            </div>
+            <p class="mb-0" style="font-size:0.85rem;">Valid requests you submit appear temporarily at the top of this list.</p>
+            <div id="recentRequestsBoard" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo" aria-label="LifeCare Home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                <path d="M12 11v6M9 14h6" />
+              </svg>
+            </span>
+            <span>
+              <span class="brand-wordmark">Life<span>Care</span></span>
+              <span class="brand-tagline">Blood &amp; Health Network</span>
+            </span>
+          </a>
+          <p>Connecting voluntary blood donors with people in need while promoting practical, accessible healthcare and first-aid awareness.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform Pages</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="find-donors.html">Find Donors</a></li>
+            <li><a href="register.html">Become a Donor</a></li>
+            <li><a href="blood-requests.html">Blood Requests</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul class="footer-links">
+            <li><a href="hospitals.html">Hospital Directory</a></li>
+            <li><a href="health.html">Health Corner</a></li>
+            <li><a href="admin.html">Admin Dashboard Preview</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Project Status</h4>
+          <div class="footer-status-box">
+            <strong>Session Preview Only</strong>
+            Submitted requests render inside browser memory only and vanish on refresh until PHP + MySQL backend endpoints are built.
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 LifeCare Healthcare Prototype. All rights reserved.</span>
+        <span>Demonstration data only — no real donor or hospital contact details are published.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/validation.js"></script>
+</body>
+</html>
