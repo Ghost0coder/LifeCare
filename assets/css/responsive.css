@@ -1,9 +1,9 @@
 /* ==========================================================================
-   LifeCare — Responsive Stylesheet
-   Breakpoints: <= 1100px, <= 960px, <= 768px, <= 560px
+   LifeCare — Responsive Stylesheet v2.0
+   Breakpoints: <= 1120px, <= 960px, <= 768px, <= 560px
    ========================================================================== */
 
-@media (max-width: 1100px) {
+@media (max-width: 1120px) {
   .search-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -14,7 +14,8 @@
     gap: 0.75rem;
   }
 
-  .kpi-grid {
+  .kpi-grid,
+  .grid-4 {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -23,11 +24,11 @@
   }
 
   .hero-float-top {
-    left: 12px;
+    left: 10px;
   }
 
   .hero-float-bottom {
-    right: 12px;
+    right: 10px;
   }
 }
 
@@ -42,13 +43,13 @@
     left: 1rem;
     right: 1rem;
     background-color: var(--color-white);
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-lg);
     flex-direction: column;
     align-items: stretch;
-    padding: 0.9rem;
-    gap: 0.3rem;
+    padding: 0.85rem;
+    gap: 0.25rem;
     opacity: 0;
     transform: translateY(-10px);
     pointer-events: none;
@@ -67,17 +68,26 @@
     width: 100%;
   }
 
+  .nav-link.active::after {
+    display: none;
+  }
+
   .nav-link-admin {
     margin-left: 0;
+    border-radius: var(--radius-sm);
   }
 
   .nav-actions .btn-header-cta {
     display: none;
   }
 
+  .hero {
+    padding-block: 3.5rem 5rem;
+  }
+
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
+    gap: 2.75rem;
   }
 
   .hero-description {
@@ -88,15 +98,12 @@
     height: 360px;
   }
 
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .hero-image-backdrop {
+    display: none;
   }
 
+  .stats-grid,
   .grid-3 {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .grid-4 {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -114,20 +121,25 @@
   }
 
   .featured-article img {
-    max-height: 260px;
+    min-height: 240px;
+    max-height: 280px;
   }
 
   .search-grid-hospitals {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .filter-tabs {
+    border-radius: var(--radius-md);
+  }
+
   .cta-banner {
     flex-direction: column;
     align-items: flex-start;
-    padding: 2.5rem 2rem;
+    padding: 2.75rem 2.25rem;
   }
 
-  /* Admin Responsive Drawer */
+  /* Admin Responsive Sidebar Drawer */
   .admin-shell {
     grid-template-columns: 1fr;
   }
@@ -137,7 +149,7 @@
     top: 0;
     left: 0;
     bottom: 0;
-    width: 270px;
+    width: 274px;
     z-index: 1400;
     transform: translateX(-100%);
     transition: transform var(--transition-base);
@@ -159,7 +171,7 @@
 
 @media (max-width: 768px) {
   .section {
-    padding-block: 3.5rem;
+    padding-block: 3.75rem;
   }
 
   .grid-2,
@@ -174,7 +186,7 @@
   }
 
   .form-card {
-    padding: 1.5rem;
+    padding: 1.6rem;
   }
 
   .urgency-options {
@@ -192,6 +204,14 @@
   .chart-bar-track {
     max-width: 30px;
   }
+
+  .quick-blood-section {
+    margin-top: -1.6rem;
+  }
+
+  .quick-blood-card {
+    padding: 1.2rem;
+  }
 }
 
 @media (max-width: 560px) {
@@ -201,15 +221,15 @@
 
   .demo-ribbon .container {
     justify-content: flex-start;
-    gap: 0.35rem;
+    gap: 0.3rem;
   }
 
   .hero {
-    padding-block: 2.75rem 3.25rem;
+    padding-block: 2.75rem 3.5rem;
   }
 
   .hero-image-frame img {
-    height: 270px;
+    height: 265px;
   }
 
   .hero-float-card {
@@ -231,16 +251,17 @@
 
   .donor-card {
     flex-direction: column;
-    gap: 0.9rem;
+    gap: 1rem;
   }
 
   .footer-grid {
     grid-template-columns: 1fr;
-    gap: 1.85rem;
+    gap: 2rem;
   }
 
   .cta-banner {
-    padding: 2rem 1.4rem;
+    padding: 2.15rem 1.5rem;
+    border-radius: 18px;
   }
 
   .cta-banner-actions {
@@ -253,22 +274,22 @@
   }
 
   .page-header {
-    padding-block: 2.25rem 2.75rem;
+    padding-block: 2.35rem 3rem;
   }
 
   .search-panel {
     padding: 1.15rem;
-    margin-top: -1.25rem;
+    margin-top: -1.45rem;
   }
 
   .modal-header,
   .modal-body,
   .modal-footer {
-    padding: 1.15rem;
+    padding: 1.2rem;
   }
 
   .featured-article-body {
-    padding: 1.4rem;
+    padding: 1.5rem;
   }
 
   .toast-container {

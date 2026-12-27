@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://ghost0coder.github.io/LifeCare/find-donors" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/LifeCare/assets/css/style.css" />
   <link rel="stylesheet" href="/LifeCare/assets/css/responsive.css" />
 </head>
@@ -161,6 +161,10 @@
             </div>
 
             <div class="map-viewport" id="mapViewport">
+              <div class="map-controls-mock" aria-hidden="true" title="Interactive zoom activates with Leaflet.js">
+                <button type="button" class="map-ctrl-btn" disabled aria-label="Zoom in preview">+</button>
+                <button type="button" class="map-ctrl-btn" disabled aria-label="Zoom out preview">−</button>
+              </div>
               <!-- Clean illustrative vector map grid (replaced by Leaflet map container in Phase 2) -->
               <svg class="map-grid-svg" viewBox="0 0 400 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                 <rect width="400" height="360" fill="#E9F1F7" />

@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://ghost0coder.github.io/LifeCare/blood-requests" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/LifeCare/assets/css/style.css" />
   <link rel="stylesheet" href="/LifeCare/assets/css/responsive.css" />
 </head>
@@ -95,6 +95,7 @@
               <p style="font-size:0.92rem;margin-bottom:1.5rem;">Fill in the demonstration details below to test form validation and live preview rendering.</p>
 
               <form id="bloodRequestForm" novalidate>
+                <div class="form-section-title"><span class="form-section-num">1</span>Patient &amp; Blood Requirement</div>
                 <div class="form-row">
                   <div class="form-group">
                     <label class="form-label" for="reqPatientName">Patient Name or Case ID <span class="required">*</span></label>
@@ -135,57 +136,63 @@
                   </div>
                 </div>
 
-                <div class="form-group">
-                  <label class="form-label" for="reqHospital">Hospital Name <span class="required">*</span></label>
-                  <input type="text" id="reqHospital" name="hospital" class="form-control" placeholder="e.g., Demo Central Medical Center (Placeholder)" required aria-describedby="reqHospitalError" />
-                  <span class="field-error" id="reqHospitalError" role="alert"></span>
+                <div class="form-section-group">
+                  <div class="form-section-title"><span class="form-section-num">2</span>Hospital &amp; Contact Details</div>
+                  <div class="form-group">
+                    <label class="form-label" for="reqHospital">Hospital Name <span class="required">*</span></label>
+                    <input type="text" id="reqHospital" name="hospital" class="form-control" placeholder="e.g., Demo Central Medical Center (Placeholder)" required aria-describedby="reqHospitalError" />
+                    <span class="field-error" id="reqHospitalError" role="alert"></span>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label" for="reqContactName">Contact Person <span class="required">*</span></label>
+                      <input type="text" id="reqContactName" name="contactName" class="form-control" placeholder="e.g., Family Coordinator (Test)" required aria-describedby="reqContactNameError" />
+                      <span class="field-error" id="reqContactNameError" role="alert"></span>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="reqPhone">Contact Number <span class="required">*</span></label>
+                      <input type="tel" id="reqPhone" name="contactPhone" class="form-control" placeholder="e.g., +00 00000 00000" required aria-describedby="reqPhoneError" />
+                      <span class="field-error" id="reqPhoneError" role="alert"></span>
+                    </div>
+                  </div>
                 </div>
 
-                <div class="form-row">
-                  <div class="form-group">
-                    <label class="form-label" for="reqContactName">Contact Person <span class="required">*</span></label>
-                    <input type="text" id="reqContactName" name="contactName" class="form-control" placeholder="e.g., Family Coordinator (Test)" required aria-describedby="reqContactNameError" />
-                    <span class="field-error" id="reqContactNameError" role="alert"></span>
-                  </div>
+                <div class="form-section-group">
+                  <div class="form-section-title"><span class="form-section-num">3</span>Urgency &amp; Additional Notes</div>
+                  <fieldset class="form-group" style="border:0;padding:0;margin-inline:0;">
+                    <legend class="form-label" style="margin-bottom:0.55rem;">Urgency Level <span class="required">*</span></legend>
+                    <div class="urgency-options">
+                      <label class="urgency-option">
+                        <input type="radio" name="urgency" value="Normal" />
+                        <div class="urgency-card">
+                          <strong><span class="urgency-dot normal" aria-hidden="true"></span>Normal</strong>
+                          <span>Planned need (within 48+ hours)</span>
+                        </div>
+                      </label>
+                      <label class="urgency-option">
+                        <input type="radio" name="urgency" value="Urgent" />
+                        <div class="urgency-card">
+                          <strong><span class="urgency-dot urgent" aria-hidden="true"></span>Urgent</strong>
+                          <span>Required within 12–24 hours</span>
+                        </div>
+                      </label>
+                      <label class="urgency-option">
+                        <input type="radio" name="urgency" value="Critical" />
+                        <div class="urgency-card">
+                          <strong><span class="urgency-dot critical" aria-hidden="true"></span>Critical</strong>
+                          <span>Immediate hospital requirement</span>
+                        </div>
+                      </label>
+                    </div>
+                    <span class="field-error" id="reqUrgencyError" role="alert"></span>
+                  </fieldset>
 
                   <div class="form-group">
-                    <label class="form-label" for="reqPhone">Contact Number <span class="required">*</span></label>
-                    <input type="tel" id="reqPhone" name="contactPhone" class="form-control" placeholder="e.g., +00 00000 00000" required aria-describedby="reqPhoneError" />
-                    <span class="field-error" id="reqPhoneError" role="alert"></span>
+                    <label class="form-label" for="reqNotes">Additional Notes (Optional)</label>
+                    <textarea id="reqNotes" name="notes" class="form-control" placeholder="Optional ward reference or hospital desk note (do not enter real sensitive medical data)"></textarea>
                   </div>
-                </div>
-
-                <fieldset class="form-group" style="border:0;padding:0;margin-inline:0;">
-                  <legend class="form-label" style="margin-bottom:0.5rem;">Urgency Level <span class="required">*</span></legend>
-                  <div class="urgency-options">
-                    <label class="urgency-option">
-                      <input type="radio" name="urgency" value="Normal" />
-                      <div class="urgency-card">
-                        <strong>Normal</strong>
-                        <span>Planned need (within 48+ hours)</span>
-                      </div>
-                    </label>
-                    <label class="urgency-option">
-                      <input type="radio" name="urgency" value="Urgent" />
-                      <div class="urgency-card">
-                        <strong>Urgent</strong>
-                        <span>Required within 12–24 hours</span>
-                      </div>
-                    </label>
-                    <label class="urgency-option">
-                      <input type="radio" name="urgency" value="Critical" />
-                      <div class="urgency-card">
-                        <strong>Critical</strong>
-                        <span>Immediate hospital requirement</span>
-                      </div>
-                    </label>
-                  </div>
-                  <span class="field-error" id="reqUrgencyError" role="alert"></span>
-                </fieldset>
-
-                <div class="form-group">
-                  <label class="form-label" for="reqNotes">Additional Notes (Optional)</label>
-                  <textarea id="reqNotes" name="notes" class="form-control" placeholder="Optional ward reference or hospital desk note (do not enter real sensitive medical data)"></textarea>
                 </div>
 
                 <div style="display:flex;gap:0.85rem;flex-wrap:wrap;">

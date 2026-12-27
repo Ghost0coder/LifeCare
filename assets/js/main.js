@@ -767,7 +767,7 @@ function initFindDonorsPage() {
 
         return `
           <article class="donor-card ${activeDonorId === donor.id ? 'highlighted' : ''}" data-donor-id="${escapeHtml(donor.id)}">
-            <div class="blood-badge" aria-label="Blood group ${escapeHtml(donor.bloodGroup)}">${escapeHtml(donor.bloodGroup)}</div>
+            <div class="blood-badge" aria-label="Blood group ${escapeHtml(donor.bloodGroup)}"><span>${escapeHtml(donor.bloodGroup)}</span><span class="blood-badge-label">Group</span></div>
             <div class="donor-card-main">
               <div class="donor-card-top">
                 <div>
@@ -956,13 +956,13 @@ function initHospitalsPage() {
 
     grid.innerHTML = filtered
       .map((h) => {
-        const statusBadge =
-          h.verificationStatus === 'Verification Pending'
-            ? `<span class="badge badge-normal">Verification Pending</span>`
-            : `<span class="badge badge-demo">Demo Placeholder</span>`;
+        const isPending = h.verificationStatus === 'Verification Pending';
+        const statusBadge = isPending
+          ? `<span class="badge badge-normal">Verification Pending</span>`
+          : `<span class="badge badge-demo">Demo Placeholder</span>`;
 
         return `
-          <article class="card card-hover hospital-card">
+          <article class="card card-hover hospital-card ${isPending ? 'pending' : ''}">
             <div class="hospital-card-head">
               <div style="display:flex;gap:0.85rem;align-items:flex-start;">
                 <div class="hospital-icon-wrap" aria-hidden="true">

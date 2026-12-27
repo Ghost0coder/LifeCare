@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://ghost0coder.github.io/LifeCare/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/LifeCare/assets/css/style.css" />
   <link rel="stylesheet" href="/LifeCare/assets/css/responsive.css" />
 </head>
@@ -102,6 +102,7 @@
         </div>
 
         <div class="hero-visual">
+          <div class="hero-image-backdrop" aria-hidden="true"></div>
           <div class="hero-image-frame">
             <img src="/LifeCare/assets/images/hero-blood-donation.jpg" alt="Modern hospital blood donation lounge with nurse caring for a calm donor" />
           </div>
@@ -115,35 +116,35 @@
             </div>
           </div>
           <div class="hero-float-card hero-float-bottom">
-            <div class="float-icon navy" aria-hidden="true">
+            <div class="float-icon green" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 12l2 2 4-4" /><circle cx="12" cy="12" r="9" /></svg>
             </div>
             <div>
-              <div class="float-value">Demo Mode Active</div>
-              <div class="float-label">No personal data exposed</div>
+              <div class="float-value">Privacy-First Demo</div>
+              <div class="float-label">Masked placeholder contacts</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Quick Blood Group Bar -->
-    <section class="section-sm section-white" style="border-bottom:1px solid var(--color-border);">
+    <!-- Quick Blood Group Bridge Card -->
+    <section class="quick-blood-section" aria-label="Quick filter by blood group">
       <div class="container">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:1.25rem;flex-wrap:wrap;">
+        <div class="quick-blood-card">
           <div>
-            <strong style="font-family:var(--font-heading);color:var(--color-navy);font-size:1.05rem;">Quick Filter by Blood Group</strong>
+            <strong style="font-family:var(--font-heading);color:var(--color-navy);font-size:1.05rem;display:block;margin-bottom:0.15rem;">Quick Filter by Blood Group</strong>
             <div style="font-size:0.84rem;color:var(--color-text-subtle);">Jump directly to sample donor records (demonstration data)</div>
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-            <a href="/LifeCare/find-donors?blood=A%2B" class="btn btn-outline btn-sm">A+</a>
-            <a href="/LifeCare/find-donors?blood=A-" class="btn btn-outline btn-sm">A-</a>
-            <a href="/LifeCare/find-donors?blood=B%2B" class="btn btn-outline btn-sm">B+</a>
-            <a href="/LifeCare/find-donors?blood=B-" class="btn btn-outline btn-sm">B-</a>
-            <a href="/LifeCare/find-donors?blood=AB%2B" class="btn btn-outline btn-sm">AB+</a>
-            <a href="/LifeCare/find-donors?blood=AB-" class="btn btn-outline btn-sm">AB-</a>
-            <a href="/LifeCare/find-donors?blood=O%2B" class="btn btn-outline btn-sm">O+</a>
-            <a href="/LifeCare/find-donors?blood=O-" class="btn btn-primary btn-sm">O-</a>
+          <div class="blood-pill-group">
+            <a href="/LifeCare/find-donors?blood=A%2B" class="blood-pill">A+</a>
+            <a href="/LifeCare/find-donors?blood=A-" class="blood-pill">A-</a>
+            <a href="/LifeCare/find-donors?blood=B%2B" class="blood-pill">B+</a>
+            <a href="/LifeCare/find-donors?blood=B-" class="blood-pill">B-</a>
+            <a href="/LifeCare/find-donors?blood=AB%2B" class="blood-pill">AB+</a>
+            <a href="/LifeCare/find-donors?blood=AB-" class="blood-pill">AB-</a>
+            <a href="/LifeCare/find-donors?blood=O%2B" class="blood-pill">O+</a>
+            <a href="/LifeCare/find-donors?blood=O-" class="blood-pill highlight">O-</a>
           </div>
         </div>
       </div>
@@ -238,8 +239,53 @@
       </div>
     </section>
 
+    <!-- Platform Capabilities Feature Grid -->
+    <section class="section section-muted" aria-labelledby="platformFeaturesHeading" style="border-top:1px solid var(--color-border);">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <span class="section-eyebrow navy">Platform Capabilities</span>
+          <h2 class="section-title" id="platformFeaturesHeading">Engineered for Speed, Clarity &amp; Donor Trust</h2>
+          <p class="section-subtitle">Thoughtful healthcare software patterns prepared for real-world hospital verification and backend integration.</p>
+        </div>
+
+        <div class="grid-4 reveal">
+          <article class="feature-card">
+            <div class="feature-icon red" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /></svg>
+            </div>
+            <h3>Privacy-First Architecture</h3>
+            <p>Personal phone numbers and emails stay masked in search views until verified consent-based matching is added.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon navy" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
+            </div>
+            <h3>Map-Ready Discovery</h3>
+            <p>District zone previews align cleanly with planned Leaflet.js and OpenStreetMap interactive routing.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon amber" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>
+            </div>
+            <h3>Urgency-Aware Requests</h3>
+            <p>Structured Normal, Urgent, and Critical priority tiers with accessible client-side validation checks.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon green" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
+            </div>
+            <h3>Verified Health Guides</h3>
+            <p>Editorial awareness reads covering donor preparation, home first-aid readiness, and everyday wellness.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Featured Healthcare Information -->
-    <section class="section section-muted" aria-labelledby="healthInfoHeading">
+    <section class="section section-white" aria-labelledby="healthInfoHeading">
       <div class="container">
         <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:2.25rem;" class="reveal">
           <div class="section-header mb-0">
@@ -309,7 +355,7 @@
     </section>
 
     <!-- Hospital Highlights -->
-    <section class="section section-white" aria-labelledby="hospitalHighlightsHeading">
+    <section class="section section-muted" aria-labelledby="hospitalHighlightsHeading" style="border-top:1px solid var(--color-border);">
       <div class="container">
         <div class="grid-2 reveal" style="align-items:center;gap:2.75rem;">
           <div>
@@ -353,7 +399,7 @@
     </section>
 
     <!-- Call to Action Section -->
-    <section class="section section-muted">
+    <section class="section section-white">
       <div class="container reveal">
         <div class="cta-banner">
           <div>
