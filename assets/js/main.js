@@ -77,7 +77,7 @@ const DEMO_ARTICLES = [
 const HEALTHY_FOODS = [
   { name: 'Spinach', icon: '🥬', tag: 'Iron & Folate', color: '#1e9e5a', info: 'Rich in plant iron, folate, and vitamins A & K that support healthy red blood cell production.', tip: 'Pair with lemon juice or oranges to boost iron absorption.' },
   { name: 'Pomegranate', icon: '🍎', tag: 'Antioxidants', color: '#d7263d', info: 'Packed with vitamin C, potassium, and antioxidants that support circulation and energy.', tip: 'Enjoy fresh seeds as a mid-morning snack.' },
-  { name: 'Beetroot', icon: '🫜', tag: 'Nitrates & Iron', color: '#9d174d', info: 'Contains natural nitrates, folate, and iron supporting healthy blood flow and stamina.', tip: 'Lightly roasted, grated into salads, or blended.' },
+  { name: 'Beetroot', icon: '🍠', tag: 'Nitrates & Iron', color: '#9d174d', info: 'Contains natural nitrates, folate, and iron supporting healthy blood flow and stamina.', tip: 'Lightly roasted, grated into salads, or blended.' },
   { name: 'Dates', icon: '🌴', tag: 'Natural Energy', color: '#92400e', info: 'Good source of natural sugars, iron, fiber, and potassium for quick gentle energy.', tip: 'A great post-donation snack alongside water.' },
   { name: 'Oranges', icon: '🍊', tag: 'Vitamin C', color: '#ea580c', info: 'High in vitamin C, which helps the body absorb non-heme iron from plant foods.', tip: 'Drink fresh or eat whole fruit after iron-rich meals.' },
   { name: 'Lentils (Dal)', icon: '🥣', tag: 'Plant Protein', color: '#b45309', info: 'Excellent everyday staple providing iron, folate, zinc, and steady complex carbohydrates.', tip: 'Add tomatoes or a squeeze of lime when serving.' },
@@ -86,8 +86,8 @@ const HEALTHY_FOODS = [
   { name: 'Watermelon', icon: '🍉', tag: 'Hydration', color: '#e11d48', info: 'Over 90% water with refreshing electrolytes and lycopene to support daily hydration.', tip: 'Helpful on warm days before donating.' },
   { name: 'Almonds', icon: '🌰', tag: 'Healthy Fats', color: '#78350f', info: 'Contains vitamin E, magnesium, iron, and healthy fats for heart and cell wellness.', tip: 'A small unsalted handful daily works well.' },
   { name: 'Broccoli', icon: '🥦', tag: 'Iron + Vit C', color: '#15803d', info: 'Uniquely combines iron with vitamin C and fiber in one nutrient-dense vegetable.', tip: 'Lightly steam to retain vitamin C.' },
-  { name: 'Berries', icon: '🫐', tag: 'Heart Health', color: '#6d28d9', info: 'Rich in anthocyanins, vitamin C, and fiber supporting vascular and immune health.', tip: 'Add to oats or plain yogurt.' },
-  { name: 'Chickpeas', icon: '🫘', tag: 'Iron & Fiber', color: '#a16207', info: 'Filling legume rich in iron, folate, and plant protein supporting long-term blood health.', tip: 'Enjoy spiced, in salads, or as hummus.' },
+  { name: 'Berries', icon: '🍇', tag: 'Heart Health', color: '#6d28d9', info: 'Rich in anthocyanins, vitamin C, and fiber supporting vascular and immune health.', tip: 'Add to oats or plain yogurt.' },
+  { name: 'Chickpeas', icon: '🥗', tag: 'Iron & Fiber', color: '#a16207', info: 'Filling legume rich in iron, folate, and plant protein supporting long-term blood health.', tip: 'Enjoy spiced, in salads, or as hummus.' },
   { name: 'Coconut Water', icon: '🥥', tag: 'Electrolytes', color: '#0f766e', info: 'Natural, light hydrating drink containing potassium and sodium to replenish fluids.', tip: 'Great refresher after donating on hot days.' },
   { name: 'Pumpkin Seeds', icon: '🌻', tag: 'Iron & Zinc', color: '#4d7c0f', info: 'Small nutrient powerhouse high in iron, magnesium, and zinc for recovery.', tip: 'Sprinkle over fruit bowls or porridge.' },
   { name: 'Plain Water', icon: '💧', tag: 'Essential', color: '#1a73e8', info: 'Staying well hydrated keeps blood volume steady and reduces post-donation dizziness.', tip: 'Aim for steady sips throughout the day.' }
