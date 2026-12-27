@@ -7,54 +7,56 @@
    ========================================================================== */
 
 :root {
-  /* Original v2.0 Brand Color Grading */
+  /* Exact User Color Palette */
   --navy: #102746;
-  --navy-deep: #0b1b33;
-  --navy-mid: #17345c;
-  --navy-light: #224678;
-  --navy-soft: #eef2f8;
+  --red: #D9253B;
+  --bg: #F7F9FC;
+  --card: #FFFFFF;
+  --muted: #64748B;
 
-  --red: #d9253b;
-  --red-bright: #ec3a50;
-  --red-deep: #b61c30;
-  --red-soft: #fdf2f4;
-  --red-border: #f7c7ce;
+  /* Derived Surface & Hover States from Palette */
+  --navy-deep: #102746;
+  --navy-mid: #16335A;
+  --navy-light: #1F4270;
+  --navy-soft: #EEF2F7;
 
-  /* Semantic Aliases mapped to Original Palette */
+  --red-bright: #D9253B;
+  --red-deep: #B81E31;
+  --red-soft: rgba(217, 37, 59, 0.08);
+  --red-border: rgba(217, 37, 59, 0.24);
+
+  /* Semantic Aliases */
   --dark: #102746;
-  --rose: #f1f5fb;
-  --rose-border: rgba(16, 39, 70, 0.14);
-  --peach: #ffd6dc;
-  --bg: #f7f9fc;
-  --card: #ffffff;
-  --ink: #1e293b;
-  --muted: #526277;
-  --line: rgba(16, 39, 70, 0.09);
-  --input-bg: #ffffff;
-  --input-border: rgba(16, 39, 70, 0.18);
-  --table-zebra: #f4f7fb;
-  --nav-bg: rgba(255, 255, 255, 0.9);
+  --rose: #F7F9FC;
+  --rose-border: rgba(16, 39, 70, 0.12);
+  --peach: #D9253B;
+  --ink: #102746;
+  --line: rgba(16, 39, 70, 0.1);
+  --input-bg: #FFFFFF;
+  --input-border: rgba(100, 116, 139, 0.35);
+  --table-zebra: #F7F9FC;
+  --nav-bg: rgba(255, 255, 255, 0.94);
 
   --shadow-card: 0 2px 6px rgba(16, 39, 70, 0.04), 0 10px 24px rgba(16, 39, 70, 0.05);
   --shadow-card-hover: 0 6px 14px rgba(16, 39, 70, 0.06), 0 18px 36px rgba(16, 39, 70, 0.09);
-  --shadow-header: 0 4px 18px rgba(11, 27, 51, 0.22);
+  --shadow-header: 0 4px 18px rgba(16, 39, 70, 0.18);
 
-  /* Pin Colors */
-  --pin-a: #d9253b;
-  --pin-b: #1d4ed8;
-  --pin-ab: #7c3aed;
-  --pin-o: #0d9488;
+  /* Pin Colors (anchored to palette) */
+  --pin-a: #D9253B;
+  --pin-b: #102746;
+  --pin-ab: #64748B;
+  --pin-o: #1E3A5F;
 
   /* Semantic Status */
-  --ok-bg: #ecfdf7;
-  --ok-border: #a7ebda;
-  --ok-ink: #0d7a66;
-  --warn-bg: #fffbeb;
-  --warn-border: #fde19a;
-  --warn-ink: #92400e;
-  --info-bg: #eff6ff;
-  --info-border: #c3dafe;
-  --info-ink: #1e3a8a;
+  --ok-bg: #ECFDF5;
+  --ok-border: #A7F3D0;
+  --ok-ink: #0F766E;
+  --warn-bg: #FFFBEB;
+  --warn-border: #FDE68A;
+  --warn-ink: #92400E;
+  --info-bg: #F7F9FC;
+  --info-border: rgba(16, 39, 70, 0.2);
+  --info-ink: #102746;
 
   /* Typography — Original Manrope + Inter */
   --font-heading: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -192,8 +194,8 @@ body.dark code {
 /* Header (Deep Medical Navy)
    ========================================================================== */
 .lc-header {
-  background: linear-gradient(100deg, #0b1b33 0%, #102746 65%, #17345c 100%);
-  color: #fff;
+  background: #102746;
+  color: #FFFFFF;
   padding: 14px 20px;
   box-shadow: var(--shadow-header);
   position: relative;
@@ -224,10 +226,10 @@ body.dark .lc-header {
 .drop {
   width: 22px;
   height: 22px;
-  background: linear-gradient(135deg, #ec3a50, #d9253b);
+  background: #D9253B;
   border-radius: 50% 0 50% 50%;
   transform: rotate(-45deg);
-  box-shadow: 0 0 14px rgba(217, 37, 59, 0.55);
+  box-shadow: 0 0 14px rgba(217, 37, 59, 0.45);
   animation: throb 2.4s infinite ease-in-out;
   flex-shrink: 0;
   margin-left: 3px;
@@ -334,8 +336,8 @@ body.dark .lc-nav a:hover {
 }
 
 .lc-nav a.on {
-  background: linear-gradient(135deg, #e22d43, #c41d32);
-  color: #fff;
+  background: #D9253B;
+  color: #FFFFFF;
   box-shadow: 0 4px 12px rgba(217, 37, 59, 0.26);
 }
 
@@ -476,12 +478,12 @@ body.dark .lc-nav a:hover {
   padding: 40px 36px;
   border-radius: var(--radius-hero);
   background:
-    radial-gradient(circle at 86% 24%, rgba(217, 37, 59, 0.34), transparent 42%),
+    radial-gradient(circle at 86% 24%, rgba(217, 37, 59, 0.26), transparent 44%),
     radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(135deg, #0b1b33 0%, #102746 58%, #193760 100%);
+    #102746;
   background-size: 100% 100%, 26px 26px, 100% 100%;
-  color: #fff;
-  box-shadow: 0 20px 44px rgba(11, 27, 51, 0.24);
+  color: #FFFFFF;
+  box-shadow: 0 20px 44px rgba(16, 39, 70, 0.22);
   margin-bottom: 18px;
   overflow: hidden;
   position: relative;
@@ -514,7 +516,7 @@ body.dark .lc-nav a:hover {
 
 .hero h2 em {
   font-style: normal;
-  color: #ff6b7e;
+  color: #D9253B;
   display: block;
 }
 
@@ -578,14 +580,15 @@ body.dark .lc-nav a:hover {
   font-family: var(--font-heading);
   font-size: 0.9rem;
   font-weight: 700;
-  background: linear-gradient(135deg, #e22d43, #c41d32);
-  color: #fff;
-  box-shadow: 0 6px 16px rgba(217, 37, 59, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  transition: transform 180ms var(--ease), box-shadow 180ms var(--ease);
+  background: #D9253B;
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(217, 37, 59, 0.24);
+  transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), background 160ms ease;
   white-space: nowrap;
 }
 
 .btn:hover {
+  background: #B81E31;
   transform: translateY(-2px);
   box-shadow: 0 10px 24px rgba(217, 37, 59, 0.32);
 }
@@ -693,8 +696,8 @@ body.dark .btn.outline:hover {
 }
 
 .chip-btn.on {
-  background: linear-gradient(135deg, #e22d43, #c41d32);
-  color: #fff;
+  background: #D9253B;
+  color: #FFFFFF;
   border-color: transparent;
   box-shadow: 0 6px 14px rgba(217, 37, 59, 0.25);
 }
@@ -709,12 +712,12 @@ body.dark .btn.outline:hover {
 }
 
 .stats > div {
-  background: linear-gradient(145deg, #102746, #0b1b33);
-  color: #fff;
+  background: #102746;
+  color: #FFFFFF;
   border-radius: var(--radius-card);
   padding: 22px 16px;
   text-align: center;
-  box-shadow: 0 10px 24px rgba(11, 27, 51, 0.16);
+  box-shadow: 0 10px 24px rgba(16, 39, 70, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -728,7 +731,7 @@ body.dark .stats > div {
   font-family: var(--font-heading);
   font-size: 2.15rem;
   font-weight: 800;
-  color: #ff6b7e;
+  color: #D9253B;
   line-height: 1.08;
   font-variant-numeric: tabular-nums;
   margin-bottom: 4px;
@@ -947,10 +950,10 @@ body.dark .j-dot {
   padding: 30px 30px;
   border-radius: var(--radius-cta);
   background:
-    radial-gradient(circle at 92% 50%, rgba(217, 37, 59, 0.34), transparent 48%),
-    linear-gradient(135deg, #0b1b33, #102746 65%, #17345c);
-  color: #fff;
-  box-shadow: 0 14px 32px rgba(11, 27, 51, 0.22);
+    radial-gradient(circle at 92% 50%, rgba(217, 37, 59, 0.26), transparent 48%),
+    #102746;
+  color: #FFFFFF;
+  box-shadow: 0 14px 32px rgba(16, 39, 70, 0.2);
   margin: 24px 0;
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -1213,8 +1216,8 @@ body.dark input:focus, body.dark select:focus, body.dark textarea:focus {
   height: 40px;
   padding: 0 10px;
   border-radius: 11px;
-  background: linear-gradient(135deg, #e22d43, #c41d32);
-  color: #fff;
+  background: #D9253B;
+  color: #FFFFFF;
   font-family: var(--font-heading);
   font-weight: 800;
   font-size: 0.94rem;
@@ -1234,8 +1237,8 @@ body.dark input:focus, body.dark select:focus, body.dark textarea:focus {
 }
 
 .mapwrap-head {
-  background: linear-gradient(120deg, #102746, #193760);
-  color: #fff;
+  background: #102746;
+  color: #FFFFFF;
   padding: 13px 18px;
   display: flex;
   align-items: center;
@@ -1494,7 +1497,7 @@ body.dark .fa-card h4 { color: #f1f5f9; }
 
 .chart-fill {
   width: 100%;
-  background: linear-gradient(180deg, #e22d43, #102746);
+  background: #D9253B;
   border-radius: 8px 8px 0 0;
 }
 
@@ -1561,12 +1564,12 @@ body.dark .fa-card h4 { color: #f1f5f9; }
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #e22d43, #c41d32);
-  color: #fff;
+  background: #D9253B;
+  color: #FFFFFF;
   display: grid;
   place-items: center;
   font-size: 1.5rem;
-  box-shadow: 0 8px 20px rgba(217, 37, 59, 0.38);
+  box-shadow: 0 8px 20px rgba(217, 37, 59, 0.36);
   border: 3px solid var(--card);
 }
 
@@ -1598,8 +1601,8 @@ body.dark .fa-card h4 { color: #f1f5f9; }
 /* Footer (Deep Medical Navy)
    ========================================================================== */
 .lc-footer {
-  background: #0b1b33;
-  color: rgba(226, 232, 240, 0.82);
+  background: #102746;
+  color: rgba(255, 255, 255, 0.78);
   text-align: center;
   padding: 32px 18px 88px;
   font-size: 0.88rem;
