@@ -1,98 +1,42 @@
 /* ==========================================================================
    LifeCare — Client-Side Form Validation
-   Plain Vanilla JS (Accessible ARIA errors, NO persistent data storage)
+   NO personal donor data is stored or transmitted.
    ========================================================================== */
 
 'use strict';
 
 (function () {
-  const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  const PHONE_REGEX = /^[+]?[\d\s\-()]{7,18}$/;
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const PHONE_RE = /^[+]?[\d\s\-()]{7,18}$/;
 
-  function setFieldError(field, message) {
-    if (!field) return false;
-    const errorEl = document.getElementById(`${field.id}Error`);
-    const isCheckbox = field.type === 'checkbox';
-    const wrapper = isCheckbox ? field.closest('.checkbox-group') : null;
-
-    if (message) {
-      field.setAttribute('aria-invalid', 'true');
-      field.classList.add('is-invalid');
-      field.classList.remove('is-valid');
-      wrapper?.classList.add('is-invalid');
-      if (errorEl) {
-        errorEl.textContent = message;
-        errorEl.classList.add('visible');
-      }
+  function setErr(el, msg) {
+    if (!el) return false;
+    const err = document.getElementById(`${el.id}Error`);
+    if (msg) {
+      el.classList.add('is-invalid');
+      el.setAttribute('aria-invalid', 'true');
+      if (err) { err.textContent = msg; err.classList.add('visible'); }
       return false;
     }
-
-    field.removeAttribute('aria-invalid');
-    field.classList.remove('is-invalid');
-    if (field.value && !isCheckbox) field.classList.add('is-valid');
-    wrapper?.classList.remove('is-invalid');
-    if (errorEl) {
-      errorEl.textContent = '';
-      errorEl.classList.remove('visible');
-    }
+    el.classList.remove('is-invalid');
+    el.removeAttribute('aria-invalid');
+    if (err) { err.textContent = ''; err.classList.remove('visible'); }
     return true;
   }
 
-  function validateText(field, label, minLen = 2) {
-    const val = field.value.trim();
-    if (!val) return setFieldError(field, `Please enter ${label}.`);
-    if (val.length < minLen) return setFieldError(field, `${label} must be at least ${minLen} characters.`);
-    return setFieldError(field, '');
+  function makeHexId() {
+    const chars = '0123456789abcdef';
+    let out = '';
+    for (let i = 0; i < 20; i++) out += chars[Math.floor(Math.random() * 16)];
+    return out;
   }
 
-  function validateSelect(field, label) {
-    if (!field.value) return setFieldError(field, `Please select ${label}.`);
-    return setFieldError(field, '');
+  function maskPhone(p) {
+    const d = p.replace(/\D/g, '');
+    return d.length < 4 ? 'Masked' : `${'*'.repeat(Math.max(d.length - 4, 4))}${d.slice(-4)}`;
   }
 
-  function validatePhone(field) {
-    const val = field.value.trim();
-    if (!val) return setFieldError(field, 'Please enter a contact number.');
-    const digits = val.replace(/\D/g, '');
-    if (!PHONE_REGEX.test(val) || digits.length < 7 || digits.length > 15) {
-      return setFieldError(field, 'Enter a valid phone number (7–15 digits).');
-    }
-    return setFieldError(field, '');
-  }
-
-  function validateEmail(field, required = true) {
-    const val = field.value.trim();
-    if (!val) {
-      return required
-        ? setFieldError(field, 'Please enter an email address.')
-        : setFieldError(field, '');
-    }
-    if (!EMAIL_REGEX.test(val)) {
-      return setFieldError(field, 'Please enter a valid email address (e.g., name@example.com).');
-    }
-    return setFieldError(field, '');
-  }
-
-  function validateAgeOrUnits(field, label, min, max) {
-    if (!field) return true;
-    const raw = field.value.trim();
-    if (!raw && !field.required) return setFieldError(field, '');
-    const num = Number(raw);
-    if (!Number.isFinite(num) || num < min || num > max) {
-      return setFieldError(field, `${label} must be between ${min} and ${max}.`);
-    }
-    return setFieldError(field, '');
-  }
-
-  function maskPhone(value) {
-    const digits = value.replace(/\D/g, '');
-    if (digits.length < 4) return 'Masked';
-    return `${'*'.repeat(Math.max(digits.length - 4, 4))}${digits.slice(-4)}`;
-  }
-
-  /* 1. Donor Registration Form (register.html)
-     ======================================================================== */
-  function setupDonorRegistrationForm() {
+  function initRegister() {
     const form = document.getElementById('donorRegistrationForm');
     if (!form) return;
 
@@ -102,224 +46,121 @@
     const phone = document.getElementById('donorPhone');
     const email = document.getElementById('donorEmail');
     const age = document.getElementById('donorAge');
+    const weight = document.getElementById('donorWeight');
+    const hb = document.getElementById('donorHb');
     const consent = document.getElementById('donorConsent');
-    const confirmPanel = document.getElementById('donorConfirmPanel');
-    const confirmSummary = document.getElementById('donorConfirmSummary');
+    const result = document.getElementById('donorConfirmPanel');
 
-    const validators = [
-      [fullName, () => validateText(fullName, 'your full name', 3)],
-      [bloodGroup, () => validateSelect(bloodGroup, 'a blood group')],
-      [district, () => validateSelect(district, 'a district')],
-      [phone, () => validatePhone(phone)],
-      [email, () => validateEmail(email, true)],
-      [age, () => validateAgeOrUnits(age, 'Age', 18, 65)],
-      [
-        consent,
-        () =>
-          consent.checked
-            ? setFieldError(consent, '')
-            : setFieldError(consent, 'You must confirm consent for contact-sharing rules before previewing registration.')
-      ]
-    ];
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let ok = true;
+      ok = setErr(fullName, fullName.value.trim().length >= 3 ? '' : 'Enter your full name (3+ characters).') && ok;
+      ok = setErr(bloodGroup, bloodGroup.value ? '' : 'Select a blood group.') && ok;
+      ok = setErr(district, district.value ? '' : 'Select a district.') && ok;
+      ok = setErr(phone, PHONE_RE.test(phone.value.trim()) ? '' : 'Enter a valid phone number.') && ok;
+      ok = setErr(email, EMAIL_RE.test(email.value.trim()) ? '' : 'Enter a valid email address.') && ok;
+      if (age?.value) ok = setErr(age, Number(age.value) >= 18 && Number(age.value) <= 65 ? '' : 'Age must be 18–65.') && ok;
+      if (weight?.value) ok = setErr(weight, Number(weight.value) >= 45 ? '' : 'Weight generally needs to be ≥ 45 kg.') && ok;
+      ok = setErr(consent, consent.checked ? '' : 'Please confirm consent for contact-sharing rules.') && ok;
 
-    validators.forEach(([field, fn]) => {
-      if (!field) return;
-      const evt = field.tagName === 'SELECT' || field.type === 'checkbox' ? 'change' : 'blur';
-      field.addEventListener(evt, fn);
-      field.addEventListener('input', () => {
-        if (field.classList.contains('is-invalid')) fn();
-      });
-    });
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      let allValid = true;
-      let firstInvalid = null;
-
-      validators.forEach(([field, fn]) => {
-        if (!field) return;
-        const ok = fn();
-        if (!ok) {
-          allValid = false;
-          if (!firstInvalid) firstInvalid = field;
-        }
-      });
-
-      if (!allValid) {
-        firstInvalid?.focus();
-        confirmPanel?.classList.remove('visible');
-        if (typeof showToast === 'function') {
-          showToast('Please review the highlighted fields before submitting.', 'danger');
-        }
+      if (!ok) {
+        if (typeof showToast === 'function') showToast('Please fix the highlighted fields.');
         return;
       }
 
-      // Render non-persistent preview confirmation (do NOT store in localStorage or send anywhere)
-      if (confirmSummary) {
-        const escape = typeof escapeHtml === 'function' ? escapeHtml : (v) => String(v);
-        confirmSummary.innerHTML = `
-          <div><strong>Full Name:</strong> ${escape(fullName.value.trim())}</div>
-          <div><strong>Blood Group:</strong> ${escape(bloodGroup.value)}</div>
-          <div><strong>District:</strong> ${escape(district.value)}</div>
-          <div><strong>Contact:</strong> ${escape(maskPhone(phone.value))} (Masked in preview)</div>
-          <div><strong>Email:</strong> ${escape(email.value.trim())}</div>
-          <div><strong>Consent Confirmed:</strong> Yes</div>
+      const eligNotes = [];
+      if (hb?.value && Number(hb.value) < 12.5) eligNotes.push('Haemoglobin < 12.5 g/dL (check with blood bank doctor).');
+
+      if (result) {
+        result.style.display = 'block';
+        result.innerHTML = `
+          <div class="card ok" style="margin-top:16px;">
+            <strong>✓ Registration Preview Validated (Not Saved)</strong>
+            <p style="margin:6px 0 0;font-size:0.9rem;">
+              ${typeof esc === 'function' ? esc(fullName.value.trim()) : fullName.value} • Blood Group <b>${bloodGroup.value}</b> • ${district.value} • Contact: ${maskPhone(phone.value)}
+            </p>
+            ${eligNotes.length ? `<p class="note" style="margin:6px 0 0;">Note: ${eligNotes.join(' ')}</p>` : ''}
+            <p class="note" style="margin:6px 0 0;">Demo only — no personal data was stored or transmitted.</p>
+          </div>
         `;
+        result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
-
-      confirmPanel?.classList.add('visible');
-      confirmPanel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-      if (typeof showToast === 'function') {
-        showToast('Validation passed! Demo preview only — no personal data was stored.', 'success');
-      }
-
+      if (typeof showToast === 'function') showToast('Validated! No data was stored.');
       form.reset();
-      form.querySelectorAll('.is-valid').forEach((el) => el.classList.remove('is-valid'));
-    });
-
-    form.addEventListener('reset', () => {
-      form.querySelectorAll('.is-invalid, .is-valid').forEach((el) => {
-        el.classList.remove('is-invalid', 'is-valid');
-        el.removeAttribute('aria-invalid');
-      });
-      form.querySelectorAll('.field-error.visible').forEach((el) => {
-        el.textContent = '';
-        el.classList.remove('visible');
-      });
     });
   }
 
-  /* 2. Blood Request Form (blood-requests.html)
-     ======================================================================== */
-  function setupBloodRequestForm() {
+  function initBloodRequest() {
     const form = document.getElementById('bloodRequestForm');
     if (!form) return;
 
-    const patientName = document.getElementById('reqPatientName');
-    const bloodGroup = document.getElementById('reqBloodGroup');
+    const patient = document.getElementById('reqPatientName');
+    const bg = document.getElementById('reqBloodGroup');
     const units = document.getElementById('reqUnits');
-    const district = document.getElementById('reqDistrict');
-    const hospital = document.getElementById('reqHospital');
-    const contactName = document.getElementById('reqContactName');
-    const contactPhone = document.getElementById('reqPhone');
-    const confirmPanel = document.getElementById('requestConfirmPanel');
-    const confirmSummary = document.getElementById('requestConfirmSummary');
+    const dist = document.getElementById('reqDistrict');
+    const hosp = document.getElementById('reqHospital');
+    const cName = document.getElementById('reqContactName');
+    const cPhone = document.getElementById('reqPhone');
+    const result = document.getElementById('requestConfirmPanel');
 
-    function validateUrgency() {
-      const checked = form.querySelector('input[name="urgency"]:checked');
-      const errorEl = document.getElementById('reqUrgencyError');
-      if (!checked) {
-        if (errorEl) {
-          errorEl.textContent = 'Please choose an urgency level.';
-          errorEl.classList.add('visible');
-        }
-        return false;
-      }
-      if (errorEl) {
-        errorEl.textContent = '';
-        errorEl.classList.remove('visible');
-      }
-      return true;
-    }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let ok = true;
+      ok = setErr(patient, patient.value.trim().length >= 2 ? '' : 'Enter patient name or case reference.') && ok;
+      ok = setErr(bg, bg.value ? '' : 'Select required blood group.') && ok;
+      ok = setErr(units, Number(units.value) >= 1 && Number(units.value) <= 10 ? '' : 'Enter 1–10 units.') && ok;
+      ok = setErr(dist, dist.value ? '' : 'Select district.') && ok;
+      ok = setErr(hosp, hosp.value.trim().length >= 3 ? '' : 'Enter hospital name.') && ok;
+      ok = setErr(cName, cName.value.trim().length >= 2 ? '' : 'Enter contact person name.') && ok;
+      ok = setErr(cPhone, PHONE_RE.test(cPhone.value.trim()) ? '' : 'Enter valid phone number.') && ok;
 
-    const validators = [
-      [patientName, () => validateText(patientName, 'patient name or reference', 2)],
-      [bloodGroup, () => validateSelect(bloodGroup, 'the required blood group')],
-      [units, () => validateAgeOrUnits(units, 'Units required', 1, 10)],
-      [district, () => validateSelect(district, 'a district')],
-      [hospital, () => validateText(hospital, 'the hospital name', 3)],
-      [contactName, () => validateText(contactName, 'a contact person name', 2)],
-      [contactPhone, () => validatePhone(contactPhone)]
-    ];
-
-    validators.forEach(([field, fn]) => {
-      if (!field) return;
-      const evt = field.tagName === 'SELECT' ? 'change' : 'blur';
-      field.addEventListener(evt, fn);
-      field.addEventListener('input', () => {
-        if (field.classList.contains('is-invalid')) fn();
-      });
-    });
-
-    form.querySelectorAll('input[name="urgency"]').forEach((radio) => {
-      radio.addEventListener('change', validateUrgency);
-    });
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      let allValid = true;
-      let firstInvalid = null;
-
-      validators.forEach(([field, fn]) => {
-        if (!field) return;
-        const ok = fn();
-        if (!ok) {
-          allValid = false;
-          if (!firstInvalid) firstInvalid = field;
-        }
-      });
-
-      const urgencyOk = validateUrgency();
-      if (!urgencyOk) {
-        allValid = false;
-        if (!firstInvalid) firstInvalid = form.querySelector('input[name="urgency"]');
+      const urgEl = form.querySelector('input[name="urgency"]:checked');
+      const urgErr = document.getElementById('reqUrgencyError');
+      if (!urgEl) {
+        if (urgErr) { urgErr.textContent = 'Select an urgency level.'; urgErr.classList.add('visible'); }
+        ok = false;
+      } else if (urgErr) {
+        urgErr.textContent = ''; urgErr.classList.remove('visible');
       }
 
-      if (!allValid) {
-        firstInvalid?.focus();
-        confirmPanel?.classList.remove('visible');
-        if (typeof showToast === 'function') {
-          showToast('Please complete all required request fields.', 'danger');
-        }
+      if (!ok) {
+        if (typeof showToast === 'function') showToast('Please complete all required fields.');
         return;
       }
 
-      const urgencyVal = form.querySelector('input[name="urgency"]:checked').value;
-      const escape = typeof escapeHtml === 'function' ? escapeHtml : (v) => String(v);
-      const today = new Date().toISOString().slice(0, 10);
-
-      if (confirmSummary) {
-        confirmSummary.innerHTML = `
-          <div><strong>Patient / Ref:</strong> ${escape(patientName.value.trim())}</div>
-          <div><strong>Blood Group:</strong> ${escape(bloodGroup.value)} (${escape(units.value)} unit(s))</div>
-          <div><strong>District:</strong> ${escape(district.value)}</div>
-          <div><strong>Hospital:</strong> ${escape(hospital.value.trim())}</div>
-          <div><strong>Urgency:</strong> ${escape(urgencyVal)}</div>
-          <div><strong>Contact:</strong> ${escape(contactName.value.trim())} (${escape(maskPhone(contactPhone.value))})</div>
-        `;
-      }
-
-      // Preview inside the current page session board only (no storage or backend)
+      const id = makeHexId();
       if (typeof window.LifeCareAddPreviewRequest === 'function') {
         window.LifeCareAddPreviewRequest({
-          id: `REQ-PREVIEW-${Math.floor(300 + Math.random() * 699)}`,
-          patient: patientName.value.trim(),
-          bloodGroup: bloodGroup.value,
+          id,
+          patient: patient.value.trim(),
+          bloodGroup: bg.value,
           units: Number(units.value),
-          district: district.value,
-          hospital: hospital.value.trim(),
-          urgency: urgencyVal,
-          status: 'Preview Only',
-          date: today,
+          district: dist.value,
+          hospital: hosp.value.trim(),
+          urgency: urgEl.value,
+          status: 'Pending',
+          date: new Date().toISOString().slice(0, 10),
           isSessionPreview: true
         });
       }
 
-      confirmPanel?.classList.add('visible');
-      confirmPanel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-      if (typeof showToast === 'function') {
-        showToast('Request validated and previewed in-memory (not saved to a server).', 'success');
+      if (result) {
+        result.style.display = 'block';
+        result.innerHTML = `
+          <div class="card ok" style="margin-top:16px;">
+            <strong>✓ Preview Request Created (Session Only)</strong>
+            <p style="margin:6px 0 0;font-size:0.9rem;">Tracking ID: <code>${id}</code> — paste this ID in the status lookup box to test tracking.</p>
+          </div>
+        `;
+        result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
-
+      if (typeof showToast === 'function') showToast('Preview tracking ID generated!');
       form.reset();
-      form.querySelectorAll('.is-valid').forEach((el) => el.classList.remove('is-valid'));
     });
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    setupDonorRegistrationForm();
-    setupBloodRequestForm();
+    initRegister();
+    initBloodRequest();
   });
 })();

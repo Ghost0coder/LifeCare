@@ -1,452 +1,117 @@
 /* ==========================================================================
    LifeCare — Core JavaScript & Demonstration Data
-   Plain Vanilla JS (No frameworks)
-   Note: All datasets below are fictional DEMONSTRATION DATA only.
-   No personal donor information or real hospital contact details are used.
+   Plain Vanilla JS (Zero Frameworks)
+   Note: All donor, request, and hospital records are fictional DEMO DATA.
+   No personal donor information is stored or exposed publicly.
    ========================================================================== */
 
 'use strict';
 
-/* Demonstration Datasets (Future source: PHP + MySQL API)
-   ========================================================================== */
 const LIFECARE_DISTRICTS = [
-  'Central District',
-  'North Metro',
-  'South Bay',
-  'East Valley',
-  'Westbrook',
-  'Riverside',
-  'Highland',
-  'Coastal District'
+  'Thiruvananthapuram', 'Kollam', 'Pathanamthitta', 'Alappuzha',
+  'Kottayam', 'Idukki', 'Ernakulam', 'Thrissur',
+  'Palakkad', 'Malappuram', 'Kozhikode', 'Wayanad',
+  'Kannur', 'Kasaragod'
 ];
 
 const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 
+const COMPAT = {
+  'A+':  { give: ['A+', 'AB+'], take: ['A+', 'A-', 'O+', 'O-'] },
+  'A-':  { give: ['A+', 'A-', 'AB+', 'AB-'], take: ['A-', 'O-'] },
+  'B+':  { give: ['B+', 'AB+'], take: ['B+', 'B-', 'O+', 'O-'] },
+  'B-':  { give: ['B+', 'B-', 'AB+', 'AB-'], take: ['B-', 'O-'] },
+  'AB+': { give: ['AB+'], take: BLOOD_GROUPS },
+  'AB-': { give: ['AB+', 'AB-'], take: ['A-', 'B-', 'AB-', 'O-'] },
+  'O+':  { give: ['O+', 'A+', 'B+', 'AB+'], take: ['O+', 'O-'] },
+  'O-':  { give: BLOOD_GROUPS, take: ['O-'] }
+};
+
+const THOUGHTS = [
+  '“One pint of blood can help save up to three lives.”',
+  '“You don’t need a cape to be a hero — just twenty minutes and a willing heart.”',
+  '“The blood you donate today gives someone another tomorrow.”',
+  '“Kindness flows strongest when shared freely with strangers.”',
+  '“Healthy habits keep you ready to help when your community needs you.”',
+  '“Every drop counts. Every donor matters.”'
+];
+
 const DEMO_DONORS = [
-  {
-    id: 'LC-DEMO-101',
-    name: 'Sample Donor #101 (Demo)',
-    bloodGroup: 'O+',
-    district: 'Central District',
-    area: 'Civic Center Zone (Sample)',
-    status: 'Available',
-    lastDonation: '2026-07-14',
-    donationsCount: 6,
-    maskedContact: 'Masked — Placeholder Only (+00 XXXX 0101)',
-    mapX: 48,
-    mapY: 46
-  },
-  {
-    id: 'LC-DEMO-102',
-    name: 'Sample Donor #102 (Demo)',
-    bloodGroup: 'A+',
-    district: 'North Metro',
-    area: 'Green Park Sector (Sample)',
-    status: 'Available',
-    lastDonation: '2026-08-02',
-    donationsCount: 4,
-    maskedContact: 'Masked — Placeholder Only (+00 XXXX 0102)',
-    mapX: 54,
-    mapY: 22
-  },
-  {
-    id: 'LC-DEMO-103',
-    name: 'Sample Donor #103 (Demo)',
-    bloodGroup: 'B-',
-    district: 'Coastal District',
-    area: 'Harbor Avenue (Sample)',
-    status: 'Available',
-    lastDonation: '2026-06-21',
-    donationsCount: 8,
-    maskedContact: 'Masked — Placeholder Only (+00 XXXX 0103)',
-    mapX: 20,
-    mapY: 68
-  },
-  {
-    id: 'LC-DEMO-104',
-    name: 'Sample Donor #104 (Demo)',
-    bloodGroup: 'AB+',
-    district: 'East Valley',
-    area: 'Lakeside Road (Sample)',
-    status: 'Cooldown',
-    lastDonation: '2026-11-18',
-    donationsCount: 3,
-    maskedContact: 'Masked — Placeholder Only (+00 XXXX 0104)',
-    mapX: 78,
-    mapY: 42
-  },
-  {
-    id: 'LC-DEMO-105',
-    name: 'Sample Donor #105 (Demo)',
-    bloodGroup: 'O-',
-    district: 'South Bay',
-    area: 'South Gate Block (Sample)',
-    status: 'Available',
-    lastDonation: '2026-05-10',
-    donationsCount: 11,
-    maskedContact: 'Masked — Placeholder Only (+00 XXXX 0105)',
-    mapX: 58,
-    mapY: 79
-  },
-  {
-    id: 'LC-DEMO-106',
-    name: 'Sample Donor #106 (Demo)',
-    bloodGroup: 'A-',
-    district: 'Westbrook',
-    area: 'West Hill Lane (Sample)',
-    status: 'Available',
-    lastDonation: '2026-08-19',
-    donationsCount: 5,
-    maskedContact: 'Masked — Placeholder Only (+00 XXXX 0106)',
-    mapX: 24,
-    mapY: 34
-  },
-  {
-    id: 'LC-DEMO-107',
-    name: 'Sample Donor #107 (Demo)',
-    bloodGroup: 'B+',
-    district: 'Riverside',
-    area: 'Bridgeview Ward (Sample)',
-    status: 'Cooldown',
-    lastDonation: '2026-11-29',
-    donationsCount: 2,
-    maskedContact: 'Masked — Placeholder Only (+00 XXXX 0107)',
-    mapX: 68,
-    mapY: 62
-  },
-  {
-    id: 'LC-DEMO-108',
-    name: 'Sample Donor #108 (Demo)',
-    bloodGroup: 'AB-',
-    district: 'Highland',
-    area: 'Summit Square (Sample)',
-    status: 'Available',
-    lastDonation: '2026-04-28',
-    donationsCount: 7,
-    maskedContact: 'Masked — Placeholder Only (+00 XXXX 0108)',
-    mapX: 35,
-    mapY: 20
-  },
-  {
-    id: 'LC-DEMO-109',
-    name: 'Sample Donor #109 (Demo)',
-    bloodGroup: 'O+',
-    district: 'North Metro',
-    area: 'Cedar Crossing (Sample)',
-    status: 'Available',
-    lastDonation: '2026-07-30',
-    donationsCount: 9,
-    maskedContact: 'Masked — Placeholder Only (+00 XXXX 0109)',
-    mapX: 43,
-    mapY: 30
-  },
-  {
-    id: 'LC-DEMO-110',
-    name: 'Sample Donor #110 (Demo)',
-    bloodGroup: 'B+',
-    district: 'Central District',
-    area: 'Station Road (Sample)',
-    status: 'Available',
-    lastDonation: '2026-06-11',
-    donationsCount: 5,
-    maskedContact: 'Masked — Placeholder Only (+00 XXXX 0110)',
-    mapX: 52,
-    mapY: 54
-  }
+  { id: 'LC-101', name: 'Sample Donor #101 (Demo)', bloodGroup: 'O+', district: 'Ernakulam', area: 'Civic Zone (Sample)', status: 'Available', lastDonation: '2026-07-14', donationsCount: 6, maskedContact: 'Masked (+00 XXXX 0101)', mapX: 46, mapY: 54 },
+  { id: 'LC-102', name: 'Sample Donor #102 (Demo)', bloodGroup: 'A+', district: 'Thiruvananthapuram', area: 'Park Sector (Sample)', status: 'Available', lastDonation: '2026-08-02', donationsCount: 4, maskedContact: 'Masked (+00 XXXX 0102)', mapX: 62, mapY: 86 },
+  { id: 'LC-103', name: 'Sample Donor #103 (Demo)', bloodGroup: 'B-', district: 'Kozhikode', area: 'Beach Road (Sample)', status: 'Available', lastDonation: '2026-06-21', donationsCount: 8, maskedContact: 'Masked (+00 XXXX 0103)', mapX: 34, mapY: 32 },
+  { id: 'LC-104', name: 'Sample Donor #104 (Demo)', bloodGroup: 'AB+', district: 'Thrissur', area: 'Round South (Sample)', status: 'Cooldown', lastDonation: '2026-11-18', donationsCount: 3, maskedContact: 'Masked (+00 XXXX 0104)', mapX: 44, mapY: 46 },
+  { id: 'LC-105', name: 'Sample Donor #105 (Demo)', bloodGroup: 'O-', district: 'Kottayam', area: 'Hilltop Ward (Sample)', status: 'Available', lastDonation: '2026-05-10', donationsCount: 11, maskedContact: 'Masked (+00 XXXX 0105)', mapX: 54, mapY: 64 },
+  { id: 'LC-106', name: 'Sample Donor #106 (Demo)', bloodGroup: 'A-', district: 'Kannur', area: 'Fort Lane (Sample)', status: 'Available', lastDonation: '2026-08-19', donationsCount: 5, maskedContact: 'Masked (+00 XXXX 0106)', mapX: 28, mapY: 20 },
+  { id: 'LC-107', name: 'Sample Donor #107 (Demo)', bloodGroup: 'B+', district: 'Kollam', area: 'Lakeview Block (Sample)', status: 'Cooldown', lastDonation: '2026-11-29', donationsCount: 2, maskedContact: 'Masked (+00 XXXX 0107)', mapX: 54, mapY: 77 },
+  { id: 'LC-108', name: 'Sample Donor #108 (Demo)', bloodGroup: 'AB-', district: 'Palakkad', area: 'East Gate (Sample)', status: 'Available', lastDonation: '2026-04-28', donationsCount: 7, maskedContact: 'Masked (+00 XXXX 0108)', mapX: 56, mapY: 41 },
+  { id: 'LC-109', name: 'Sample Donor #109 (Demo)', bloodGroup: 'O+', district: 'Alappuzha', area: 'Canal Side (Sample)', status: 'Available', lastDonation: '2026-07-30', donationsCount: 9, maskedContact: 'Masked (+00 XXXX 0109)', mapX: 44, mapY: 67 },
+  { id: 'LC-110', name: 'Sample Donor #110 (Demo)', bloodGroup: 'B+', district: 'Wayanad', area: 'Green Ridge (Sample)', status: 'Available', lastDonation: '2026-06-11', donationsCount: 5, maskedContact: 'Masked (+00 XXXX 0110)', mapX: 42, mapY: 24 }
 ];
 
 const DEMO_REQUESTS = [
-  {
-    id: 'REQ-DEMO-201',
-    patient: 'Demo Patient Case #201',
-    bloodGroup: 'O-',
-    units: 2,
-    district: 'South Bay',
-    hospital: 'Demo South Bay General Hospital (Placeholder)',
-    urgency: 'Critical',
-    status: 'Open',
-    date: '2026-12-26'
-  },
-  {
-    id: 'REQ-DEMO-202',
-    patient: 'Demo Patient Case #202',
-    bloodGroup: 'A+',
-    units: 1,
-    district: 'Central District',
-    hospital: 'Sample Civic Medical Center (Placeholder)',
-    urgency: 'Urgent',
-    status: 'In Review',
-    date: '2026-12-26'
-  },
-  {
-    id: 'REQ-DEMO-203',
-    patient: 'Demo Patient Case #203',
-    bloodGroup: 'B-',
-    units: 2,
-    district: 'Coastal District',
-    hospital: 'Demo Coastal Health Institute (Placeholder)',
-    urgency: 'Normal',
-    status: 'Open',
-    date: '2026-12-25'
-  },
-  {
-    id: 'REQ-DEMO-204',
-    patient: 'Demo Patient Case #204',
-    bloodGroup: 'AB+',
-    units: 1,
-    district: 'East Valley',
-    hospital: 'Sample Valley Regional Clinic (Placeholder)',
-    urgency: 'Urgent',
-    status: 'Matched (Demo)',
-    date: '2026-12-24'
-  }
+  { id: 'a1f4c9d2e8b071356c2a', patient: 'Demo Case #201', bloodGroup: 'O-', units: 2, district: 'Kottayam', hospital: 'Demo District General (Placeholder)', urgency: 'Critical', status: 'Pending', date: '2026-12-27' },
+  { id: 'b7e2d1a9c4f682035d1e', patient: 'Demo Case #202', bloodGroup: 'A+', units: 1, district: 'Ernakulam', hospital: 'Sample City Medical (Placeholder)', urgency: 'Urgent', status: 'Accepted', date: '2026-12-26' },
+  { id: 'c3d8e5f1a2b947016e3f', patient: 'Demo Case #203', bloodGroup: 'B-', units: 2, district: 'Kozhikode', hospital: 'Demo Coastal Health (Placeholder)', urgency: 'Normal', status: 'Pending', date: '2026-12-25' },
+  { id: 'd9a2b6c4e1f308527a4b', patient: 'Demo Case #204', bloodGroup: 'AB+', units: 1, district: 'Thrissur', hospital: 'Sample Regional Clinic (Placeholder)', urgency: 'Urgent', status: 'Completed', date: '2026-12-24' }
 ];
 
 const DEMO_HOSPITALS = [
-  {
-    id: 'HSP-DEMO-01',
-    name: 'Demo Central Medical Center',
-    district: 'Central District',
-    type: 'General Hospital',
-    verificationStatus: 'Demo Placeholder',
-    bloodBank: true,
-    emergency24x7: true,
-    address: '100 Sample Civic Boulevard, Central District (Placeholder Address)',
-    phone: '+00 (000) 000-0101 (Demo Placeholder)',
-    email: 'demo-central@example.invalid',
-    hours: '24/7 Emergency • Blood Bank Sample Hours: 08:00–20:00',
-    services: ['Blood Bank', '24/7 Emergency', 'Trauma Care', 'Diagnostics']
-  },
-  {
-    id: 'HSP-DEMO-02',
-    name: 'Sample North Metro Care Hospital',
-    district: 'North Metro',
-    type: 'Multi-Specialty',
-    verificationStatus: 'Demo Placeholder',
-    bloodBank: true,
-    emergency24x7: true,
-    address: '24 Sample Green Park Avenue, North Metro (Placeholder Address)',
-    phone: '+00 (000) 000-0102 (Demo Placeholder)',
-    email: 'demo-northmetro@example.invalid',
-    hours: '24/7 Emergency • Sample OPD: 09:00–17:00',
-    services: ['Blood Bank', 'ICU', 'Maternity', 'Pathology Lab']
-  },
-  {
-    id: 'HSP-DEMO-03',
-    name: 'Demo Coastal Health Institute',
-    district: 'Coastal District',
-    type: 'Specialty Center',
-    verificationStatus: 'Verification Pending',
-    bloodBank: true,
-    emergency24x7: true,
-    address: '8 Harborfront Demo Way, Coastal District (Placeholder Address)',
-    phone: '+00 (000) 000-0103 (Demo Placeholder)',
-    email: 'demo-coastal@example.invalid',
-    hours: 'Placeholder Hours — Verify Before Real Launch',
-    services: ['Blood Bank', 'Cardiology', '24/7 Emergency']
-  },
-  {
-    id: 'HSP-DEMO-04',
-    name: 'Sample East Valley Community Clinic',
-    district: 'East Valley',
-    type: 'Community Clinic',
-    verificationStatus: 'Demo Placeholder',
-    bloodBank: false,
-    emergency24x7: false,
-    address: '55 Lakeside Demo Lane, East Valley (Placeholder Address)',
-    phone: '+00 (000) 000-0104 (Demo Placeholder)',
-    email: 'demo-eastvalley@example.invalid',
-    hours: 'Sample Hours: Mon–Sat 08:30–18:30',
-    services: ['Primary Care', 'Vaccination', 'Donor Screening']
-  },
-  {
-    id: 'HSP-DEMO-05',
-    name: 'Demo South Bay Regional Hospital',
-    district: 'South Bay',
-    type: 'General Hospital',
-    verificationStatus: 'Verification Pending',
-    bloodBank: true,
-    emergency24x7: true,
-    address: '19 South Gate Demo Road, South Bay (Placeholder Address)',
-    phone: '+00 (000) 000-0105 (Demo Placeholder)',
-    email: 'demo-southbay@example.invalid',
-    hours: '24/7 Emergency • Demo Placeholder Schedule',
-    services: ['Blood Bank', '24/7 Emergency', 'Orthopedics', 'Pediatrics']
-  },
-  {
-    id: 'HSP-DEMO-06',
-    name: 'Sample Highland Care & Diagnostics',
-    district: 'Highland',
-    type: 'Community Clinic',
-    verificationStatus: 'Demo Placeholder',
-    bloodBank: false,
-    emergency24x7: true,
-    address: '72 Summit Demo Street, Highland (Placeholder Address)',
-    phone: '+00 (000) 000-0106 (Demo Placeholder)',
-    email: 'demo-highland@example.invalid',
-    hours: 'Sample Hours: Daily 07:30–22:00',
-    services: ['Diagnostics', 'First Aid', 'Health Checkups']
-  }
+  { id: 'HSP-01', name: 'Demo Ernakulam Medical Center', district: 'Ernakulam', type: 'General Hospital', verificationStatus: 'Demo Placeholder', bloodBank: true, emergency24x7: true, address: '100 Sample Civic Ave, Ernakulam (Placeholder)', phone: '+00 (000) 000-0101 (Demo)', hours: '24/7 Emergency • Blood Bank (Sample)', services: ['Blood Bank', '24/7 Emergency', 'Trauma Care'] },
+  { id: 'HSP-02', name: 'Sample Capital Care Hospital', district: 'Thiruvananthapuram', type: 'Multi-Specialty', verificationStatus: 'Demo Placeholder', bloodBank: true, emergency24x7: true, address: '24 Sample Park Road, Thiruvananthapuram (Placeholder)', phone: '+00 (000) 000-0102 (Demo)', hours: '24/7 Emergency • OPD 09:00–17:00 (Sample)', services: ['Blood Bank', 'ICU', 'Maternity'] },
+  { id: 'HSP-03', name: 'Demo Coastal Health Institute', district: 'Kozhikode', type: 'Specialty Center', verificationStatus: 'Verification Pending', bloodBank: true, emergency24x7: true, address: '8 Harbor Demo Way, Kozhikode (Placeholder)', phone: '+00 (000) 000-0103 (Demo)', hours: 'Verify hours before real use', services: ['Blood Bank', 'Cardiology', 'Emergency'] },
+  { id: 'HSP-04', name: 'Sample Thrissur Community Clinic', district: 'Thrissur', type: 'Community Clinic', verificationStatus: 'Demo Placeholder', bloodBank: false, emergency24x7: false, address: '55 Round Demo Lane, Thrissur (Placeholder)', phone: '+00 (000) 000-0104 (Demo)', hours: 'Mon–Sat 08:30–18:30 (Sample)', services: ['Primary Care', 'Screening'] },
+  { id: 'HSP-05', name: 'Demo Kottayam Regional Hospital', district: 'Kottayam', type: 'General Hospital', verificationStatus: 'Verification Pending', bloodBank: true, emergency24x7: true, address: '19 Hilltop Demo Road, Kottayam (Placeholder)', phone: '+00 (000) 000-0105 (Demo)', hours: '24/7 Emergency (Placeholder)', services: ['Blood Bank', 'Pediatrics', 'Emergency'] },
+  { id: 'HSP-06', name: 'Sample Kannur Care & Labs', district: 'Kannur', type: 'Community Clinic', verificationStatus: 'Demo Placeholder', bloodBank: false, emergency24x7: true, address: '72 Fort Demo Street, Kannur (Placeholder)', phone: '+00 (000) 000-0106 (Demo)', hours: 'Daily 07:30–22:00 (Sample)', services: ['Diagnostics', 'First Aid'] }
 ];
 
 const DEMO_ARTICLES = [
-  {
-    id: 'ART-01',
-    title: 'Before & After You Donate Blood: A Simple Wellness Checklist',
-    category: 'Blood Donation',
-    readTime: '4 min read',
-    date: 'Sample Guide',
-    image: '/LifeCare/assets/images/health-donation.jpg',
-    featured: true,
-    excerpt: 'Learn how hydration, a balanced iron-rich meal, and short post-donation rest help make every voluntary blood donation safe and comfortable.',
-    content: [
-      'Voluntary blood donation is a straightforward, medically supervised process that typically takes less than an hour from check-in to refreshments.',
-      'Preparing well beforehand helps prevent lightheadedness and supports a smooth recovery afterward.'
-    ],
-    sections: [
-      {
-        heading: 'Before Your Donation',
-        items: [
-          'Eat a balanced, low-fat meal 2–3 hours prior to donating.',
-          'Drink plenty of water or non-caffeinated fluids the day before and morning of donation.',
-          'Get a full night of rest and bring a valid photo ID for hospital verification.'
-        ]
-      },
-      {
-        heading: 'After Your Donation',
-        items: [
-          'Rest in the refreshment area for 10–15 minutes and enjoy water or a light snack.',
-          'Avoid heavy lifting or vigorous exercise for the remainder of the day.',
-          'Keep the bandage clean and dry for several hours; seek medical advice if dizziness persists.'
-        ]
-      }
-    ]
-  },
-  {
-    id: 'ART-02',
-    title: 'Essential Home First-Aid Kit: Items Every Household Should Check',
-    category: 'First Aid',
-    readTime: '5 min read',
-    date: 'Sample Guide',
-    image: '/LifeCare/assets/images/health-firstaid.jpg',
-    featured: false,
-    excerpt: 'From sterile bandages to digital thermometers, organize an accessible emergency kit and review expiration dates every six months.',
-    content: [
-      'A well-organized first-aid kit lets families respond calmly to minor cuts, burns, sprains, and fevers before professional care arrives.',
-      'Always store medical supplies out of reach of young children in a cool, dry, clearly labelled container.'
-    ],
-    sections: [
-      {
-        heading: 'Core Supplies Checklist',
-        items: [
-          'Assorted adhesive bandages, sterile gauze pads, and medical tape.',
-          'Alcohol-free antiseptic wipes, saline rinse, and disposable gloves.',
-          'Digital thermometer, clean tweezers, blunt scissors, and a cold pack.',
-          'Emergency contact card listing local verified ambulance and hospital numbers.'
-        ]
-      }
-    ]
-  },
-  {
-    id: 'ART-03',
-    title: 'Iron-Rich Nutrition & Hydration for Healthy Blood Counts',
-    category: 'General Health',
-    readTime: '4 min read',
-    date: 'Sample Guide',
-    image: '/LifeCare/assets/images/health-wellness.jpg',
-    featured: false,
-    excerpt: 'Discover everyday foods that support healthy hemoglobin levels and how pairing iron with vitamin C improves natural absorption.',
-    content: [
-      'Healthy hemoglobin levels are essential for transporting oxygen throughout the body—and play a major role in donor eligibility screening.',
-      'Balanced everyday nutrition is one of the easiest ways to maintain energy and long-term wellness.'
-    ],
-    sections: [
-      {
-        heading: 'Smart Everyday Habits',
-        items: [
-          'Include lentils, spinach, beans, seeds, eggs, or lean meats regularly.',
-          'Pair plant-based iron sources with vitamin C foods such as citrus fruits or berries.',
-          'Stay consistently hydrated and consult a qualified physician before taking supplements.'
-        ]
-      }
-    ]
-  },
-  {
-    id: 'ART-04',
-    title: 'Understanding Blood Groups & Basic Compatibility at a Glance',
-    category: 'Blood Donation',
-    readTime: '3 min read',
-    date: 'Sample Guide',
-    image: '/LifeCare/assets/images/hero-blood-donation.jpg',
-    featured: false,
-    excerpt: 'Why O-negative red cells are often needed in emergencies and why cross-matching in a licensed blood bank is always mandatory.',
-    content: [
-      'Human blood is classified by ABO group (A, B, AB, O) and the Rh factor (positive or negative), creating eight common blood types.',
-      'While compatibility charts explain general principles, real transfusions always require certified laboratory cross-matching by medical professionals.'
-    ],
-    sections: [
-      {
-        heading: 'Key Takeaways',
-        items: [
-          'Type O-negative red cells are frequently kept ready for urgent trauma care.',
-          'Type AB plasma can often be given across blood groups.',
-          'Always verify compatibility through licensed hospital transfusion services.'
-        ]
-      }
-    ]
-  },
-  {
-    id: 'ART-05',
-    title: 'First Steps for Minor Cuts, Scrapes & Everyday Burns',
-    category: 'First Aid',
-    readTime: '4 min read',
-    date: 'Sample Guide',
-    image: '/LifeCare/assets/images/health-firstaid.jpg',
-    featured: false,
-    excerpt: 'Practical, evidence-informed first-aid steps to clean minor wounds safely and recognize warning signs requiring urgent hospital care.',
-    content: [
-      'Calm, clean initial care lowers the risk of infection in everyday minor injuries. For deep wounds, uncontrolled bleeding, or large burns, seek emergency medical services immediately.'
-    ],
-    sections: [
-      {
-        heading: 'Safe First-Aid Response',
-        items: [
-          'Wash hands thoroughly before touching any wound.',
-          'For minor cuts, apply gentle pressure with clean gauze until bleeding slows, rinse with clean water, and cover.',
-          'For minor burns, cool under gently running cool (not icy) water for 10–20 minutes and avoid popping blisters.'
-        ]
-      }
-    ]
-  },
-  {
-    id: 'ART-06',
-    title: 'Preventive Health Checkups: Building a Year-Round Routine',
-    category: 'General Health',
-    readTime: '5 min read',
-    date: 'Sample Guide',
-    image: '/LifeCare/assets/images/hospital-care.jpg',
-    featured: false,
-    excerpt: 'Routine blood pressure checks, sleep habits, and annual screenings help detect common health changes early.',
-    content: [
-      'Preventive care empowers individuals and families to maintain good health long before emergencies arise.'
-    ],
-    sections: [
-      {
-        heading: 'Simple Annual Checklist',
-        items: [
-          'Monitor blood pressure and basic blood panels as advised by your doctor.',
-          'Aim for consistent sleep, regular moderate movement, and balanced hydration.',
-          'Keep vaccinations and personal allergy/medication records updated.'
-        ]
-      }
-    ]
-  }
+  { id: 'ART-01', title: 'Before & After You Donate Blood', category: 'Blood Donation', readTime: '4 min read', image: '/LifeCare/assets/images/health-donation.jpg', excerpt: 'Simple hydration, iron-rich meals, and brief rest make voluntary blood donation comfortable and safe.', content: ['Voluntary donation is medically supervised and usually takes under an hour from registration to refreshments.', 'Hydrate well and eat a balanced low-fat meal 2–3 hours before visiting a licensed blood bank.'], points: ['Drink extra water before and after donating.', 'Rest 10–15 minutes with a light snack afterwards.', 'Avoid strenuous exercise for the rest of the day.'] },
+  { id: 'ART-02', title: 'Home First-Aid Kit Checklist', category: 'First Aid', readTime: '5 min read', image: '/LifeCare/assets/images/health-firstaid.jpg', excerpt: 'Organize sterile bandages, antiseptic wipes, thermometer, and emergency numbers for quick family response.', content: ['Keep your household kit in a cool, dry place out of children’s reach and check expiry dates twice a year.'], points: ['Assorted bandages, sterile gauze, and medical tape.', 'Digital thermometer, tweezers, and disposable gloves.', 'Printed list of local verified hospital and emergency numbers (112 / 108).'] },
+  { id: 'ART-03', title: 'Iron-Rich Foods & Hydration', category: 'General Health', readTime: '4 min read', image: '/LifeCare/assets/images/health-wellness.jpg', excerpt: 'Everyday foods that support healthy hemoglobin levels and how vitamin C improves iron absorption.', content: ['Healthy hemoglobin carries oxygen throughout your body and is checked before every blood donation.'], points: ['Eat lentils, spinach, beans, dates, eggs, or lean meats regularly.', 'Pair plant iron with citrus fruits or berries for better absorption.', 'Consult a doctor before starting iron supplements.'] },
+  { id: 'ART-04', title: 'Understanding Blood Compatibility', category: 'Blood Donation', readTime: '3 min read', image: '/LifeCare/assets/images/hero-blood-donation.jpg', excerpt: 'Why O-negative red cells are vital in emergencies and why lab cross-matching is always required.', content: ['Blood is grouped by ABO and Rh systems. Compatibility charts are educational — hospitals always perform laboratory cross-matching before any transfusion.'], points: ['O- red cells can be transfused across groups in emergencies.', 'AB+ individuals can generally receive red cells from all groups.', 'Always rely on licensed blood banks.'] },
+  { id: 'ART-05', title: 'Safe Steps for Minor Cuts & Burns', category: 'First Aid', readTime: '4 min read', image: '/LifeCare/assets/images/health-firstaid.jpg', excerpt: 'Clean initial wound care reduces infection risk while helping recognize serious emergencies.', content: ['For deep bleeding, electrical burns, or severe injury, call 112 immediately and seek urgent hospital care.'], points: ['Apply gentle firm pressure with clean gauze to slow minor bleeding.', 'Cool minor burns under gently running cool water for 10–20 minutes.', 'Never pop blisters or apply butter/toothpaste to burns.'] },
+  { id: 'ART-06', title: 'Preventive Health Checkups', category: 'General Health', readTime: '5 min read', image: '/LifeCare/assets/images/hospital-care.jpg', excerpt: 'Routine blood pressure checks, sleep habits, and annual screenings catch health changes early.', content: ['Preventive wellness helps individuals and families stay energetic and prepared long before emergencies arise.'], points: ['Track blood pressure and basic blood panels annually.', 'Aim for 7–8 hours of regular sleep and daily walking.', 'Keep allergies and current medicines listed in your phone.'] }
 ];
 
-/* Utility Helpers
+const HEALTHY_FOODS = [
+  { name: 'Spinach', icon: '🥬', tag: 'Iron & Folate', color: '#1e9e5a', info: 'Rich in plant iron, folate, and vitamins A & K that support healthy red blood cell production.', tip: 'Pair with lemon juice or oranges to boost iron absorption.' },
+  { name: 'Pomegranate', icon: '🍎', tag: 'Antioxidants', color: '#d7263d', info: 'Packed with vitamin C, potassium, and antioxidants that support circulation and energy.', tip: 'Enjoy fresh seeds as a mid-morning snack.' },
+  { name: 'Beetroot', icon: '🫜', tag: 'Nitrates & Iron', color: '#9d174d', info: 'Contains natural nitrates, folate, and iron supporting healthy blood flow and stamina.', tip: 'Lightly roasted, grated into salads, or blended.' },
+  { name: 'Dates', icon: '🌴', tag: 'Natural Energy', color: '#92400e', info: 'Good source of natural sugars, iron, fiber, and potassium for quick gentle energy.', tip: 'A great post-donation snack alongside water.' },
+  { name: 'Oranges', icon: '🍊', tag: 'Vitamin C', color: '#ea580c', info: 'High in vitamin C, which helps the body absorb non-heme iron from plant foods.', tip: 'Drink fresh or eat whole fruit after iron-rich meals.' },
+  { name: 'Lentils (Dal)', icon: '🥣', tag: 'Plant Protein', color: '#b45309', info: 'Excellent everyday staple providing iron, folate, zinc, and steady complex carbohydrates.', tip: 'Add tomatoes or a squeeze of lime when serving.' },
+  { name: 'Bananas', icon: '🍌', tag: 'Potassium', color: '#ca8a04', info: 'Provides quick energy, vitamin B6, and potassium to help restore comfort after donation.', tip: 'Ideal before or after a voluntary donation.' },
+  { name: 'Eggs', icon: '🥚', tag: 'Vitamin B12', color: '#d97706', info: 'Supplies high-quality protein, iron, and vitamin B12 needed for healthy red blood cells.', tip: 'Boiled or scrambled makes a balanced breakfast.' },
+  { name: 'Watermelon', icon: '🍉', tag: 'Hydration', color: '#e11d48', info: 'Over 90% water with refreshing electrolytes and lycopene to support daily hydration.', tip: 'Helpful on warm days before donating.' },
+  { name: 'Almonds', icon: '🌰', tag: 'Healthy Fats', color: '#78350f', info: 'Contains vitamin E, magnesium, iron, and healthy fats for heart and cell wellness.', tip: 'A small unsalted handful daily works well.' },
+  { name: 'Broccoli', icon: '🥦', tag: 'Iron + Vit C', color: '#15803d', info: 'Uniquely combines iron with vitamin C and fiber in one nutrient-dense vegetable.', tip: 'Lightly steam to retain vitamin C.' },
+  { name: 'Berries', icon: '🫐', tag: 'Heart Health', color: '#6d28d9', info: 'Rich in anthocyanins, vitamin C, and fiber supporting vascular and immune health.', tip: 'Add to oats or plain yogurt.' },
+  { name: 'Chickpeas', icon: '🫘', tag: 'Iron & Fiber', color: '#a16207', info: 'Filling legume rich in iron, folate, and plant protein supporting long-term blood health.', tip: 'Enjoy spiced, in salads, or as hummus.' },
+  { name: 'Coconut Water', icon: '🥥', tag: 'Electrolytes', color: '#0f766e', info: 'Natural, light hydrating drink containing potassium and sodium to replenish fluids.', tip: 'Great refresher after donating on hot days.' },
+  { name: 'Pumpkin Seeds', icon: '🌻', tag: 'Iron & Zinc', color: '#4d7c0f', info: 'Small nutrient powerhouse high in iron, magnesium, and zinc for recovery.', tip: 'Sprinkle over fruit bowls or porridge.' },
+  { name: 'Plain Water', icon: '💧', tag: 'Essential', color: '#1a73e8', info: 'Staying well hydrated keeps blood volume steady and reduces post-donation dizziness.', tip: 'Aim for steady sips throughout the day.' }
+];
+
+const MEDICINES_INFO = [
+  { name: 'Paracetamol', icon: '💊', use: 'Fever & mild pain', note: 'Common over-the-counter option for mild aches or fever. Follow package dose limits carefully — excess harms the liver.' },
+  { name: 'ORS (Oral Rehydration)', icon: '🥤', use: 'Mild dehydration', note: 'Replaces lost water and salts after vomiting, diarrhea, or heat exhaustion. Mix with clean drinking water as directed.' },
+  { name: 'Antiseptic Solution', icon: '🧴', use: 'Minor wound care', note: 'For external cleaning of small cuts and scrapes only. Do not use deep inside wounds or near eyes.' },
+  { name: 'Iron Supplements', icon: '🩸', use: 'Diagnosed deficiency', note: 'Only take iron tablets if advised by a qualified doctor after blood testing. Overuse can cause stomach upset or iron overload.' },
+  { name: 'Folic Acid', icon: '🟡', use: 'Red blood cell support', note: 'Often prescribed for certain anemias or pregnancy nutrition. Ask a clinician for the right daily dose.' },
+  { name: 'Vitamin B12', icon: '✨', use: 'Nerve & blood health', note: 'Supports red blood cell production and energy; especially important for strict vegetarian diets when deficient.' },
+  { name: 'Antihistamine (OTC)', icon: '🌿', use: 'Mild allergy relief', note: 'Used for minor sneezing or itching; some types cause drowsiness. Seek emergency care (112) for throat swelling or breathing trouble.' },
+  { name: 'Hydrocortisone Cream', icon: '🩹', use: 'Minor skin irritation', note: 'Short-term topical relief for mild insect bites or rashes. Avoid broken skin or face without medical advice.' },
+  { name: 'Saline Nasal Spray', icon: '💨', use: 'Dry or blocked nose', note: 'Gentle non-medicated salt water spray safe for everyday nasal congestion relief.' },
+  { name: 'Cough Syrup (OTC)', icon: '🥄', use: 'Short-term cough', note: 'Use only as directed for age and symptom type. Persistent cough (> 2 weeks) needs doctor evaluation.' },
+  { name: 'Antacid', icon: '🫧', use: 'Occasional acidity', note: 'Helps brief heartburn or indigestion. Frequent symptoms should be reviewed by a physician.' },
+  { name: 'Cold Compress Pack', icon: '🧊', use: 'Sprains & swelling', note: 'Wrap in a thin cloth before applying to minor bumps or sprains for 15–20 minutes.' }
+];
+
+/* Helpers
    ========================================================================== */
-function escapeHtml(value) {
-  return String(value ?? '')
+function esc(v) {
+  return String(v ?? '')
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
@@ -454,973 +119,663 @@ function escapeHtml(value) {
     .replaceAll("'", '&#39;');
 }
 
-function showToast(message, type = 'success') {
-  let container = document.querySelector('.toast-container');
-  if (!container) {
-    container = document.createElement('div');
-    container.className = 'toast-container';
-    container.setAttribute('aria-live', 'polite');
-    container.setAttribute('aria-atomic', 'true');
-    document.body.appendChild(container);
+function showToast(msg) {
+  let wrap = document.querySelector('.toast-wrap');
+  if (!wrap) {
+    wrap = document.createElement('div');
+    wrap.className = 'toast-wrap';
+    wrap.setAttribute('aria-live', 'polite');
+    document.body.appendChild(wrap);
   }
-
-  const toast = document.createElement('div');
-  toast.className = `toast ${type}`;
-  toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
-  container.appendChild(toast);
-
-  window.setTimeout(() => {
-    toast.style.opacity = '0';
-    toast.style.transform = 'translateX(20px)';
-    toast.style.transition = 'opacity 220ms ease, transform 220ms ease';
-    window.setTimeout(() => toast.remove(), 240);
-  }, 3600);
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  wrap.appendChild(el);
+  window.setTimeout(() => el.remove(), 3200);
 }
 
-function openModal(id) {
-  const modal = document.getElementById(id);
-  if (!modal) return;
-  modal.classList.add('open');
+function openPop(title, html) {
+  let back = document.getElementById('pop');
+  if (!back) {
+    back = document.createElement('div');
+    back.id = 'pop';
+    back.className = 'modal-back';
+    back.setAttribute('role', 'dialog');
+    back.setAttribute('aria-modal', 'true');
+    back.innerHTML = `<div class="modal-box"><div class="modal-head"><h3 id="popTitle"></h3><button type="button" class="modal-x" data-close-pop aria-label="Close">×</button></div><div id="popBody"></div></div>`;
+    document.body.appendChild(back);
+  }
+  document.getElementById('popTitle').textContent = title;
+  document.getElementById('popBody').innerHTML = html;
+  back.classList.add('open');
   document.body.style.overflow = 'hidden';
-  const closeBtn = modal.querySelector('.modal-close');
-  if (closeBtn) closeBtn.focus();
 }
 
-function closeModal(modal) {
-  if (!modal) return;
-  modal.classList.remove('open');
+function closePop() {
+  const back = document.getElementById('pop');
+  if (!back) return;
+  back.classList.remove('open');
   document.body.style.overflow = '';
 }
 
-function setupModals() {
-  document.addEventListener('click', (event) => {
-    const closeTrigger = event.target.closest('[data-close-modal]');
-    if (closeTrigger) {
-      const modal = closeTrigger.closest('.modal-backdrop');
-      if (modal) closeModal(modal);
-      return;
-    }
-    if (event.target.classList && event.target.classList.contains('modal-backdrop')) {
-      closeModal(event.target);
-    }
+function setupPopListeners() {
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-close-pop]') || e.target.id === 'pop') closePop();
   });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      document.querySelectorAll('.modal-backdrop.open').forEach((m) => closeModal(m));
-    }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closePop();
   });
 }
 
-function populateDistrictSelects() {
-  document.querySelectorAll('select[data-populate="districts"]').forEach((select) => {
-    const placeholder = select.getAttribute('data-placeholder');
-    const current = select.value;
-    if (select.options.length > 1) return;
-    if (placeholder) {
-      const opt = document.createElement('option');
-      opt.value = '';
-      opt.textContent = placeholder;
-      select.appendChild(opt);
-    }
-    LIFECARE_DISTRICTS.forEach((district) => {
-      const opt = document.createElement('option');
-      opt.value = district;
-      opt.textContent = district;
-      select.appendChild(opt);
-    });
-    if (current) select.value = current;
-  });
-}
-
-/* Shared Navigation & Effects
+/* Theme Toggle (only UI preference stored, never PII)
    ========================================================================== */
-function setupNavigation() {
-  const header = document.querySelector('.site-header');
-  const toggle = document.querySelector('.nav-toggle');
-  const menu = document.querySelector('.nav-menu');
+function setupTheme() {
+  const btn = document.getElementById('theme');
+  const saved = (() => {
+    try { return window.localStorage.getItem('lifecare-theme'); } catch { return null; }
+  })();
+  const preferDark = saved ? saved === 'dark' : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-  if (header) {
-    const onScroll = () => {
-      header.classList.toggle('scrolled', window.scrollY > 12);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+  function apply(dark) {
+    document.body.classList.toggle('dark', dark);
+    if (btn) btn.textContent = dark ? '☀️ Light' : '🌙 Dark';
+    try { window.localStorage.setItem('lifecare-theme', dark ? 'dark' : 'light'); } catch {}
   }
 
-  if (toggle && menu) {
-    toggle.addEventListener('click', () => {
-      const isOpen = menu.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(isOpen));
-      toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
-    });
+  apply(preferDark);
+  btn?.addEventListener('click', () => apply(!document.body.classList.contains('dark')));
+}
 
-    document.addEventListener('click', (event) => {
-      if (menu.classList.contains('open') && !menu.contains(event.target) && !toggle.contains(event.target)) {
-        menu.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      }
-    });
-  }
+/* Active Nav Highlighting (clean /LifeCare/ & legacy .html URLs)
+   ========================================================================== */
+function getRouteSlug(pathname) {
+  let clean = (pathname || '/').split('?')[0].split('#')[0];
+  clean = clean.replace(/^\/lifecare(?=\/|$)/i, '').replace(/^\/+|\/+$/g, '');
+  if (!clean || clean === 'index' || clean === 'index.html') return '';
+  if (clean.endsWith('.html')) clean = clean.slice(0, -5);
+  return clean;
+}
 
-  function getRouteSlug(pathname) {
-    let clean = (pathname || '/').split('?')[0].split('#')[0];
-    // Strip optional /LifeCare repo base prefix (case-insensitive) and trailing slashes
-    clean = clean.replace(/^\/lifecare(?=\/|$)/i, '').replace(/^\/+|\/+$/g, '');
-    if (!clean || clean === 'index' || clean === 'index.html') return '';
-    if (clean.endsWith('.html')) clean = clean.slice(0, -5);
-    return clean;
-  }
-
-  // Highlight active page link automatically (supports clean URLs & .html URLs)
-  const currentSlug = getRouteSlug(window.location.pathname);
-  document.querySelectorAll('.nav-menu .nav-link').forEach((link) => {
-    const href = link.getAttribute('href') || '';
-    const linkSlug = getRouteSlug(href);
-    if (linkSlug === currentSlug) {
-      link.classList.add('active');
-      link.setAttribute('aria-current', 'page');
+function setupActiveNav() {
+  const slug = getRouteSlug(window.location.pathname);
+  document.querySelectorAll('.lc-nav a, .tabbar a').forEach((a) => {
+    const href = a.getAttribute('href') || '';
+    if (getRouteSlug(href) === slug) {
+      a.classList.add('on');
+      a.setAttribute('aria-current', 'page');
     }
   });
 }
 
-function setupScrollReveal() {
-  const items = document.querySelectorAll('.reveal');
-  if (!items.length) return;
-
-  if (!('IntersectionObserver' in window)) {
-    items.forEach((el) => el.classList.add('visible'));
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
-  );
-
-  items.forEach((el) => observer.observe(el));
+function populateDistricts() {
+  document.querySelectorAll('select[data-populate="districts"]').forEach((sel) => {
+    if (sel.options.length > 1) return;
+    LIFECARE_DISTRICTS.forEach((d) => {
+      const opt = document.createElement('option');
+      opt.value = d;
+      opt.textContent = d;
+      sel.appendChild(opt);
+    });
+  });
 }
 
-function setupStatCounters() {
-  const counters = document.querySelectorAll('[data-counter]');
-  if (!counters.length) return;
-
-  const animate = (el) => {
-    const target = Number(el.getAttribute('data-counter')) || 0;
-    const suffix = el.getAttribute('data-suffix') || '';
-    const duration = 1100;
-    const start = performance.now();
-
-    const step = (now) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = Math.round(target * eased).toLocaleString() + suffix;
-      if (progress < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-
-  if (!('IntersectionObserver' in window)) {
-    counters.forEach(animate);
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          animate(entry.target);
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.35 }
-  );
-
-  counters.forEach((el) => observer.observe(el));
-}
-
-/* Page: Find Donors (find-donors.html)
+/* Rotating Thought Quote (Home)
    ========================================================================== */
-function initFindDonorsPage() {
+function setupThoughts() {
+  const el = document.getElementById('thought');
+  if (!el) return;
+  let i = 0;
+  window.setInterval(() => {
+    i = (i + 1) % THOUGHTS.length;
+    el.style.opacity = '0';
+    window.setTimeout(() => {
+      el.textContent = THOUGHTS[i];
+      el.style.transition = 'opacity 320ms ease';
+      el.style.opacity = '1';
+    }, 200);
+  }, 4200);
+}
+
+/* Blood Compatibility Explorer (Home)
+   ========================================================================== */
+function setupCompatibility() {
+  const chipsEl = document.getElementById('compatChips');
+  const outEl = document.getElementById('compatReadout');
+  const tblBody = document.getElementById('ctableBody');
+  if (!chipsEl || !outEl) return;
+
+  function selectGroup(grp) {
+    chipsEl.querySelectorAll('[data-compat]').forEach((b) => b.classList.toggle('on', b.getAttribute('data-compat') === grp));
+    const info = COMPAT[grp];
+    if (!info) return;
+    outEl.innerHTML = `
+      <div class="compat-box"><small>Group <b>${esc(grp)}</b> can donate red cells to</small><strong>${esc(info.give.join(', '))}</strong></div>
+      <div class="compat-box"><small>Group <b>${esc(grp)}</b> can receive red cells from</small><strong>${esc(info.take.join(', '))}</strong></div>
+    `;
+  }
+
+  chipsEl.innerHTML = BLOOD_GROUPS.map((g) => `<button type="button" class="chip-btn" data-compat="${g}">${g}</button>`).join('');
+  chipsEl.querySelectorAll('[data-compat]').forEach((btn) => {
+    btn.addEventListener('click', () => selectGroup(btn.getAttribute('data-compat')));
+  });
+  selectGroup('O-');
+
+  if (tblBody) {
+    tblBody.innerHTML = BLOOD_GROUPS.map((g) => `
+      <tr>
+        <td><strong style="color:var(--red);">${g}</strong></td>
+        <td>${COMPAT[g].give.join(', ')}</td>
+        <td>${COMPAT[g].take.join(', ')}</td>
+      </tr>
+    `).join('');
+  }
+}
+
+/* Find Donors Page
+   ========================================================================== */
+function initFindDonors() {
   const form = document.getElementById('donorSearchForm');
-  const resultsEl = document.getElementById('donorResults');
-  if (!form || !resultsEl) return;
+  const listEl = document.getElementById('donorResults');
+  if (!form || !listEl) return;
 
-  const bloodSelect = document.getElementById('filterBloodGroup');
-  const districtSelect = document.getElementById('filterDistrict');
-  const statusSelect = document.getElementById('filterStatus');
-  const sortSelect = document.getElementById('filterSort');
+  const bloodSel = document.getElementById('filterBloodGroup');
+  const distSel = document.getElementById('filterDistrict');
+  const statusSel = document.getElementById('filterStatus');
   const resetBtn = document.getElementById('resetDonorFilters');
+  const geoBtn = document.getElementById('geoPreviewBtn');
   const countEl = document.getElementById('donorResultCount');
   const pinsLayer = document.getElementById('mapPinsLayer');
-  const selectionBox = document.getElementById('mapSelectionBox');
+  const aboStrip = document.getElementById('mapAboStrip');
+  const showAllBtn = document.getElementById('mapShowAllBtn');
 
-  let activeDonorId = null;
+  let activePin = null;
 
-  function renderMapPins(list) {
-    if (!pinsLayer) return;
-    pinsLayer.innerHTML = list
-      .map((donor) => {
-        const cls = [
-          'map-pin-btn',
-          donor.status === 'Cooldown' ? 'cooldown' : '',
-          activeDonorId === donor.id ? 'active' : ''
-        ]
-          .filter(Boolean)
-          .join(' ');
-        return `<button type="button" class="${cls}" style="left:${donor.mapX}%;top:${donor.mapY}%;" data-pin-id="${escapeHtml(donor.id)}" aria-label="View ${escapeHtml(donor.name)} (${escapeHtml(donor.bloodGroup)}) in ${escapeHtml(donor.district)}">${escapeHtml(donor.bloodGroup)}</button>`;
-      })
-      .join('');
+  function grpClass(bg) {
+    if (bg.startsWith('AB')) return 'grp-AB';
+    return `grp-${bg[0]}`;
+  }
 
-    pinsLayer.querySelectorAll('[data-pin-id]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-pin-id');
-        highlightDonor(id, list, true);
+  function render() {
+    const bg = bloodSel?.value || '';
+    const dist = distSel?.value || '';
+    const st = statusSel?.value || '';
+
+    const rows = DEMO_DONORS.filter((d) => (!bg || d.bloodGroup === bg) && (!dist || d.district === dist) && (!st || d.status === st));
+    if (countEl) countEl.innerHTML = `Showing <strong>${rows.length}</strong> of ${DEMO_DONORS.length} demonstration donor records`;
+
+    if (aboStrip) {
+      aboStrip.querySelectorAll('[data-abo]').forEach((b) => b.classList.toggle('on', b.getAttribute('data-abo') === bg));
+    }
+
+    if (pinsLayer) {
+      pinsLayer.innerHTML = rows.map((d) => `
+        <button type="button" class="map-pin ${grpClass(d.bloodGroup)} ${activePin === d.id ? 'active' : ''}"
+          style="left:${d.mapX}%;top:${d.mapY}%;" data-pin="${esc(d.id)}"
+          aria-label="${esc(d.name)} ${esc(d.bloodGroup)} in ${esc(d.district)}">${esc(d.bloodGroup)}</button>
+      `).join('');
+      pinsLayer.querySelectorAll('[data-pin]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activePin = btn.getAttribute('data-pin');
+          const d = DEMO_DONORS.find((x) => x.id === activePin);
+          render();
+          if (d) {
+            openPop(`${d.name} (${d.bloodGroup})`, `
+              <div class="card warn" style="margin-bottom:12px;"><strong>Demonstration Profile</strong>Approximate sample pin on offline map sketch. Real Leaflet.js map & verified consent relay arrive in the PHP/MySQL phase.</div>
+              <p><strong>District:</strong> ${esc(d.district)} — ${esc(d.area)}<br />
+              <strong>Status:</strong> ${esc(d.status)} (Demo)<br />
+              <strong>Contact:</strong> ${esc(d.maskedContact)}</p>
+              <a class="btn" href="/LifeCare/blood-requests">Request blood →</a>
+            `);
+          }
+        });
       });
-    });
-  }
-
-  function highlightDonor(id, list, scrollToCard = false) {
-    activeDonorId = id;
-    const donor = list.find((d) => d.id === id);
-    if (!donor) return;
-
-    resultsEl.querySelectorAll('.donor-card').forEach((card) => {
-      card.classList.toggle('highlighted', card.getAttribute('data-donor-id') === id);
-    });
-    pinsLayer?.querySelectorAll('[data-pin-id]').forEach((pin) => {
-      pin.classList.toggle('active', pin.getAttribute('data-pin-id') === id);
-    });
-
-    if (selectionBox) {
-      selectionBox.innerHTML = `
-        <div>
-          <strong>${escapeHtml(donor.name)}</strong>
-          <div class="text-muted" style="font-size:0.78rem;">${escapeHtml(donor.district)} • ${escapeHtml(donor.area)}</div>
-        </div>
-        <span class="blood-badge blood-badge-sm">${escapeHtml(donor.bloodGroup)}</span>
-      `;
     }
 
-    if (scrollToCard) {
-      const targetCard = resultsEl.querySelector(`[data-donor-id="${CSS.escape(id)}"]`);
-      targetCard?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-  }
-
-  function filterAndRender() {
-    const blood = bloodSelect?.value || '';
-    const district = districtSelect?.value || '';
-    const status = statusSelect?.value || '';
-    const sort = sortSelect?.value || 'available';
-
-    let filtered = DEMO_DONORS.filter((d) => {
-      if (blood && d.bloodGroup !== blood) return false;
-      if (district && d.district !== district) return false;
-      if (status && d.status !== status) return false;
-      return true;
-    });
-
-    if (sort === 'available') {
-      filtered.sort((a, b) => (a.status === 'Available' ? -1 : 1) - (b.status === 'Available' ? -1 : 1));
-    } else if (sort === 'donations') {
-      filtered.sort((a, b) => b.donationsCount - a.donationsCount);
-    } else if (sort === 'district') {
-      filtered.sort((a, b) => a.district.localeCompare(b.district));
-    }
-
-    if (countEl) {
-      countEl.innerHTML = `Showing <strong>${filtered.length}</strong> of <strong>${DEMO_DONORS.length}</strong> demonstration donor records`;
-    }
-
-    renderMapPins(filtered);
-
-    if (!filtered.length) {
-      resultsEl.innerHTML = `
-        <div class="empty-state">
-          <div class="empty-state-icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          </div>
-          <h3>No matching demonstration records</h3>
-          <p class="mb-2">Try selecting a different blood group or clearing one of your filters.</p>
-          <button type="button" class="btn btn-outline btn-sm" id="inlineResetDonors">Reset Filters</button>
-        </div>
-      `;
-      if (selectionBox) {
-        selectionBox.innerHTML = `<span class="text-muted">No pins match the current filter criteria.</span>`;
-      }
-      document.getElementById('inlineResetDonors')?.addEventListener('click', resetFilters);
+    if (!rows.length) {
+      listEl.innerHTML = `<div class="card" style="text-align:center;"><strong>No matching demo donors found.</strong><p class="note" style="margin:6px 0 12px;">Try clearing a filter or selecting another blood group.</p><button type="button" class="btn sm" id="inlineResetDonors">Show all</button></div>`;
+      document.getElementById('inlineResetDonors')?.addEventListener('click', resetAll);
       return;
     }
 
-    resultsEl.innerHTML = filtered
-      .map((donor) => {
-        const statusBadge =
-          donor.status === 'Available'
-            ? `<span class="badge badge-available">Available (Demo)</span>`
-            : `<span class="badge badge-cooldown">In Cooldown (Demo)</span>`;
+    listEl.innerHTML = rows.map((d) => `
+      <article class="card card-hover rec ${activePin === d.id ? 'highlighted' : ''}" data-card-id="${esc(d.id)}">
+        <div class="grp-pill">${esc(d.bloodGroup)}</div>
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+            <strong style="color:var(--dark);font-size:1rem;">${esc(d.name)}</strong>
+            <span style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="badge ${d.status === 'Available' ? 'badge-ok' : 'badge-gray'}">${esc(d.status)} (Demo)</span>
+              <span class="badge badge-warn">Sample</span>
+            </span>
+          </div>
+          <small>📍 ${esc(d.district)} • ${esc(d.area)} • Last sample donation: ${esc(d.lastDonation)}</small>
+          <small>🔒 ${esc(d.maskedContact)}</small>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            <button type="button" class="btn sm" data-req-donor="${esc(d.id)}">Request contact (Preview)</button>
+            <button type="button" class="btn outline sm" data-focus-donor="${esc(d.id)}">Locate on map</button>
+          </div>
+        </div>
+      </article>
+    `).join('');
 
-        return `
-          <article class="donor-card ${activeDonorId === donor.id ? 'highlighted' : ''}" data-donor-id="${escapeHtml(donor.id)}">
-            <div class="blood-badge" aria-label="Blood group ${escapeHtml(donor.bloodGroup)}"><span>${escapeHtml(donor.bloodGroup)}</span><span class="blood-badge-label">Group</span></div>
-            <div class="donor-card-main">
-              <div class="donor-card-top">
-                <div>
-                  <h3 class="donor-name">${escapeHtml(donor.name)}</h3>
-                  <div class="text-muted" style="font-size:0.82rem;">ID: ${escapeHtml(donor.id)} • ${escapeHtml(donor.area)}</div>
-                </div>
-                <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-                  ${statusBadge}
-                  <span class="badge badge-demo">Sample Data</span>
-                </div>
-              </div>
-              <div class="donor-meta">
-                <span class="donor-meta-item">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                  ${escapeHtml(donor.district)}
-                </span>
-                <span class="donor-meta-item">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-                  Last Sample Donation: ${escapeHtml(donor.lastDonation)}
-                </span>
-                <span class="donor-meta-item">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
-                  ${escapeHtml(donor.maskedContact)}
-                </span>
-              </div>
-              <div class="donor-actions">
-                <button type="button" class="btn btn-primary btn-sm" data-request-contact="${escapeHtml(donor.id)}">Request Contact (Preview)</button>
-                <button type="button" class="btn btn-outline btn-sm" data-focus-pin="${escapeHtml(donor.id)}">Highlight on Map</button>
-              </div>
-            </div>
-          </article>
-        `;
-      })
-      .join('');
-
-    resultsEl.querySelectorAll('[data-focus-pin]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-focus-pin');
-        highlightDonor(id, filtered, false);
-        showToast('Highlighted approximate sample zone on map preview.', 'warning');
+    listEl.querySelectorAll('[data-focus-donor]').forEach((b) => {
+      b.addEventListener('click', () => {
+        activePin = b.getAttribute('data-focus-donor');
+        render();
+        document.querySelector('.mapwrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast('Sample donor zone highlighted on map preview.');
       });
     });
 
-    resultsEl.querySelectorAll('[data-request-contact]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-request-contact');
-        const donor = DEMO_DONORS.find((d) => d.id === id);
-        if (!donor) return;
-        const body = document.getElementById('donorModalBody');
-        if (body) {
-          body.innerHTML = `
-            <div class="alert alert-warning">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>
-              <div><strong>Privacy-First Demonstration Mode</strong>No real donor contact details are stored or exposed in this frontend preview.</div>
-            </div>
-            <p>You selected <strong>${escapeHtml(donor.name)}</strong> (Blood Group <strong>${escapeHtml(donor.bloodGroup)}</strong>, ${escapeHtml(donor.district)}).</p>
-            <p>In the upcoming PHP &amp; MySQL release, contact requests will be routed through a verified request workflow that protects personal phone numbers and email addresses until a donor explicitly consents to respond.</p>
-            <p class="mb-0"><a href="/LifeCare/blood-requests" class="btn btn-primary btn-sm">Submit a Demo Blood Request Instead</a></p>
-          `;
-        }
-        openModal('donorContactModal');
+    listEl.querySelectorAll('[data-req-donor]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const d = DEMO_DONORS.find((x) => x.id === b.getAttribute('data-req-donor'));
+        if (!d) return;
+        openPop('Privacy-Protected Request Preview', `
+          <div class="card sos"><strong>No Personal Contacts Exposed</strong>LifeCare never displays real donor phone numbers publicly. Contact matching will be enabled through verified PHP & MySQL workflows.</div>
+          <p>Selected: <strong>${esc(d.name)}</strong> — Blood Group <strong>${esc(d.bloodGroup)}</strong>, ${esc(d.district)}.</p>
+          <a href="/LifeCare/blood-requests" class="btn">Open Blood Request Form →</a>
+        `);
       });
     });
   }
 
-  function resetFilters() {
+  function resetAll() {
     form.reset();
-    if (bloodSelect) bloodSelect.value = '';
-    if (districtSelect) districtSelect.value = '';
-    if (statusSelect) statusSelect.value = '';
-    if (sortSelect) sortSelect.value = 'available';
-    if (window.location.search && window.history.replaceState) {
-      window.history.replaceState({}, '', window.location.pathname);
-    }
-    activeDonorId = null;
-    if (selectionBox) {
-      selectionBox.innerHTML = `<span class="text-muted">Click any sample pin above to inspect approximate district zone.</span>`;
-    }
-    filterAndRender();
-    showToast('Donor search filters cleared.', 'success');
+    if (bloodSel) bloodSel.value = '';
+    if (distSel) distSel.value = '';
+    if (statusSel) statusSel.value = '';
+    activePin = null;
+    if (window.location.search && window.history.replaceState) window.history.replaceState({}, '', window.location.pathname);
+    render();
+    showToast('Donor filters cleared.');
   }
 
-  // Support query params from homepage quick links (e.g., ?blood=O%2B)
   const params = new URLSearchParams(window.location.search);
-  if (params.get('blood') && bloodSelect) bloodSelect.value = params.get('blood');
-  if (params.get('district') && districtSelect) districtSelect.value = params.get('district');
+  if (params.get('blood') && bloodSel) bloodSel.value = params.get('blood');
+  if (params.get('district') && distSel) distSel.value = params.get('district');
 
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    filterAndRender();
+  aboStrip?.querySelectorAll('[data-abo]').forEach((b) => {
+    b.addEventListener('click', () => {
+      if (bloodSel) bloodSel.value = b.getAttribute('data-abo');
+      render();
+    });
   });
-  bloodSelect?.addEventListener('change', filterAndRender);
-  districtSelect?.addEventListener('change', filterAndRender);
-  statusSelect?.addEventListener('change', filterAndRender);
-  sortSelect?.addEventListener('change', filterAndRender);
-  resetBtn?.addEventListener('click', resetFilters);
 
-  filterAndRender();
+  showAllBtn?.addEventListener('click', resetAll);
+  resetBtn?.addEventListener('click', resetAll);
+  geoBtn?.addEventListener('click', () => showToast('GPS filtering activates when Leaflet.js & backend are connected.'));
+  form.addEventListener('submit', (e) => { e.preventDefault(); render(); });
+  bloodSel?.addEventListener('change', render);
+  distSel?.addEventListener('change', render);
+  statusSel?.addEventListener('change', render);
+
+  render();
 }
 
-/* Page: Blood Requests preview board (blood-requests.html)
+/* Blood Requests Board + Tracking Lookup
    ========================================================================== */
-function renderRecentRequestsBoard(extraRequests = []) {
+function renderRecentRequestsBoard(extra = []) {
   const board = document.getElementById('recentRequestsBoard');
   if (!board) return;
-  const all = [...extraRequests, ...DEMO_REQUESTS];
+  const all = [...extra, ...DEMO_REQUESTS];
+  window.__lcAllRequests = all;
 
-  board.innerHTML = all
-    .map((req) => {
-      const urgClass = `urgency-${req.urgency.toLowerCase()}`;
-      const badgeClass =
-        req.urgency === 'Critical' ? 'badge-critical' : req.urgency === 'Urgent' ? 'badge-urgent' : 'badge-normal';
-      return `
-        <article class="card request-card ${urgClass}">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.6rem;">
-            <div style="display:flex;align-items:center;gap:0.65rem;">
-              <span class="blood-badge blood-badge-sm">${escapeHtml(req.bloodGroup)}</span>
-              <strong style="color:var(--color-navy);">${escapeHtml(req.patient)}</strong>
-            </div>
-            <span class="badge ${badgeClass}">${escapeHtml(req.urgency)}</span>
-          </div>
-          <p class="mb-0" style="font-size:0.86rem;">
-            <strong>${escapeHtml(req.hospital)}</strong><br />
-            ${escapeHtml(req.district)} • ${escapeHtml(req.units)} unit(s) • Date: ${escapeHtml(req.date)}
-          </p>
-          <div style="margin-top:0.65rem;display:flex;gap:0.45rem;flex-wrap:wrap;">
-            <span class="badge badge-demo">${req.isSessionPreview ? 'Just Previewed (Not Saved)' : 'Sample Data'}</span>
-            <span class="badge badge-navy">${escapeHtml(req.status)}</span>
-          </div>
-        </article>
-      `;
-    })
-    .join('');
+  board.innerHTML = all.map((r) => `
+    <article class="card" style="border-left:5px solid ${r.urgency === 'Critical' ? 'var(--red)' : r.urgency === 'Urgent' ? '#d97706' : '#2563eb'};">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="grp-pill" style="min-width:40px;height:30px;font-size:0.82rem;">${esc(r.bloodGroup)}</span>
+          <strong style="color:var(--dark);">${esc(r.patient)}</strong>
+        </div>
+        <span class="badge ${r.urgency === 'Critical' ? 'badge-red' : r.urgency === 'Urgent' ? 'badge-warn' : 'badge-info'}">${esc(r.urgency)}</span>
+      </div>
+      <p class="note" style="margin:0 0 6px;">${esc(r.hospital)} • ${esc(r.district)} • ${esc(r.units)} unit(s) • ${esc(r.date)}</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <span class="badge badge-gray">Status: ${esc(r.status)}</span>
+        <span class="badge badge-warn">${r.isSessionPreview ? 'Session Preview' : 'Sample'}</span>
+        <code style="font-size:0.72rem;">ID: ${esc(r.id)}</code>
+      </div>
+    </article>
+  `).join('');
 }
 
-window.LifeCareAddPreviewRequest = function (record) {
-  window.__sessionPreviewRequests = window.__sessionPreviewRequests || [];
-  window.__sessionPreviewRequests.unshift(record);
-  renderRecentRequestsBoard(window.__sessionPreviewRequests);
+window.LifeCareAddPreviewRequest = function (rec) {
+  window.__sessionReqs = window.__sessionReqs || [];
+  window.__sessionReqs.unshift(rec);
+  renderRecentRequestsBoard(window.__sessionReqs);
 };
 
-/* Page: Hospitals Directory (hospitals.html)
+function initRequestLookup() {
+  const form = document.getElementById('statusLookupForm');
+  const out = document.getElementById('statusLookupResult');
+  if (!form || !out) return;
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = (document.getElementById('lookupIdInput')?.value || '').trim().toLowerCase();
+    const match = (window.__lcAllRequests || DEMO_REQUESTS).find((r) => r.id.toLowerCase() === id);
+    if (!match) {
+      out.innerHTML = `<div class="card warn" style="margin:10px 0 0;">No demo request found with ID <code>${esc(id || 'empty')}</code>. Try copying one from the cards below.</div>`;
+      return;
+    }
+    out.innerHTML = `<div class="card ok" style="margin:10px 0 0;"><strong>${esc(match.patient)} (${esc(match.bloodGroup)})</strong> — Status: <b>${esc(match.status)}</b> • ${esc(match.hospital)} (${esc(match.district)}).</div>`;
+  });
+}
+
+/* Hospitals Page
    ========================================================================== */
-function initHospitalsPage() {
+function initHospitals() {
   const form = document.getElementById('hospitalFilterForm');
   const grid = document.getElementById('hospitalDirectoryGrid');
   if (!form || !grid) return;
 
-  const searchInput = document.getElementById('hospitalSearchInput');
-  const districtSelect = document.getElementById('hospitalDistrictSelect');
-  const serviceSelect = document.getElementById('hospitalServiceSelect');
-  const resetBtn = document.getElementById('resetHospitalFilters');
+  const qEl = document.getElementById('hospitalSearchInput');
+  const distEl = document.getElementById('hospitalDistrictSelect');
+  const capEl = document.getElementById('hospitalServiceSelect');
   const countEl = document.getElementById('hospitalResultCount');
+  const resetBtn = document.getElementById('resetHospitalFilters');
 
-  function renderHospitals() {
-    const query = (searchInput?.value || '').trim().toLowerCase();
-    const district = districtSelect?.value || '';
-    const service = serviceSelect?.value || '';
+  function render() {
+    const q = (qEl?.value || '').trim().toLowerCase();
+    const dist = distEl?.value || '';
+    const cap = capEl?.value || '';
 
-    const filtered = DEMO_HOSPITALS.filter((h) => {
-      if (district && h.district !== district) return false;
-      if (service === 'blood-bank' && !h.bloodBank) return false;
-      if (service === 'emergency' && !h.emergency24x7) return false;
-      if (service === 'verified-pending' && h.verificationStatus !== 'Verification Pending') return false;
-      if (query) {
-        const hay = `${h.name} ${h.district} ${h.type} ${h.services.join(' ')}`.toLowerCase();
-        if (!hay.includes(query)) return false;
-      }
+    const rows = DEMO_HOSPITALS.filter((h) => {
+      if (dist && h.district !== dist) return false;
+      if (cap === 'blood-bank' && !h.bloodBank) return false;
+      if (cap === 'emergency' && !h.emergency24x7) return false;
+      if (cap === 'verified-pending' && h.verificationStatus !== 'Verification Pending') return false;
+      if (q && !`${h.name} ${h.district} ${h.type} ${h.services.join(' ')}`.toLowerCase().includes(q)) return false;
       return true;
     });
 
-    if (countEl) {
-      countEl.innerHTML = `Showing <strong>${filtered.length}</strong> of <strong>${DEMO_HOSPITALS.length}</strong> demonstration hospital entries`;
-    }
+    if (countEl) countEl.innerHTML = `Showing <strong>${rows.length}</strong> of ${DEMO_HOSPITALS.length} demonstration hospitals`;
 
-    if (!filtered.length) {
-      grid.innerHTML = `
-        <div class="empty-state" style="grid-column:1 / -1;">
-          <div class="empty-state-icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16"/><path d="M9 11h6M12 8v6"/></svg>
-          </div>
-          <h3>No demonstration hospitals matched</h3>
-          <p class="mb-2">Try widening your search keyword or clearing the selected district.</p>
-          <button type="button" class="btn btn-outline btn-sm" id="inlineResetHospitals">Reset Filters</button>
-        </div>
-      `;
-      document.getElementById('inlineResetHospitals')?.addEventListener('click', () => {
-        form.reset();
-        renderHospitals();
-      });
+    if (!rows.length) {
+      grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;">No demo hospitals matched your filter.</div>`;
       return;
     }
 
-    grid.innerHTML = filtered
-      .map((h) => {
-        const isPending = h.verificationStatus === 'Verification Pending';
-        const statusBadge = isPending
-          ? `<span class="badge badge-normal">Verification Pending</span>`
-          : `<span class="badge badge-demo">Demo Placeholder</span>`;
+    grid.innerHTML = rows.map((h) => `
+      <article class="card card-hover" style="display:flex;flex-direction:column;gap:8px;border-top:4px solid ${h.verificationStatus === 'Verification Pending' ? '#2563eb' : 'var(--red)'};">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <strong style="color:var(--dark);font-size:1.02rem;">${esc(h.name)}</strong>
+          <span class="badge ${h.verificationStatus === 'Verification Pending' ? 'badge-info' : 'badge-warn'}">${esc(h.verificationStatus)}</span>
+        </div>
+        <small class="note">🏥 ${esc(h.type)} • ${esc(h.district)}</small>
+        <small class="note">📍 ${esc(h.address)}</small>
+        <small class="note">📞 ${esc(h.phone)}</small>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;">
+          ${h.services.map((s) => `<span class="badge badge-gray">${esc(s)}</span>`).join('')}
+        </div>
+        <button type="button" class="btn outline sm" style="margin-top:auto;align-self:flex-start;" data-hsp="${esc(h.id)}">View Details</button>
+      </article>
+    `).join('');
 
-        return `
-          <article class="card card-hover hospital-card ${isPending ? 'pending' : ''}">
-            <div class="hospital-card-head">
-              <div style="display:flex;gap:0.85rem;align-items:flex-start;">
-                <div class="hospital-icon-wrap" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
-                </div>
-                <div>
-                  <h3 style="font-size:1.08rem;margin-bottom:0.2rem;">${escapeHtml(h.name)}</h3>
-                  <span style="font-size:0.82rem;color:var(--color-text-subtle);font-weight:600;">${escapeHtml(h.type)} • ${escapeHtml(h.district)}</span>
-                </div>
-              </div>
-              ${statusBadge}
-            </div>
-            <div class="hospital-info-list">
-              <div class="hospital-info-item">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                <span>${escapeHtml(h.address)}</span>
-              </div>
-              <div class="hospital-info-item">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
-                <span>${escapeHtml(h.phone)}</span>
-              </div>
-            </div>
-            <div class="chip-group">
-              ${h.services.map((s) => `<span class="chip">${escapeHtml(s)}</span>`).join('')}
-            </div>
-            <div class="hospital-card-footer">
-              <span style="font-size:0.78rem;color:var(--color-text-subtle);font-weight:600;">Not verified real listing</span>
-              <button type="button" class="btn btn-outline btn-sm" data-hospital-detail="${escapeHtml(h.id)}">View Details</button>
-            </div>
-          </article>
-        `;
-      })
-      .join('');
-
-    grid.querySelectorAll('[data-hospital-detail]').forEach((btn) => {
+    grid.querySelectorAll('[data-hsp]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const hospital = DEMO_HOSPITALS.find((x) => x.id === btn.getAttribute('data-hospital-detail'));
-        if (!hospital) return;
-        document.getElementById('hospitalModalTitle').textContent = hospital.name;
-        document.getElementById('hospitalModalBody').innerHTML = `
-          <div class="alert alert-warning">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-            <div><strong>Demonstration Record — Not Verified</strong>All addresses, phone numbers, and emails below are placeholders for development preview only.</div>
-          </div>
-          <p><strong>District:</strong> ${escapeHtml(hospital.district)}<br />
-          <strong>Facility Type:</strong> ${escapeHtml(hospital.type)}<br />
-          <strong>Status:</strong> ${escapeHtml(hospital.verificationStatus)}<br />
-          <strong>Blood Bank Availability (Demo):</strong> ${hospital.bloodBank ? 'Yes (Placeholder)' : 'No / Referral Only (Placeholder)'}<br />
-          <strong>Placeholder Address:</strong> ${escapeHtml(hospital.address)}<br />
-          <strong>Placeholder Phone:</strong> ${escapeHtml(hospital.phone)}<br />
-          <strong>Placeholder Email:</strong> ${escapeHtml(hospital.email)}<br />
-          <strong>Hours Note:</strong> ${escapeHtml(hospital.hours)}</p>
-          <h4>Sample Services Listed</h4>
-          <div class="chip-group">${hospital.services.map((s) => `<span class="chip">${escapeHtml(s)}</span>`).join('')}</div>
-        `;
-        openModal('hospitalDetailModal');
+        const h = DEMO_HOSPITALS.find((x) => x.id === btn.getAttribute('data-hsp'));
+        if (!h) return;
+        openPop(h.name, `
+          <div class="card warn" style="margin-bottom:12px;"><strong>Demo Placeholder — Not Verified</strong>Addresses and numbers are fictional development placeholders.</div>
+          <p><strong>District:</strong> ${esc(h.district)}<br /><strong>Type:</strong> ${esc(h.type)}<br /><strong>Blood Bank (Demo):</strong> ${h.bloodBank ? 'Yes' : 'No / Referral'}<br /><strong>Address:</strong> ${esc(h.address)}<br /><strong>Phone:</strong> ${esc(h.phone)}<br /><strong>Hours:</strong> ${esc(h.hours)}</p>
+        `);
       });
     });
   }
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    renderHospitals();
-  });
-  searchInput?.addEventListener('input', renderHospitals);
-  districtSelect?.addEventListener('change', renderHospitals);
-  serviceSelect?.addEventListener('change', renderHospitals);
+  form.addEventListener('submit', (e) => { e.preventDefault(); render(); });
+  qEl?.addEventListener('input', render);
+  distEl?.addEventListener('change', render);
+  capEl?.addEventListener('change', render);
   resetBtn?.addEventListener('click', () => {
     form.reset();
-    if (searchInput) searchInput.value = '';
-    if (districtSelect) districtSelect.value = '';
-    if (serviceSelect) serviceSelect.value = '';
-    renderHospitals();
-    showToast('Hospital directory filters cleared.', 'success');
+    if (qEl) qEl.value = '';
+    if (distEl) distEl.value = '';
+    if (capEl) capEl.value = '';
+    render();
+    showToast('Hospital filters cleared.');
   });
 
-  renderHospitals();
+  render();
 }
 
-/* Page: Health Corner (health.html)
+/* Health Page (Articles + Quick Eligibility Calculator)
    ========================================================================== */
-function initHealthPage() {
+function initHealth() {
+  const eligForm = document.getElementById('eligForm');
+  const eligOut = document.getElementById('eligResult');
+  if (eligForm && eligOut) {
+    eligForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const age = Number(document.getElementById('elAge').value);
+      const weight = Number(document.getElementById('elWeight').value);
+      const hb = Number(document.getElementById('elHb').value);
+      const gap = Number(document.getElementById('elGap').value);
+      const issues = [];
+      if (!age || age < 18 || age > 65) issues.push('Age is typically required to be 18–65 years.');
+      if (!weight || weight < 45) issues.push('Minimum body weight is generally 45 kg.');
+      if (hb && hb < 12.5) issues.push('Haemoglobin is generally required to be ≥ 12.5 g/dL.');
+      if (Number.isFinite(gap) && gap < 3) issues.push('Wait at least 3 months (90 days) between whole-blood donations.');
+
+      if (issues.length) {
+        eligOut.innerHTML = `<div class="card sos" style="margin:12px 0 0;"><strong>Please check with a doctor / blood bank:</strong><ul style="list-style:disc;padding-left:20px;margin:6px 0 0;">${issues.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`;
+      } else {
+        eligOut.innerHTML = `<div class="card ok" style="margin:12px 0 0;"><strong>Looks generally eligible (Preview Only)!</strong> Final eligibility is always confirmed by licensed blood bank physicians during check-in.</div>`;
+      }
+    });
+  }
+
   const grid = document.getElementById('healthArticlesGrid');
   if (!grid) return;
-
   const tabs = document.querySelectorAll('[data-article-category]');
-  const searchInput = document.getElementById('articleSearchInput');
-  const countEl = document.getElementById('articleResultCount');
-  let activeCategory = 'All';
+  let cat = 'All';
 
-  function openArticleModal(articleId) {
-    const article = DEMO_ARTICLES.find((a) => a.id === articleId);
-    if (!article) return;
-    document.getElementById('articleModalTitle').textContent = article.title;
-    const sectionsHtml = (article.sections || [])
-      .map(
-        (sec) => `
-          <h4>${escapeHtml(sec.heading)}</h4>
-          <ul>${sec.items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
-        `
-      )
-      .join('');
-
-    document.getElementById('articleModalBody').innerHTML = `
-      <img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.title)}" />
-      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem;">
-        <span class="badge badge-navy">${escapeHtml(article.category)}</span>
-        <span class="badge badge-demo">${escapeHtml(article.readTime)}</span>
-      </div>
-      ${article.content.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
-      ${sectionsHtml}
-      <div class="alert alert-info mb-0" style="margin-top:1.25rem;">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-        <div><strong>General Educational Information Only</strong>This article does not replace professional medical advice, diagnosis, or emergency care.</div>
-      </div>
-    `;
-    openModal('articleReaderModal');
-  }
-
-  function renderArticles() {
-    const query = (searchInput?.value || '').trim().toLowerCase();
-    const filtered = DEMO_ARTICLES.filter((a) => {
-      if (activeCategory !== 'All' && a.category !== activeCategory) return false;
-      if (query) {
-        const hay = `${a.title} ${a.category} ${a.excerpt}`.toLowerCase();
-        if (!hay.includes(query)) return false;
-      }
-      return true;
-    });
-
-    if (countEl) {
-      countEl.textContent = `Showing ${filtered.length} article${filtered.length === 1 ? '' : 's'}`;
-    }
-
-    if (!filtered.length) {
-      grid.innerHTML = `
-        <div class="empty-state" style="grid-column:1 / -1;">
-          <h3>No articles matched your search</h3>
-          <p class="mb-2">Try switching categories or clearing the search box.</p>
-        </div>
-      `;
-      return;
-    }
-
-    grid.innerHTML = filtered
-      .map(
-        (article) => `
-          <article class="media-card">
-            <div class="media-card-img">
-              <img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.title)}" loading="lazy" />
-              <span class="badge badge-navy media-card-badge">${escapeHtml(article.category)}</span>
-            </div>
-            <div class="media-card-body">
-              <div class="media-card-meta">
-                <span>${escapeHtml(article.date)}</span>
-                <span>•</span>
-                <span>${escapeHtml(article.readTime)}</span>
-              </div>
-              <h3>${escapeHtml(article.title)}</h3>
-              <p>${escapeHtml(article.excerpt)}</p>
-              <div class="media-card-footer">
-                <span class="badge badge-demo">Educational</span>
-                <button type="button" class="btn btn-ghost btn-sm" data-read-article="${escapeHtml(article.id)}">Read Article →</button>
-              </div>
-            </div>
-          </article>
-        `
-      )
-      .join('');
-
-    grid.querySelectorAll('[data-read-article]').forEach((btn) => {
-      btn.addEventListener('click', () => openArticleModal(btn.getAttribute('data-read-article')));
-    });
-  }
-
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      activeCategory = tab.getAttribute('data-article-category');
-      tabs.forEach((t) => t.classList.toggle('active', t === tab));
-      renderArticles();
-    });
-  });
-
-  searchInput?.addEventListener('input', renderArticles);
-  document.querySelectorAll('[data-open-featured-article]').forEach((btn) => {
-    btn.addEventListener('click', () => openArticleModal(btn.getAttribute('data-open-featured-article')));
-  });
-
-  renderArticles();
-}
-
-/* Page: Admin Dashboard Preview (admin.html)
-   ========================================================================== */
-function initAdminDashboard() {
-  const shell = document.querySelector('.admin-shell');
-  if (!shell) return;
-
-  const navButtons = document.querySelectorAll('[data-admin-tab]');
-  const panels = document.querySelectorAll('[data-admin-panel]');
-  const sidebar = document.getElementById('adminSidebar');
-  const sidebarToggle = document.getElementById('adminSidebarToggle');
-  const pageTitle = document.getElementById('adminSectionTitle');
-
-  const titles = {
-    overview: 'Dashboard Overview (Preview)',
-    donors: 'Donor Management Preview',
-    requests: 'Blood Request Management Preview',
-    hospitals: 'Hospital Directory Management Preview',
-    content: 'Health Content Management Preview'
-  };
-
-  // Clone arrays so preview toggles only affect current browser session memory
-  const donorsState = DEMO_DONORS.map((d) => ({ ...d }));
-  const requestsState = DEMO_REQUESTS.map((r) => ({ ...r }));
-  const hospitalsState = DEMO_HOSPITALS.map((h) => ({ ...h }));
-  const articlesState = DEMO_ARTICLES.map((a) => ({ ...a, published: true }));
-
-  function switchTab(tab) {
-    navButtons.forEach((btn) => btn.classList.toggle('active', btn.getAttribute('data-admin-tab') === tab));
-    panels.forEach((p) => p.classList.toggle('active', p.getAttribute('data-admin-panel') === tab));
-    if (pageTitle && titles[tab]) pageTitle.textContent = titles[tab];
-    sidebar?.classList.remove('open');
-  }
-
-  navButtons.forEach((btn) => {
-    btn.addEventListener('click', () => switchTab(btn.getAttribute('data-admin-tab')));
-  });
-
-  sidebarToggle?.addEventListener('click', () => {
-    sidebar?.classList.toggle('open');
-  });
-
-  function updateKPIs() {
-    const kpiDonors = document.getElementById('kpiTotalDonors');
-    const kpiAvailable = document.getElementById('kpiAvailableDonors');
-    const kpiRequests = document.getElementById('kpiOpenRequests');
-    const kpiHospitals = document.getElementById('kpiHospitals');
-
-    if (kpiDonors) kpiDonors.textContent = donorsState.length;
-    if (kpiAvailable) kpiAvailable.textContent = donorsState.filter((d) => d.status === 'Available').length;
-    if (kpiRequests) kpiRequests.textContent = requestsState.filter((r) => r.status !== 'Fulfilled (Demo)').length;
-    if (kpiHospitals) kpiHospitals.textContent = hospitalsState.length;
-  }
-
-  function renderChart() {
-    const chartEl = document.getElementById('adminBloodChart');
-    if (!chartEl) return;
-    const counts = BLOOD_GROUPS.map((bg) => ({
-      group: bg,
-      count: donorsState.filter((d) => d.bloodGroup === bg).length
-    }));
-    const max = Math.max(...counts.map((c) => c.count), 1);
-
-    chartEl.innerHTML = counts
-      .map((item, idx) => {
-        const pct = Math.max((item.count / max) * 100, 10);
-        return `
-          <div class="chart-col">
-            <span class="chart-val">${item.count}</span>
-            <div class="chart-bar-track">
-              <div class="chart-bar-fill ${idx % 2 === 1 ? 'navy' : ''}" style="height:${pct}%;"></div>
-            </div>
-            <span class="chart-label">${item.group}</span>
+  function render() {
+    const rows = DEMO_ARTICLES.filter((a) => cat === 'All' || a.category === cat);
+    grid.innerHTML = rows.map((a) => `
+      <article class="card card-hover article-card">
+        <img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy" />
+        <div class="article-card-body">
+          <div style="display:flex;gap:6px;margin-bottom:6px;">
+            <span class="badge badge-red">${esc(a.category)}</span>
+            <span class="badge badge-gray">${esc(a.readTime)}</span>
           </div>
-        `;
-      })
-      .join('');
-  }
+          <h3 style="font-family:var(--font-serif);font-size:1.06rem;margin-bottom:6px;">${esc(a.title)}</h3>
+          <p class="note" style="flex:1;margin-bottom:10px;">${esc(a.excerpt)}</p>
+          <button type="button" class="btn sm" style="align-self:flex-start;" data-art="${esc(a.id)}">Read Guide →</button>
+        </div>
+      </article>
+    `).join('');
 
-  function renderDonorsTable() {
-    const tbody = document.getElementById('adminDonorsTableBody');
-    const filter = (document.getElementById('adminDonorSearch')?.value || '').toLowerCase();
-    if (!tbody) return;
-
-    const rows = donorsState.filter((d) =>
-      `${d.id} ${d.name} ${d.bloodGroup} ${d.district} ${d.status}`.toLowerCase().includes(filter)
-    );
-
-    tbody.innerHTML = rows
-      .map(
-        (d) => `
-          <tr>
-            <td><strong>${escapeHtml(d.id)}</strong></td>
-            <td>${escapeHtml(d.name)}</td>
-            <td><span class="blood-badge blood-badge-sm">${escapeHtml(d.bloodGroup)}</span></td>
-            <td>${escapeHtml(d.district)}</td>
-            <td>${escapeHtml(d.lastDonation)}</td>
-            <td><span class="badge ${d.status === 'Available' ? 'badge-available' : 'badge-cooldown'}">${escapeHtml(d.status)}</span></td>
-            <td>
-              <button type="button" class="btn btn-outline btn-sm" data-toggle-donor="${escapeHtml(d.id)}">
-                Toggle Status
-              </button>
-            </td>
-          </tr>
-        `
-      )
-      .join('');
-
-    tbody.querySelectorAll('[data-toggle-donor]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const donor = donorsState.find((x) => x.id === btn.getAttribute('data-toggle-donor'));
-        if (!donor) return;
-        donor.status = donor.status === 'Available' ? 'Cooldown' : 'Available';
-        renderDonorsTable();
-        updateKPIs();
-        showToast(`Preview updated: ${donor.id} marked ${donor.status} (not saved).`, 'warning');
-      });
-    });
-  }
-
-  function renderRequestsTable() {
-    const tbody = document.getElementById('adminRequestsTableBody');
-    const filter = document.getElementById('adminRequestFilter')?.value || '';
-    if (!tbody) return;
-
-    const rows = requestsState.filter((r) => !filter || r.urgency === filter);
-    tbody.innerHTML = rows
-      .map((r) => {
-        const badgeClass =
-          r.urgency === 'Critical' ? 'badge-critical' : r.urgency === 'Urgent' ? 'badge-urgent' : 'badge-normal';
-        return `
-          <tr>
-            <td><strong>${escapeHtml(r.id)}</strong></td>
-            <td>${escapeHtml(r.patient)}</td>
-            <td><span class="blood-badge blood-badge-sm">${escapeHtml(r.bloodGroup)}</span></td>
-            <td>${escapeHtml(r.units)}</td>
-            <td>${escapeHtml(r.hospital)}</td>
-            <td><span class="badge ${badgeClass}">${escapeHtml(r.urgency)}</span></td>
-            <td><span class="badge badge-navy">${escapeHtml(r.status)}</span></td>
-            <td>
-              <button type="button" class="btn btn-outline btn-sm" data-cycle-req="${escapeHtml(r.id)}">
-                Advance Preview
-              </button>
-            </td>
-          </tr>
-        `;
-      })
-      .join('');
-
-    tbody.querySelectorAll('[data-cycle-req]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const order = ['Open', 'In Review', 'Matched (Demo)', 'Fulfilled (Demo)'];
-        const req = requestsState.find((x) => x.id === btn.getAttribute('data-cycle-req'));
-        if (!req) return;
-        req.status = order[(order.indexOf(req.status) + 1) % order.length];
-        renderRequestsTable();
-        updateKPIs();
-        showToast(`Preview only: ${req.id} set to "${req.status}" (in-memory).`, 'warning');
-      });
-    });
-  }
-
-  function renderHospitalsTable() {
-    const tbody = document.getElementById('adminHospitalsTableBody');
-    if (!tbody) return;
-
-    tbody.innerHTML = hospitalsState
-      .map(
-        (h) => `
-          <tr>
-            <td><strong>${escapeHtml(h.id)}</strong></td>
-            <td>${escapeHtml(h.name)}</td>
-            <td>${escapeHtml(h.district)}</td>
-            <td>${h.bloodBank ? '<span class="badge badge-available">Yes (Demo)</span>' : '<span class="badge badge-cooldown">No</span>'}</td>
-            <td><span class="badge ${h.verificationStatus === 'Demo Placeholder' ? 'badge-demo' : 'badge-normal'}">${escapeHtml(h.verificationStatus)}</span></td>
-            <td>
-              <button type="button" class="btn btn-outline btn-sm" data-toggle-hosp="${escapeHtml(h.id)}">
-                Switch Flag
-              </button>
-            </td>
-          </tr>
-        `
-      )
-      .join('');
-
-    tbody.querySelectorAll('[data-toggle-hosp]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const h = hospitalsState.find((x) => x.id === btn.getAttribute('data-toggle-hosp'));
-        if (!h) return;
-        h.verificationStatus =
-          h.verificationStatus === 'Demo Placeholder' ? 'Verification Pending' : 'Demo Placeholder';
-        renderHospitalsTable();
-        showToast(`Preview flag updated for ${h.name} (not persisted).`, 'warning');
-      });
-    });
-  }
-
-  function renderContentTable() {
-    const tbody = document.getElementById('adminContentTableBody');
-    if (!tbody) return;
-
-    tbody.innerHTML = articlesState
-      .map(
-        (a) => `
-          <tr>
-            <td><strong>${escapeHtml(a.id)}</strong></td>
-            <td>${escapeHtml(a.title)}</td>
-            <td><span class="badge badge-navy">${escapeHtml(a.category)}</span></td>
-            <td>${escapeHtml(a.readTime)}</td>
-            <td><span class="badge ${a.published ? 'badge-available' : 'badge-cooldown'}">${a.published ? 'Published (Demo)' : 'Draft (Demo)'}</span></td>
-            <td>
-              <button type="button" class="btn btn-outline btn-sm" data-toggle-art="${escapeHtml(a.id)}">
-                ${a.published ? 'Set Draft' : 'Publish'}
-              </button>
-            </td>
-          </tr>
-        `
-      )
-      .join('');
-
-    tbody.querySelectorAll('[data-toggle-art]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const a = articlesState.find((x) => x.id === btn.getAttribute('data-toggle-art'));
+    grid.querySelectorAll('[data-art]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const a = DEMO_ARTICLES.find((x) => x.id === b.getAttribute('data-art'));
         if (!a) return;
-        a.published = !a.published;
-        renderContentTable();
-        showToast(`Preview state updated for "${a.id}" (in-memory only).`, 'warning');
+        openPop(a.title, `
+          <img src="${esc(a.image)}" alt="${esc(a.title)}" />
+          <p>${a.content.map((p) => esc(p)).join('</p><p>')}</p>
+          <ul>${a.points.map((pt) => `<li>${esc(pt)}</li>`).join('')}</ul>
+          <div class="card info" style="margin:12px 0 0;">Educational information only — not a substitute for professional medical advice.</div>
+        `);
       });
     });
   }
 
-  document.getElementById('adminDonorSearch')?.addEventListener('input', renderDonorsTable);
-  document.getElementById('adminRequestFilter')?.addEventListener('change', renderRequestsTable);
-  document.querySelectorAll('[data-demo-backend-notice]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      showToast('Backend actions require future PHP + MySQL integration.', 'warning');
+  tabs.forEach((t) => {
+    t.addEventListener('click', () => {
+      cat = t.getAttribute('data-article-category');
+      tabs.forEach((x) => x.classList.toggle('on', x === t));
+      render();
     });
   });
 
-  updateKPIs();
-  renderChart();
-  renderDonorsTable();
-  renderRequestsTable();
-  renderHospitalsTable();
-  renderContentTable();
+  render();
 }
 
-/* Bootstrap on DOMContentLoaded
+/* Food & Medicines Galleries
    ========================================================================== */
+function initFoodPage() {
+  const grid = document.getElementById('foodGrid');
+  if (!grid) return;
+  grid.innerHTML = HEALTHY_FOODS.map((f, i) => `
+    <button type="button" class="food-card" style="--c:${f.color};" data-food="${i}">
+      <div class="emoji-halo">${f.icon}</div>
+      <strong>${esc(f.name)}</strong>
+      <small>${esc(f.tag)}</small>
+    </button>
+  `).join('');
+
+  grid.querySelectorAll('[data-food]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = HEALTHY_FOODS[Number(btn.getAttribute('data-food'))];
+      openPop(`${f.icon} ${f.name}`, `
+        <span class="badge badge-ok" style="margin-bottom:10px;">${esc(f.tag)}</span>
+        <p>${esc(f.info)}</p>
+        <div class="card" style="background:var(--rose);margin:12px 0 0;"><strong>💡 Tip:</strong> ${esc(f.tip)}</div>
+      `);
+    });
+  });
+}
+
+function initMedicinesPage() {
+  const grid = document.getElementById('medGrid');
+  if (!grid) return;
+  grid.innerHTML = MEDICINES_INFO.map((m, i) => `
+    <button type="button" class="med-card" style="--c:#d7263d;" data-med="${i}">
+      <div class="emoji-halo">${m.icon}</div>
+      <strong>${esc(m.name)}</strong>
+      <small>${esc(m.use)}</small>
+    </button>
+  `).join('');
+
+  grid.querySelectorAll('[data-med]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const m = MEDICINES_INFO[Number(btn.getAttribute('data-med'))];
+      openPop(`${m.icon} ${m.name}`, `
+        <span class="badge badge-red" style="margin-bottom:10px;">${esc(m.use)}</span>
+        <p>${esc(m.note)}</p>
+        <div class="card sos" style="margin:12px 0 0;"><strong>⚠️ Safety Reminder:</strong> Always consult a licensed doctor or pharmacist before taking any medicine. Never self-medicate in emergencies.</div>
+      `);
+    });
+  });
+}
+
+/* Admin Preview Dashboard
+   ========================================================================== */
+function initAdmin() {
+  const root = document.getElementById('adminRoot');
+  if (!root) return;
+
+  const donors = DEMO_DONORS.map((d) => ({ ...d }));
+  const requests = DEMO_REQUESTS.map((r) => ({ ...r }));
+  const hospitals = DEMO_HOSPITALS.map((h) => ({ ...h }));
+  const articles = DEMO_ARTICLES.map((a) => ({ ...a, published: true }));
+
+  document.querySelectorAll('[data-admin-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const tab = btn.getAttribute('data-admin-tab');
+      document.querySelectorAll('[data-admin-tab]').forEach((b) => b.classList.toggle('on', b === btn));
+      document.querySelectorAll('.admin-panel').forEach((p) => p.classList.toggle('active', p.getAttribute('data-panel') === tab));
+    });
+  });
+
+  function kpis() {
+    document.getElementById('kpiDonors').textContent = donors.length;
+    document.getElementById('kpiAvail').textContent = donors.filter((d) => d.status === 'Available').length;
+    document.getElementById('kpiReqs').textContent = requests.filter((r) => r.status !== 'Completed').length;
+    document.getElementById('kpiHsps').textContent = hospitals.length;
+  }
+
+  function chart() {
+    const el = document.getElementById('adminChart');
+    if (!el) return;
+    const data = BLOOD_GROUPS.map((g) => ({ g, c: donors.filter((d) => d.bloodGroup === g).length }));
+    const max = Math.max(...data.map((x) => x.c), 1);
+    el.innerHTML = data.map((x) => `
+      <div class="chart-col">
+        <strong style="font-size:0.78rem;">${x.c}</strong>
+        <div class="chart-track"><div class="chart-fill" style="height:${Math.max((x.c / max) * 100, 10)}%;"></div></div>
+        <span style="font-size:0.78rem;color:var(--muted);font-weight:700;">${x.g}</span>
+      </div>
+    `).join('');
+  }
+
+  function renderDonors() {
+    const tb = document.getElementById('admDonors');
+    if (!tb) return;
+    tb.innerHTML = donors.map((d) => `
+      <tr>
+        <td><b>${esc(d.id)}</b></td><td>${esc(d.name)}</td><td><span class="badge badge-red">${esc(d.bloodGroup)}</span></td>
+        <td>${esc(d.district)}</td><td><span class="badge ${d.status === 'Available' ? 'badge-ok' : 'badge-gray'}">${esc(d.status)}</span></td>
+        <td><button type="button" class="btn outline sm" data-tog-d="${esc(d.id)}">Toggle</button></td>
+      </tr>
+    `).join('');
+    tb.querySelectorAll('[data-tog-d]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const d = donors.find((x) => x.id === b.getAttribute('data-tog-d'));
+        d.status = d.status === 'Available' ? 'Cooldown' : 'Available';
+        renderDonors(); kpis();
+        showToast(`${d.id} set to ${d.status} (in-memory preview).`);
+      });
+    });
+  }
+
+  function renderReqs() {
+    const tb = document.getElementById('admReqs');
+    if (!tb) return;
+    tb.innerHTML = requests.map((r) => `
+      <tr>
+        <td><code>${esc(r.id.slice(0, 8))}…</code></td><td>${esc(r.patient)}</td><td><span class="badge badge-red">${esc(r.bloodGroup)}</span></td>
+        <td>${esc(r.urgency)}</td>
+        <td><select data-sel-r="${esc(r.id)}" style="padding:4px 8px;width:auto;">
+          ${['Pending', 'Accepted', 'Completed'].map((s) => `<option ${r.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+        </select></td>
+      </tr>
+    `).join('');
+    tb.querySelectorAll('[data-sel-r]').forEach((sel) => {
+      sel.addEventListener('change', () => {
+        const r = requests.find((x) => x.id === sel.getAttribute('data-sel-r'));
+        r.status = sel.value;
+        kpis();
+        showToast(`Preview status changed to ${r.status}.`);
+      });
+    });
+  }
+
+  function renderHsps() {
+    const tb = document.getElementById('admHsps');
+    if (!tb) return;
+    tb.innerHTML = hospitals.map((h) => `
+      <tr><td><b>${esc(h.id)}</b></td><td>${esc(h.name)}</td><td>${esc(h.district)}</td><td><span class="badge badge-warn">${esc(h.verificationStatus)}</span></td></tr>
+    `).join('');
+  }
+
+  function renderArts() {
+    const tb = document.getElementById('admArts');
+    if (!tb) return;
+    tb.innerHTML = articles.map((a) => `
+      <tr><td><b>${esc(a.id)}</b></td><td>${esc(a.title)}</td><td>${esc(a.category)}</td><td><span class="badge badge-ok">${a.published ? 'Published' : 'Draft'}</span></td></tr>
+    `).join('');
+  }
+
+  kpis(); chart(); renderDonors(); renderReqs(); renderHsps(); renderArts();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-  populateDistrictSelects();
-  setupNavigation();
-  setupModals();
-  setupScrollReveal();
-  setupStatCounters();
-  initFindDonorsPage();
+  setupTheme();
+  setupActiveNav();
+  setupPopListeners();
+  populateDistricts();
+  setupThoughts();
+  setupCompatibility();
+  initFindDonors();
   renderRecentRequestsBoard();
-  initHospitalsPage();
-  initHealthPage();
-  initAdminDashboard();
+  initRequestLookup();
+  initHospitals();
+  initHealth();
+  initFoodPage();
+  initMedicinesPage();
+  initAdmin();
 });

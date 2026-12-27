@@ -3,195 +3,75 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Explore blood donation awareness, first-aid preparedness, and everyday wellness guides in the LifeCare Health Corner." />
-  <title>Health Corner — LifeCare</title>
+  <title>Health, First Aid &amp; Eligibility — LifeCare</title>
   <link rel="canonical" href="https://ghost0coder.github.io/LifeCare/health" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/LifeCare/assets/css/style.css" />
   <link rel="stylesheet" href="/LifeCare/assets/css/responsive.css" />
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header class="lc-header"><div class="lc-header-inner">
+    <a href="/LifeCare/" class="lc-brand" aria-label="LifeCare Home"><span class="drop" aria-hidden="true"></span><h1>LifeCare</h1></a>
+    <div class="lc-header-right"><p class="lc-tagline">Find blood donors. Stay informed.</p><button type="button" class="theme-btn" id="theme" aria-label="Toggle dark mode">🌙 Dark</button></div>
+  </div></header>
 
-  <div class="demo-ribbon" role="note">
-    <div class="container">
-      <span class="demo-ribbon-text">
-        <span class="demo-dot" aria-hidden="true"></span>
-        <span><strong>Educational Preview:</strong> Health articles provide general awareness only and do not replace professional medical advice.</span>
-      </span>
-      <a href="/LifeCare/register">Become a Donor →</a>
+  <nav class="lc-nav" aria-label="Primary navigation"><div class="lc-nav-inner">
+    <a href="/LifeCare/">Home</a><a href="/LifeCare/find-donors">Find Donor</a><a href="/LifeCare/register">Register</a><a href="/LifeCare/blood-requests">Request Blood</a><a href="/LifeCare/hospitals">Hospitals</a><a href="/LifeCare/health">Health</a><a href="/LifeCare/food">Food</a><a href="/LifeCare/medicines">Medicines</a><a href="/LifeCare/admin">Admin</a>
+  </div></nav>
+
+  <main id="main" class="lc-main">
+    <h2 class="sec-title" style="margin-top:6px;">Quick eligibility check</h2>
+    <p class="sec-sub">General guideline calculator based on standard voluntary donor rules (always confirmed by a blood bank physician).</p>
+
+    <form class="card" id="eligForm">
+      <div class="form-grid" style="grid-template-columns:repeat(4,1fr);">
+        <div class="field"><label for="elAge">Age (years)</label><input type="number" id="elAge" placeholder="25" required /></div>
+        <div class="field"><label for="elWeight">Weight (kg)</label><input type="number" id="elWeight" placeholder="60" required /></div>
+        <div class="field"><label for="elHb">Haemoglobin (g/dL)</label><input type="number" id="elHb" step="0.1" placeholder="13.5" /></div>
+        <div class="field"><label for="elGap">Months since last donation</label><input type="number" id="elGap" placeholder="6" /></div>
+      </div>
+      <button type="submit" class="btn sm">Check eligibility</button>
+      <div id="eligResult"></div>
+    </form>
+
+    <h2 class="sec-title">First-aid quick cards</h2>
+    <div class="grid-2">
+      <div class="card fa-card"><h4>🩹 Heavy bleeding</h4><p class="note" style="margin:0;">Apply firm continuous pressure with a clean cloth, keep the person lying down, elevate if safe, and call <strong>112</strong> immediately.</p></div>
+      <div class="card fa-card"><h4>🔥 Minor burns</h4><p class="note" style="margin:0;">Cool under gently running cool water for 10–20 minutes. Do not apply ice, butter, or toothpaste, and avoid popping blisters.</p></div>
+      <div class="card fa-card"><h4>💓 Unresponsive person (CPR)</h4><p class="note" style="margin:0;">Call <strong>112</strong>. If not breathing normally, begin chest compressions hard and fast (100–120/min) at the center of the chest.</p></div>
+      <div class="card fa-card"><h4>😵 Fainting</h4><p class="note" style="margin:0;">Lay the person flat on their back, loosen tight clothing, raise legs slightly if no injury, and ensure fresh airflow.</p></div>
     </div>
-  </div>
 
-  <header class="site-header">
-    <div class="container navbar">
-      <a href="/LifeCare/" class="brand-logo" aria-label="LifeCare Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
-            <path d="M12 11v6M9 14h6" />
-          </svg>
-        </span>
-        <span>
-          <span class="brand-wordmark">Life<span>Care</span></span>
-          <span class="brand-tagline">Blood &amp; Health Network</span>
-        </span>
-      </a>
-
-      <nav aria-label="Primary navigation">
-        <ul class="nav-menu" id="primaryNavMenu">
-          <li><a href="/LifeCare/" class="nav-link">Home</a></li>
-          <li><a href="/LifeCare/find-donors" class="nav-link">Find Donors</a></li>
-          <li><a href="/LifeCare/blood-requests" class="nav-link">Blood Requests</a></li>
-          <li><a href="/LifeCare/hospitals" class="nav-link">Hospitals</a></li>
-          <li><a href="/LifeCare/health" class="nav-link">Health Corner</a></li>
-          <li><a href="/LifeCare/admin" class="nav-link nav-link-admin">Admin Preview</a></li>
-        </ul>
-      </nav>
-
-      <div class="nav-actions">
-        <a href="/LifeCare/register" class="btn btn-primary btn-sm btn-header-cta">Become a Donor</a>
-        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNavMenu" aria-label="Open navigation menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <path d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
-        </button>
-      </div>
+    <h2 class="sec-title">Know your numbers</h2>
+    <div class="card tbl-wrap">
+      <table class="zebra">
+        <thead><tr><th>Measure</th><th>General reference range</th><th>Why it matters</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Blood pressure</strong></td><td>~120/80 mmHg</td><td>Checked before every donation for donor safety</td></tr>
+          <tr><td><strong>Haemoglobin</strong></td><td>≥ 12.5 g/dL (typical donor min)</td><td>Carries oxygen in your blood</td></tr>
+          <tr><td><strong>Pulse rate</strong></td><td>60–100 beats/min (resting)</td><td>Reflects heart &amp; recovery readiness</td></tr>
+          <tr><td><strong>Donation interval</strong></td><td>Every 3 months (whole blood)</td><td>Allows red cells &amp; iron to replenish</td></tr>
+        </tbody>
+      </table>
     </div>
-  </header>
 
-  <main id="main-content">
-    <section class="page-header">
-      <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/LifeCare/">Home</a> <span aria-hidden="true">/</span> <span>Health Corner</span>
-        </nav>
-        <div class="page-header-row">
-          <div>
-            <h1>Health Corner</h1>
-            <p>Clear, approachable guides on blood donation awareness, home first-aid readiness, and everyday preventive health habits.</p>
-          </div>
-          <span class="badge badge-navy">General Awareness</span>
-        </div>
-      </div>
-    </section>
+    <h2 class="sec-title">Health articles &amp; awareness</h2>
+    <div class="chips inline" style="margin:0 0 14px;">
+      <button type="button" class="chip-btn on" style="padding:7px 14px;font-size:0.84rem;" data-article-category="All">All</button>
+      <button type="button" class="chip-btn" style="padding:7px 14px;font-size:0.84rem;" data-article-category="Blood Donation">Blood Donation</button>
+      <button type="button" class="chip-btn" style="padding:7px 14px;font-size:0.84rem;" data-article-category="First Aid">First Aid</button>
+      <button type="button" class="chip-btn" style="padding:7px 14px;font-size:0.84rem;" data-article-category="General Health">General Health</button>
+    </div>
+    <div class="grid-3" id="healthArticlesGrid"></div>
 
-    <section class="section section-muted">
-      <div class="container">
-        <!-- Featured Article -->
-        <article class="featured-article reveal">
-          <img src="/LifeCare/assets/images/health-donation.jpg" alt="Glass of clear water, red apple, and clean gauze on white tray for blood donation prep" />
-          <div class="featured-article-body">
-            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.85rem;">
-              <span class="badge badge-critical">Featured Guide</span>
-              <span class="badge badge-navy">Blood Donation</span>
-              <span class="badge badge-demo">4 min read</span>
-            </div>
-            <h2 style="font-size:1.75rem;margin-bottom:0.75rem;">Before &amp; After You Donate Blood: A Simple Wellness Checklist</h2>
-            <p>Preparation makes a meaningful difference. Review hydration tips, balanced meal suggestions, and simple recovery habits before your next voluntary donation.</p>
-            <div style="display:flex;gap:0.85rem;flex-wrap:wrap;margin-top:0.5rem;">
-              <button type="button" class="btn btn-primary" data-open-featured-article="ART-01">Read Full Guide</button>
-              <a href="/LifeCare/register" class="btn btn-outline">Preview Donor Form</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Category Filters & Search -->
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem;">
-          <div class="filter-tabs" role="tablist" aria-label="Filter articles by topic">
-            <button type="button" class="filter-tab active" data-article-category="All">All Topics</button>
-            <button type="button" class="filter-tab" data-article-category="Blood Donation">Blood Donation</button>
-            <button type="button" class="filter-tab" data-article-category="First Aid">First Aid</button>
-            <button type="button" class="filter-tab" data-article-category="General Health">General Health</button>
-          </div>
-          <div style="min-width:240px;">
-            <label for="articleSearchInput" class="sr-only">Search healthcare articles</label>
-            <input type="search" id="articleSearchInput" class="form-control" placeholder="Search articles…" />
-          </div>
-        </div>
-
-        <div class="results-toolbar">
-          <span class="results-count" id="articleResultCount" aria-live="polite">Loading articles…</span>
-          <span style="font-size:0.82rem;color:var(--color-text-subtle);">Click any card to open the full sample article reader</span>
-        </div>
-
-        <div class="grid-3" id="healthArticlesGrid"></div>
-      </div>
-    </section>
+    <div class="card sos" style="margin-top:20px;">
+      <strong>Helplines (India):</strong> Emergency <strong>112</strong> • Ambulance <strong>108</strong> • Always verify local hospital contacts directly.
+    </div>
   </main>
 
-  <!-- Article Reader Modal -->
-  <div class="modal-backdrop" id="articleReaderModal" role="dialog" aria-modal="true" aria-labelledby="articleModalTitle">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <h3 id="articleModalTitle">Healthcare Article</h3>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close article reader">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12" /></svg>
-        </button>
-      </div>
-      <div class="modal-body" id="articleModalBody"></div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-outline btn-sm" data-close-modal>Close Reader</button>
-      </div>
-    </div>
-  </div>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="/LifeCare/" class="brand-logo" aria-label="LifeCare Home">
-            <span class="brand-mark" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
-                <path d="M12 11v6M9 14h6" />
-              </svg>
-            </span>
-            <span>
-              <span class="brand-wordmark">Life<span>Care</span></span>
-              <span class="brand-tagline">Blood &amp; Health Network</span>
-            </span>
-          </a>
-          <p>Connecting voluntary blood donors with people in need while promoting practical, accessible healthcare and first-aid awareness.</p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Platform Pages</h4>
-          <ul class="footer-links">
-            <li><a href="/LifeCare/">Home</a></li>
-            <li><a href="/LifeCare/find-donors">Find Donors</a></li>
-            <li><a href="/LifeCare/register">Become a Donor</a></li>
-            <li><a href="/LifeCare/blood-requests">Blood Requests</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Resources</h4>
-          <ul class="footer-links">
-            <li><a href="/LifeCare/hospitals">Hospital Directory</a></li>
-            <li><a href="/LifeCare/health">Health Corner</a></li>
-            <li><a href="/LifeCare/admin">Admin Dashboard Preview</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Project Status</h4>
-          <div class="footer-status-box">
-            <strong>CMS Integration Planned</strong>
-            Articles currently load from a structured demonstration JS array and are ready to move into a MySQL-backed content table.
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 LifeCare Healthcare Prototype. All rights reserved.</span>
-        <span>Demonstration data only — no real donor or hospital contact details are published.</span>
-      </div>
-    </div>
-  </footer>
-
+  <footer class="lc-footer"><strong>LifeCare</strong><span>Every drop counts.</span><div class="lc-footer-links"><a href="/LifeCare/">Home</a><a href="/LifeCare/find-donors">Find Donor</a><a href="/LifeCare/register">Register</a><a href="/LifeCare/blood-requests">Request Blood</a><a href="/LifeCare/hospitals">Hospitals</a><a href="/LifeCare/health">Health</a><a href="/LifeCare/food">Food</a><a href="/LifeCare/medicines">Medicines</a><a href="/LifeCare/admin">Admin</a></div></footer>
+  <nav class="tabbar" aria-label="Mobile quick navigation"><a href="/LifeCare/"><span>🏠</span>Home</a><a href="/LifeCare/find-donors"><span>📍</span>Map</a><a href="/LifeCare/register" class="plus"><span class="plus-circle">＋</span>Donate</a><a href="/LifeCare/blood-requests"><span>🩸</span>Request</a><a href="/LifeCare/health"><span>❤️</span>Health</a></nav>
+  <a href="tel:112" class="sosbtn" aria-label="Emergency call 112">📞 <span class="sos-full">SOS 112</span></a>
   <script src="/LifeCare/assets/js/main.js"></script>
 </body>
 </html>

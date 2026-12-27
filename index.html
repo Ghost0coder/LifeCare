@@ -3,471 +3,274 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="LifeCare connects voluntary blood donors with people in need and provides trusted healthcare awareness information." />
-  <title>LifeCare — Every Drop Counts. Every Life Matters.</title>
+  <meta name="description" content="LifeCare connects voluntary blood donors with people in need and provides trusted healthcare, first-aid, nutrition, and blood compatibility guidance." />
+  <title>LifeCare — Blood Donation &amp; Healthcare</title>
   <link rel="canonical" href="https://ghost0coder.github.io/LifeCare/" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/LifeCare/assets/css/style.css" />
   <link rel="stylesheet" href="/LifeCare/assets/css/responsive.css" />
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#main" class="skip-link">Skip to main content</a>
 
-  <div class="demo-ribbon" role="note" aria-label="Demonstration mode notice">
-    <div class="container">
-      <span class="demo-ribbon-text">
-        <span class="demo-dot" aria-hidden="true"></span>
-        <span><strong>Prototype Preview:</strong> All donor records, statistics, and hospital contacts shown are fictional demonstration data.</span>
-      </span>
-      <a href="/LifeCare/admin">View Admin Preview →</a>
-    </div>
-  </div>
-
-  <header class="site-header">
-    <div class="container navbar">
-      <a href="/LifeCare/" class="brand-logo" aria-label="LifeCare Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
-            <path d="M12 11v6M9 14h6" />
-          </svg>
-        </span>
-        <span>
-          <span class="brand-wordmark">Life<span>Care</span></span>
-          <span class="brand-tagline">Blood &amp; Health Network</span>
-        </span>
+  <header class="lc-header">
+    <div class="lc-header-inner">
+      <a href="/LifeCare/" class="lc-brand" aria-label="LifeCare Home">
+        <span class="drop" aria-hidden="true"></span>
+        <h1>LifeCare</h1>
       </a>
-
-      <nav aria-label="Primary navigation">
-        <ul class="nav-menu" id="primaryNavMenu">
-          <li><a href="/LifeCare/" class="nav-link">Home</a></li>
-          <li><a href="/LifeCare/find-donors" class="nav-link">Find Donors</a></li>
-          <li><a href="/LifeCare/blood-requests" class="nav-link">Blood Requests</a></li>
-          <li><a href="/LifeCare/hospitals" class="nav-link">Hospitals</a></li>
-          <li><a href="/LifeCare/health" class="nav-link">Health Corner</a></li>
-          <li><a href="/LifeCare/admin" class="nav-link nav-link-admin">Admin Preview</a></li>
-        </ul>
-      </nav>
-
-      <div class="nav-actions">
-        <a href="/LifeCare/register" class="btn btn-primary btn-sm btn-header-cta">Become a Donor</a>
-        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNavMenu" aria-label="Open navigation menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <path d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
-        </button>
+      <div class="lc-header-right">
+        <p class="lc-tagline">Find blood donors. Stay informed.</p>
+        <button type="button" class="theme-btn" id="theme" aria-label="Toggle dark mode">🌙 Dark</button>
       </div>
     </div>
   </header>
 
-  <main id="main-content">
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="hero-eyebrow">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>Healthcare &amp; Voluntary Blood Donation Platform</span>
-          </div>
-          <h1 class="hero-title">Every Drop Counts.<br /><span class="accent">Every Life Matters.</span></h1>
-          <p class="hero-description">
-            LifeCare helps communities connect voluntary blood donors with urgent patient requests while providing clear, practical healthcare and first-aid awareness — built with donor privacy at its core.
-          </p>
-          <div class="hero-cta-group">
-            <a href="/LifeCare/find-donors" class="btn btn-primary btn-lg">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
-              Find Blood Donors
-            </a>
-            <a href="/LifeCare/register" class="btn btn-outline btn-lg">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" /></svg>
-              Become a Donor
-            </a>
-          </div>
-          <div class="hero-trust" aria-label="Platform design highlights">
-            <span class="hero-trust-item">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /></svg>
-              Masked Contact Privacy Design
-            </span>
-            <span class="hero-trust-item">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
-              Ready for Leaflet.js Maps
-            </span>
-            <span class="hero-trust-item">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>
-              Sample Data Preview
-            </span>
-          </div>
-        </div>
+  <nav class="lc-nav" aria-label="Primary navigation">
+    <div class="lc-nav-inner">
+      <a href="/LifeCare/">Home</a>
+      <a href="/LifeCare/find-donors">Find Donor</a>
+      <a href="/LifeCare/register">Register</a>
+      <a href="/LifeCare/blood-requests">Request Blood</a>
+      <a href="/LifeCare/hospitals">Hospitals</a>
+      <a href="/LifeCare/health">Health</a>
+      <a href="/LifeCare/food">Food</a>
+      <a href="/LifeCare/medicines">Medicines</a>
+      <a href="/LifeCare/admin">Admin</a>
+    </div>
+  </nav>
 
-        <div class="hero-visual">
-          <div class="hero-image-backdrop" aria-hidden="true"></div>
-          <div class="hero-image-frame">
-            <img src="/LifeCare/assets/images/hero-blood-donation.jpg" alt="Modern hospital blood donation lounge with nurse caring for a calm donor" />
-          </div>
-          <div class="hero-float-card hero-float-top">
-            <div class="float-icon red" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" /></svg>
-            </div>
-            <div>
-              <div class="float-value">8 Blood Groups</div>
-              <div class="float-label">Fast district search preview</div>
-            </div>
-          </div>
-          <div class="hero-float-card hero-float-bottom">
-            <div class="float-icon green" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 12l2 2 4-4" /><circle cx="12" cy="12" r="9" /></svg>
-            </div>
-            <div>
-              <div class="float-value">Privacy-First Demo</div>
-              <div class="float-label">Masked placeholder contacts</div>
-            </div>
-          </div>
+  <main id="main" class="lc-main">
+    <!-- Animated Crimson Hero Banner with Orbiting Blood Groups SVG -->
+    <section class="hero" aria-label="Welcome to LifeCare">
+      <div>
+        <span class="hero-badge">Every drop counts</span>
+        <h2>Give blood.<em>Give life.</em></h2>
+        <p>Connect voluntary blood donors with urgent needs, explore blood compatibility, and stay prepared with practical first-aid and wellness guides — with donor privacy protected.</p>
+        <div class="hero-actions">
+          <a href="/LifeCare/find-donors" class="btn white">Find a donor</a>
+          <a href="/LifeCare/register" class="btn ghost">Become a donor</a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg class="hero-svg" viewBox="0 0 220 220">
+          <circle cx="110" cy="110" r="88" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-dasharray="6 8" class="orbit-ring" />
+          <circle cx="110" cy="110" r="62" fill="rgba(255,255,255,0.14)" />
+          <g class="bob-main">
+            <path d="M110 52 C110 52 152 100 152 128 A42 42 0 1 1 68 128 C68 100 110 52 110 52 Z" fill="#ffffff" />
+            <path d="M110 144 C110 144 92 132 92 119 A10 10 0 0 1 110 114 A10 10 0 0 1 128 119 C128 132 110 144 110 144 Z" fill="#e5213f" />
+          </g>
+          <g class="bob-a">
+            <circle cx="38" cy="64" r="20" fill="#ffffff" />
+            <text x="38" y="69" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="13" fill="#a90f30">A+</text>
+          </g>
+          <g class="bob-b">
+            <circle cx="182" cy="64" r="20" fill="#ffffff" />
+            <text x="182" y="69" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="13" fill="#1e9e5a">O-</text>
+          </g>
+          <g class="bob-c">
+            <circle cx="42" cy="164" r="20" fill="#ffffff" />
+            <text x="42" y="169" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="13" fill="#8e44ad">AB</text>
+          </g>
+          <g class="bob-d">
+            <circle cx="178" cy="164" r="20" fill="#ffffff" />
+            <text x="178" y="169" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="13" fill="#1a73e8">B+</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Quick Blood Group Selector -->
+    <section class="card quick" aria-label="Quick blood group selector">
+      <h3>Which blood group do you need?</h3>
+      <p class="note" style="margin:0;">Tap any blood group to jump directly to matching demonstration donors</p>
+      <div class="chips">
+        <a class="chip-btn" href="/LifeCare/find-donors?blood=A%2B">A+</a>
+        <a class="chip-btn" href="/LifeCare/find-donors?blood=A-">A-</a>
+        <a class="chip-btn" href="/LifeCare/find-donors?blood=B%2B">B+</a>
+        <a class="chip-btn" href="/LifeCare/find-donors?blood=B-">B-</a>
+        <a class="chip-btn" href="/LifeCare/find-donors?blood=AB%2B">AB+</a>
+        <a class="chip-btn" href="/LifeCare/find-donors?blood=AB-">AB-</a>
+        <a class="chip-btn" href="/LifeCare/find-donors?blood=O%2B">O+</a>
+        <a class="chip-btn on" href="/LifeCare/find-donors?blood=O-">O-</a>
+      </div>
+    </section>
+
+    <!-- Dark Burgundy Stats Strip (Sample Data) -->
+    <section class="stats" aria-label="Sample platform statistics">
+      <div>
+        <b>10</b>
+        <span>Demo donors</span>
+        <small>Sample data</small>
+      </div>
+      <div>
+        <b>14</b>
+        <span>Districts covered</span>
+        <small>Sample zones</small>
+      </div>
+      <div>
+        <b>4</b>
+        <span>Blood requests</span>
+        <small>Sample preview</small>
+      </div>
+    </section>
+
+    <!-- Feature Navigation Tiles -->
+    <section class="tiles" aria-label="Explore LifeCare sections">
+      <a class="tile" href="/LifeCare/find-donors">
+        <div class="tile-icon" aria-hidden="true">📍</div>
+        <div><strong>Donor map</strong><small>Find by group &amp; district</small></div>
+      </a>
+      <a class="tile" href="/LifeCare/blood-requests">
+        <div class="tile-icon" aria-hidden="true">🩸</div>
+        <div><strong>Request blood</strong><small>Urgent preview &amp; tracking</small></div>
+      </a>
+      <a class="tile" href="/LifeCare/hospitals">
+        <div class="tile-icon" aria-hidden="true">🏥</div>
+        <div><strong>Hospitals</strong><small>Demo directory &amp; filters</small></div>
+      </a>
+      <a class="tile" href="/LifeCare/health">
+        <div class="tile-icon" aria-hidden="true">❤️‍🩹</div>
+        <div><strong>First aid &amp; health</strong><small>Eligibility check &amp; guides</small></div>
+      </a>
+      <a class="tile wide" href="/LifeCare/food">
+        <div class="tile-icon" aria-hidden="true">🍎</div>
+        <div><strong>Healthy foods and fruits</strong><small>16 iron-rich, vitamin C, and hydrating foods that support healthy blood counts</small></div>
+      </a>
+      <a class="tile wide" href="/LifeCare/medicines">
+        <div class="tile-icon" aria-hidden="true">💊</div>
+        <div><strong>Medicines guide</strong><small>12 common household medicines, general uses, and safety reminders</small></div>
+      </a>
+    </section>
+
+    <!-- Rotating Thought Banner -->
+    <section class="card sos thought-card" aria-live="polite">
+      <small>Thought of the moment</small>
+      <p id="thought">“One pint of blood can help save up to three lives.”</p>
+    </section>
+
+    <!-- How It Works -->
+    <h2 class="sec-title">How it works</h2>
+    <section class="steps">
+      <article class="step-item">
+        <span class="step-badge">1</span>
+        <h3>Register</h3>
+        <p>Voluntary donors review basic health checks and submit consent-first details (preview only — nothing is stored yet).</p>
+      </article>
+      <article class="step-item">
+        <span class="step-badge">2</span>
+        <h3>Search</h3>
+        <p>Filter demonstration donor records by blood group and district with approximate map pin preview.</p>
+      </article>
+      <article class="step-item">
+        <span class="step-badge">3</span>
+        <h3>Request</h3>
+        <p>Post urgent blood needs, get a session tracking ID, and look up preview status anytime.</p>
+      </article>
+    </section>
+
+    <!-- Your Donation Day Timeline -->
+    <h2 class="sec-title">Your donation day</h2>
+    <section class="card">
+      <div class="journey">
+        <div class="j-step">
+          <span class="j-dot">1</span>
+          <strong>Check in</strong>
+          <span>Bring a valid photo ID and complete a short registration form at a licensed blood bank.</span>
+        </div>
+        <div class="j-step">
+          <span class="j-dot">2</span>
+          <strong>Health check</strong>
+          <span>A nurse checks pulse, blood pressure, temperature, and haemoglobin for your safety.</span>
+        </div>
+        <div class="j-step">
+          <span class="j-dot">3</span>
+          <strong>Donate</strong>
+          <span>Relax in a comfortable chair — the actual donation usually takes just 8–10 minutes.</span>
+        </div>
+        <div class="j-step">
+          <span class="j-dot">4</span>
+          <strong>Refresh</strong>
+          <span>Rest 10–15 minutes with juice, water, and a light snack before heading home.</span>
         </div>
       </div>
     </section>
 
-    <!-- Quick Blood Group Bridge Card -->
-    <section class="quick-blood-section" aria-label="Quick filter by blood group">
-      <div class="container">
-        <div class="quick-blood-card">
-          <div>
-            <strong style="font-family:var(--font-heading);color:var(--color-navy);font-size:1.05rem;display:block;margin-bottom:0.15rem;">Quick Filter by Blood Group</strong>
-            <div style="font-size:0.84rem;color:var(--color-text-subtle);">Jump directly to sample donor records (demonstration data)</div>
-          </div>
-          <div class="blood-pill-group">
-            <a href="/LifeCare/find-donors?blood=A%2B" class="blood-pill">A+</a>
-            <a href="/LifeCare/find-donors?blood=A-" class="blood-pill">A-</a>
-            <a href="/LifeCare/find-donors?blood=B%2B" class="blood-pill">B+</a>
-            <a href="/LifeCare/find-donors?blood=B-" class="blood-pill">B-</a>
-            <a href="/LifeCare/find-donors?blood=AB%2B" class="blood-pill">AB+</a>
-            <a href="/LifeCare/find-donors?blood=AB-" class="blood-pill">AB-</a>
-            <a href="/LifeCare/find-donors?blood=O%2B" class="blood-pill">O+</a>
-            <a href="/LifeCare/find-donors?blood=O-" class="blood-pill highlight">O-</a>
-          </div>
-        </div>
+    <!-- Mid-page CTA -->
+    <section class="cta">
+      <div>
+        <h3>Ready to be someone’s hero?</h3>
+        <p>Try the donor registration preview or check general NBTC eligibility rules first.</p>
       </div>
+      <a href="/LifeCare/register" class="btn white">Register now</a>
     </section>
 
-    <!-- Statistics Section (Clearly Labelled Sample Data) -->
-    <section class="section section-navy" aria-labelledby="statsHeading">
-      <div class="container">
-        <div class="section-header centered reveal">
-          <span class="section-eyebrow">Sample Data Overview</span>
-          <h2 class="section-title" id="statsHeading">Community Impact Snapshot</h2>
-          <p class="section-subtitle">Illustrative demonstration metrics showing how live PHP &amp; MySQL statistics will appear once connected.</p>
-        </div>
-
-        <div class="stats-grid reveal">
-          <div class="stat-card">
-            <div class="stat-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
-            </div>
-            <div class="stat-number" data-counter="1240" data-suffix="+">0</div>
-            <div class="stat-label">Registered Donors</div>
-            <div class="stat-note">Sample demonstration figure</div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" /></svg>
-            </div>
-            <div class="stat-number" data-counter="385" data-suffix="+">0</div>
-            <div class="stat-label">Requests Matched</div>
-            <div class="stat-note">Sample demonstration figure</div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M12 8v8M8 12h8" /></svg>
-            </div>
-            <div class="stat-number" data-counter="48">0</div>
-            <div class="stat-label">Hospital Profiles</div>
-            <div class="stat-note">Placeholder directory count</div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
-            </div>
-            <div class="stat-number" data-counter="8">0</div>
-            <div class="stat-label">Sample Districts</div>
-            <div class="stat-note">Demo coverage zones</div>
-          </div>
-        </div>
+    <!-- Interactive Blood Compatibility Map -->
+    <h2 class="sec-title">Blood compatibility map</h2>
+    <section class="card">
+      <p class="note" style="margin-bottom:4px;">Select a blood group to see who it can donate red cells to and receive from:</p>
+      <div class="chips" id="compatChips"></div>
+      <div class="compat-readout" id="compatReadout"></div>
+      <div class="tbl-wrap">
+        <table class="zebra">
+          <thead>
+            <tr><th>Group</th><th>Can donate red cells to</th><th>Can receive red cells from</th></tr>
+          </thead>
+          <tbody id="ctableBody"></tbody>
+        </table>
       </div>
+      <p class="note" style="margin:10px 0 0;">Educational guide based on general ABO/Rh red-cell principles. Licensed hospital cross-matching is always mandatory before any transfusion.</p>
     </section>
 
-    <!-- How LifeCare Works -->
-    <section class="section section-white" aria-labelledby="howItWorksHeading">
-      <div class="container">
-        <div class="section-header centered reveal">
-          <span class="section-eyebrow">Simple 3-Step Flow</span>
-          <h2 class="section-title" id="howItWorksHeading">How LifeCare Works</h2>
-          <p class="section-subtitle">A structured, privacy-conscious workflow designed to make finding and offering voluntary blood support fast and clear.</p>
-        </div>
+    <!-- Common Questions (FAQ) -->
+    <h2 class="sec-title">Common questions</h2>
+    <details class="card">
+      <summary>Does donating blood hurt?</summary>
+      <p>You may feel a brief pinch when the needle is placed, similar to a routine blood test. After that, most donors feel comfortable and relaxed.</p>
+    </details>
+    <details class="card">
+      <summary>What should I do afterwards?</summary>
+      <p>Drink extra water, enjoy the light snack provided, keep the bandage clean for several hours, and avoid heavy lifting or intense exercise for the rest of the day.</p>
+    </details>
+    <details class="card">
+      <summary>Can I donate if I take blood pressure medicine?</summary>
+      <p>Many people on stable blood pressure medication can donate, while some medicines require a waiting period. Always confirm with the licensed blood bank physician during screening.</p>
+    </details>
 
-        <div class="grid-3 reveal">
-          <article class="step-card">
-            <span class="step-number" aria-hidden="true">01</span>
-            <div class="step-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
-            </div>
-            <h3>Search by Blood Group &amp; District</h3>
-            <p>Filter demonstration donor profiles by blood group, availability status, and district — ready for interactive Leaflet.js mapping.</p>
-          </article>
-
-          <article class="step-card">
-            <span class="step-number" aria-hidden="true">02</span>
-            <div class="step-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M9 15h6M12 12v6" /></svg>
-            </div>
-            <h3>Submit a Verified Request</h3>
-            <p>Patients or families submit hospital, required group, and urgency details. Client-side validation guides accurate submission before backend storage.</p>
-          </article>
-
-          <article class="step-card">
-            <span class="step-number" aria-hidden="true">03</span>
-            <div class="step-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg>
-            </div>
-            <h3>Connect Privately &amp; Donate Safely</h3>
-            <p>Personal phone numbers remain masked publicly. Future PHP &amp; MySQL integration will route consent-based donor alerts through licensed hospitals.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Platform Capabilities Feature Grid -->
-    <section class="section section-muted" aria-labelledby="platformFeaturesHeading" style="border-top:1px solid var(--color-border);">
-      <div class="container">
-        <div class="section-header centered reveal">
-          <span class="section-eyebrow navy">Platform Capabilities</span>
-          <h2 class="section-title" id="platformFeaturesHeading">Engineered for Speed, Clarity &amp; Donor Trust</h2>
-          <p class="section-subtitle">Thoughtful healthcare software patterns prepared for real-world hospital verification and backend integration.</p>
-        </div>
-
-        <div class="grid-4 reveal">
-          <article class="feature-card">
-            <div class="feature-icon red" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /></svg>
-            </div>
-            <h3>Privacy-First Architecture</h3>
-            <p>Personal phone numbers and emails stay masked in search views until verified consent-based matching is added.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon navy" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
-            </div>
-            <h3>Map-Ready Discovery</h3>
-            <p>District zone previews align cleanly with planned Leaflet.js and OpenStreetMap interactive routing.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon amber" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>
-            </div>
-            <h3>Urgency-Aware Requests</h3>
-            <p>Structured Normal, Urgent, and Critical priority tiers with accessible client-side validation checks.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon green" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
-            </div>
-            <h3>Verified Health Guides</h3>
-            <p>Editorial awareness reads covering donor preparation, home first-aid readiness, and everyday wellness.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured Healthcare Information -->
-    <section class="section section-white" aria-labelledby="healthInfoHeading">
-      <div class="container">
-        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:2.25rem;" class="reveal">
-          <div class="section-header mb-0">
-            <span class="section-eyebrow">Health Corner</span>
-            <h2 class="section-title" id="healthInfoHeading">Featured Healthcare Information</h2>
-            <p class="section-subtitle">Practical blood donation guidance, first-aid basics, and everyday wellness reads.</p>
-          </div>
-          <a href="/LifeCare/health" class="btn btn-outline">Explore All Articles →</a>
-        </div>
-
-        <div class="grid-3 reveal">
-          <article class="media-card">
-            <div class="media-card-img">
-              <img src="/LifeCare/assets/images/health-donation.jpg" alt="Fresh apple, glass of water, and gauze tray representing blood donation care" loading="lazy" />
-              <span class="badge badge-navy media-card-badge">Blood Donation</span>
-            </div>
-            <div class="media-card-body">
-              <div class="media-card-meta">
-                <span>Sample Guide</span><span>•</span><span>4 min read</span>
-              </div>
-              <h3>Before &amp; After You Donate Blood</h3>
-              <p>Simple hydration, balanced nutrition, and short post-donation rest tips to keep voluntary donation comfortable.</p>
-              <div class="media-card-footer">
-                <span class="badge badge-demo">Educational</span>
-                <a href="/LifeCare/health" class="btn btn-ghost btn-sm">Read Guide →</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-card-img">
-              <img src="/LifeCare/assets/images/health-firstaid.jpg" alt="Organized white and red home first-aid kit with bandages and thermometer" loading="lazy" />
-              <span class="badge badge-navy media-card-badge">First Aid</span>
-            </div>
-            <div class="media-card-body">
-              <div class="media-card-meta">
-                <span>Sample Guide</span><span>•</span><span>5 min read</span>
-              </div>
-              <h3>Essential Home First-Aid Kit Checklist</h3>
-              <p>Key sterile supplies and emergency contact cards every family should organize and inspect twice a year.</p>
-              <div class="media-card-footer">
-                <span class="badge badge-demo">Educational</span>
-                <a href="/LifeCare/health" class="btn btn-ghost btn-sm">Read Guide →</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-card-img">
-              <img src="/LifeCare/assets/images/health-wellness.jpg" alt="Stethoscope beside fresh berries, leafy greens, and water carafe" loading="lazy" />
-              <span class="badge badge-navy media-card-badge">General Health</span>
-            </div>
-            <div class="media-card-body">
-              <div class="media-card-meta">
-                <span>Sample Guide</span><span>•</span><span>4 min read</span>
-              </div>
-              <h3>Iron-Rich Nutrition &amp; Hydration</h3>
-              <p>Everyday foods that help sustain healthy hemoglobin levels and energy between voluntary donations.</p>
-              <div class="media-card-footer">
-                <span class="badge badge-demo">Educational</span>
-                <a href="/LifeCare/health" class="btn btn-ghost btn-sm">Read Guide →</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Hospital Highlights -->
-    <section class="section section-muted" aria-labelledby="hospitalHighlightsHeading" style="border-top:1px solid var(--color-border);">
-      <div class="container">
-        <div class="grid-2 reveal" style="align-items:center;gap:2.75rem;">
-          <div>
-            <div class="media-card" style="box-shadow:var(--shadow-md);">
-              <div class="media-card-img" style="height:310px;">
-                <img src="/LifeCare/assets/images/hospital-care.jpg" alt="Modern clean white and glass community hospital building exterior" loading="lazy" />
-                <span class="badge badge-demo media-card-badge">Illustrative Hospital Visual</span>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <span class="section-eyebrow">Hospital Directory Preview</span>
-            <h2 class="section-title" id="hospitalHighlightsHeading">Directory Built for Verified Medical Centers</h2>
-            <p>Browse demonstration hospital listings structured by district, blood-bank readiness, and emergency care availability. Every sample record is clearly separated from future verified listings.</p>
-
-            <div class="grid-2 mt-3 mb-3" style="gap:1rem;">
-              <div class="card" style="padding:1.1rem;">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
-                  <strong style="color:var(--color-navy);font-size:0.95rem;">Demo Central Medical</strong>
-                  <span class="badge badge-demo">Demo</span>
-                </div>
-                <p class="mb-0" style="font-size:0.84rem;">Central District • Blood Bank &amp; 24/7 Emergency (Placeholder)</p>
-              </div>
-              <div class="card" style="padding:1.1rem;">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
-                  <strong style="color:var(--color-navy);font-size:0.95rem;">Demo Coastal Institute</strong>
-                  <span class="badge badge-normal">Pending</span>
-                </div>
-                <p class="mb-0" style="font-size:0.84rem;">Coastal District • Verification Pending (Placeholder)</p>
-              </div>
-            </div>
-
-            <div style="display:flex;gap:0.85rem;flex-wrap:wrap;">
-              <a href="/LifeCare/hospitals" class="btn btn-navy">Browse Hospital Directory</a>
-              <a href="/LifeCare/blood-requests" class="btn btn-outline">Post a Blood Request</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Call to Action Section -->
-    <section class="section section-white">
-      <div class="container reveal">
-        <div class="cta-banner">
-          <div>
-            <h2>Ready to Help Save a Life?</h2>
-            <p>Explore the LifeCare donor registration form or search demonstration donor records by blood group and district.</p>
-          </div>
-          <div class="cta-banner-actions">
-            <a href="/LifeCare/register" class="btn btn-white btn-lg">Become a Donor</a>
-            <a href="/LifeCare/find-donors" class="btn btn-outline-white btn-lg">Find Blood Donors</a>
-          </div>
-        </div>
-      </div>
+    <!-- Emergency Notice -->
+    <section class="card sos" style="margin-top:20px;">
+      <strong>Emergency? Call 112 (or 108 ambulance)</strong>
+      <p style="margin:4px 0 0;font-size:0.9rem;">LifeCare is a frontend demonstration project using fictional sample data. Do not rely on it for real medical emergencies — contact local licensed hospitals directly.</p>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="/LifeCare/" class="brand-logo" aria-label="LifeCare Home">
-            <span class="brand-mark" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
-                <path d="M12 11v6M9 14h6" />
-              </svg>
-            </span>
-            <span>
-              <span class="brand-wordmark">Life<span>Care</span></span>
-              <span class="brand-tagline">Blood &amp; Health Network</span>
-            </span>
-          </a>
-          <p>Connecting voluntary blood donors with people in need while promoting practical, accessible healthcare and first-aid awareness.</p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Platform Pages</h4>
-          <ul class="footer-links">
-            <li><a href="/LifeCare/">Home</a></li>
-            <li><a href="/LifeCare/find-donors">Find Donors</a></li>
-            <li><a href="/LifeCare/register">Become a Donor</a></li>
-            <li><a href="/LifeCare/blood-requests">Blood Requests</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Resources</h4>
-          <ul class="footer-links">
-            <li><a href="/LifeCare/hospitals">Hospital Directory</a></li>
-            <li><a href="/LifeCare/health">Health Corner</a></li>
-            <li><a href="/LifeCare/admin">Admin Dashboard Preview</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Project Status</h4>
-          <div class="footer-status-box">
-            <strong>Frontend Prototype (v2.0)</strong>
-            HTML5, CSS3 &amp; Vanilla JS prototype. PHP, MySQL database storage, authentication, and Leaflet.js + OpenStreetMap integration are planned for the next phase.
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 LifeCare Healthcare Prototype. All rights reserved.</span>
-        <span>Demonstration data only — no real donor or hospital contact details are published.</span>
-      </div>
+  <footer class="lc-footer">
+    <strong>LifeCare</strong>
+    <span>Every drop counts. Blood donation &amp; healthcare awareness prototype.</span>
+    <div class="lc-footer-links">
+      <a href="/LifeCare/">Home</a>
+      <a href="/LifeCare/find-donors">Find Donor</a>
+      <a href="/LifeCare/register">Register</a>
+      <a href="/LifeCare/blood-requests">Request Blood</a>
+      <a href="/LifeCare/hospitals">Hospitals</a>
+      <a href="/LifeCare/health">Health</a>
+      <a href="/LifeCare/food">Food</a>
+      <a href="/LifeCare/medicines">Medicines</a>
+      <a href="/LifeCare/admin">Admin</a>
     </div>
+    <small style="opacity:0.7;">Demonstration data only • No real personal donor details stored or exposed • PHP/MySQL/Leaflet.js planned next.</small>
   </footer>
+
+  <!-- Mobile Bottom Floating Dock -->
+  <nav class="tabbar" aria-label="Mobile quick navigation">
+    <a href="/LifeCare/"><span>🏠</span>Home</a>
+    <a href="/LifeCare/find-donors"><span>📍</span>Map</a>
+    <a href="/LifeCare/register" class="plus"><span class="plus-circle">＋</span>Donate</a>
+    <a href="/LifeCare/blood-requests"><span>🩸</span>Request</a>
+    <a href="/LifeCare/health"><span>❤️</span>Health</a>
+  </nav>
+
+  <a href="tel:112" class="sosbtn" aria-label="Emergency call 112">📞 <span class="sos-full">SOS 112</span></a>
 
   <script src="/LifeCare/assets/js/main.js"></script>
 </body>

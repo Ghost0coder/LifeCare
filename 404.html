@@ -3,171 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="The page you requested could not be found on LifeCare." />
-  <title>Page Not Found (404) — LifeCare</title>
   <meta name="robots" content="noindex" />
+  <title>Page Not Found (404) — LifeCare</title>
   <script>
-    /* Safe one-way normalization ONLY for known trailing-slash routes
-       (e.g., /LifeCare/find-donors/ -> /LifeCare/find-donors) so GitHub Pages
-       serves the real extensionless page cleanly with zero redirect loops. */
     (function () {
-      var known = ['find-donors', 'blood-requests', 'register', 'hospitals', 'health', 'admin'];
+      var known = ['find-donors', 'blood-requests', 'register', 'hospitals', 'health', 'food', 'medicines', 'admin'];
       var path = window.location.pathname;
       if (path.length > 1 && path.endsWith('/')) {
-        var stripped = path.replace(/\/+$/, '');
-        var match = stripped.match(/^(\/LifeCare)\/([^/]+)$/i);
-        if (match && known.indexOf(match[2].toLowerCase()) !== -1) {
-          var target = '/LifeCare/' + match[2].toLowerCase() + window.location.search + window.location.hash;
-          if (target !== path + window.location.search + window.location.hash) {
-            window.location.replace(target);
-          }
+        var m = path.replace(/\/+$/, '').match(/^(\/LifeCare)\/([^/]+)$/i);
+        if (m && known.indexOf(m[2].toLowerCase()) !== -1) {
+          var target = '/LifeCare/' + m[2].toLowerCase() + window.location.search + window.location.hash;
+          if (target !== path + window.location.search + window.location.hash) window.location.replace(target);
         }
       }
     })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/LifeCare/assets/css/style.css" />
   <link rel="stylesheet" href="/LifeCare/assets/css/responsive.css" />
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-
-  <div class="demo-ribbon" role="note" aria-label="Demonstration mode notice">
-    <div class="container">
-      <span class="demo-ribbon-text">
-        <span class="demo-dot" aria-hidden="true"></span>
-        <span><strong>LifeCare Prototype:</strong> Clean URL routing via GitHub Pages.</span>
-      </span>
-      <a href="/LifeCare/">Return to Home →</a>
-    </div>
-  </div>
-
-  <header class="site-header">
-    <div class="container navbar">
-      <a href="/LifeCare/" class="brand-logo" aria-label="LifeCare Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
-            <path d="M12 11v6M9 14h6" />
-          </svg>
-        </span>
-        <span>
-          <span class="brand-wordmark">Life<span>Care</span></span>
-          <span class="brand-tagline">Blood &amp; Health Network</span>
-        </span>
-      </a>
-
-      <nav aria-label="Primary navigation">
-        <ul class="nav-menu" id="primaryNavMenu">
-          <li><a href="/LifeCare/" class="nav-link">Home</a></li>
-          <li><a href="/LifeCare/find-donors" class="nav-link">Find Donors</a></li>
-          <li><a href="/LifeCare/blood-requests" class="nav-link">Blood Requests</a></li>
-          <li><a href="/LifeCare/hospitals" class="nav-link">Hospitals</a></li>
-          <li><a href="/LifeCare/health" class="nav-link">Health Corner</a></li>
-          <li><a href="/LifeCare/admin" class="nav-link nav-link-admin">Admin Preview</a></li>
-        </ul>
-      </nav>
-
-      <div class="nav-actions">
-        <a href="/LifeCare/register" class="btn btn-primary btn-sm btn-header-cta">Become a Donor</a>
-        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primaryNavMenu" aria-label="Open navigation menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <path d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
-        </button>
+  <header class="lc-header">
+    <div class="lc-header-inner">
+      <a href="/LifeCare/" class="lc-brand" aria-label="LifeCare Home"><span class="drop" aria-hidden="true"></span><h1>LifeCare</h1></a>
+      <div class="lc-header-right">
+        <p class="lc-tagline">Find blood donors. Stay informed.</p>
+        <button type="button" class="theme-btn" id="theme" aria-label="Toggle dark mode">🌙 Dark</button>
       </div>
     </div>
   </header>
 
-  <main id="main-content">
-    <section class="section section-muted" style="padding-block:5.5rem;">
-      <div class="container">
-        <div class="card text-center" style="max-width:680px;margin-inline:auto;padding:3.25rem 2.25rem;box-shadow:var(--shadow-md);">
-          <div style="width:68px;height:68px;border-radius:50%;background:var(--color-red-soft);color:var(--color-red);display:grid;place-items:center;margin:0 auto 1.25rem;border:1px solid var(--color-red-border);" aria-hidden="true">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M12 8v4M12 16h.01" />
-            </svg>
-          </div>
-          <span class="badge badge-critical" style="margin-bottom:0.85rem;">Error 404</span>
-          <h1 style="font-size:clamp(1.85rem,3.6vw,2.5rem);margin-bottom:0.75rem;">Page Not Found</h1>
-          <p style="max-width:480px;margin-inline:auto;margin-bottom:1.75rem;">
-            The link you opened doesn't match a page on LifeCare, or the address may have a typo. Use one of the verified sections below to continue.
-          </p>
+  <nav class="lc-nav" aria-label="Primary navigation">
+    <div class="lc-nav-inner">
+      <a href="/LifeCare/">Home</a>
+      <a href="/LifeCare/find-donors">Find Donor</a>
+      <a href="/LifeCare/register">Register</a>
+      <a href="/LifeCare/blood-requests">Request Blood</a>
+      <a href="/LifeCare/hospitals">Hospitals</a>
+      <a href="/LifeCare/health">Health</a>
+      <a href="/LifeCare/food">Food</a>
+      <a href="/LifeCare/medicines">Medicines</a>
+      <a href="/LifeCare/admin">Admin</a>
+    </div>
+  </nav>
 
-          <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.75rem;">
-            <a href="/LifeCare/" class="btn btn-primary">Go to Home</a>
-            <a href="/LifeCare/find-donors" class="btn btn-navy">Find Blood Donors</a>
-            <a href="/LifeCare/blood-requests" class="btn btn-outline">Blood Requests</a>
-          </div>
-
-          <div style="padding-top:1.25rem;border-top:1px solid var(--color-border);display:flex;gap:1.1rem;justify-content:center;flex-wrap:wrap;font-size:0.9rem;font-weight:600;color:var(--color-text-muted);">
-            <a href="/LifeCare/register" class="btn-ghost">Become a Donor</a>
-            <a href="/LifeCare/hospitals" class="btn-ghost">Hospital Directory</a>
-            <a href="/LifeCare/health" class="btn-ghost">Health Corner</a>
-            <a href="/LifeCare/admin" class="btn-ghost">Admin Preview</a>
-          </div>
-        </div>
+  <main id="main" class="lc-main">
+    <section class="card" style="text-align:center;padding:44px 24px;margin-top:20px;">
+      <span class="badge badge-red" style="margin-bottom:10px;">Error 404</span>
+      <h2 style="font-size:2rem;margin-bottom:8px;">Page not found</h2>
+      <p class="note" style="max-width:460px;margin:0 auto 20px;">That page does not exist on LifeCare. Use one of the links below to jump right back in.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <a href="/LifeCare/" class="btn">Home</a>
+        <a href="/LifeCare/find-donors" class="btn outline">Find Donor</a>
+        <a href="/LifeCare/blood-requests" class="btn outline">Request Blood</a>
+        <a href="/LifeCare/health" class="btn outline">Health Corner</a>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="/LifeCare/" class="brand-logo" aria-label="LifeCare Home">
-            <span class="brand-mark" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
-                <path d="M12 11v6M9 14h6" />
-              </svg>
-            </span>
-            <span>
-              <span class="brand-wordmark">Life<span>Care</span></span>
-              <span class="brand-tagline">Blood &amp; Health Network</span>
-            </span>
-          </a>
-          <p>Connecting voluntary blood donors with people in need while promoting practical, accessible healthcare and first-aid awareness.</p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Platform Pages</h4>
-          <ul class="footer-links">
-            <li><a href="/LifeCare/">Home</a></li>
-            <li><a href="/LifeCare/find-donors">Find Donors</a></li>
-            <li><a href="/LifeCare/register">Become a Donor</a></li>
-            <li><a href="/LifeCare/blood-requests">Blood Requests</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Resources</h4>
-          <ul class="footer-links">
-            <li><a href="/LifeCare/hospitals">Hospital Directory</a></li>
-            <li><a href="/LifeCare/health">Health Corner</a></li>
-            <li><a href="/LifeCare/admin">Admin Dashboard Preview</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Project Status</h4>
-          <div class="footer-status-box">
-            <strong>Clean URL Routing Active</strong>
-            Served via GitHub Pages native extensionless HTML routes under <code>/LifeCare/</code>.
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 LifeCare Healthcare Prototype. All rights reserved.</span>
-        <span>Demonstration data only — no real donor or hospital contact details are published.</span>
-      </div>
-    </div>
+  <footer class="lc-footer">
+    <strong>LifeCare</strong>
+    <span>Every drop counts.</span>
   </footer>
-
   <script src="/LifeCare/assets/js/main.js"></script>
 </body>
 </html>
